@@ -14,6 +14,8 @@ if(host&&window.CH){
     ? `<figure class="slide live rv"><div class="livecap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0 24) scale(1 -1)"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></g></svg>${L({zh:"可操作",en:"Interactive"})}</div><div class="frame"><iframe src="${esc(it.embed)}" title="${esc(Z(it.cap)||'')}"></iframe></div></figure>`
     : it.video!==undefined
     ? `<div class="vslot rv">${it.video?`<video src="${esc(it.video)}" controls preload="metadata"></video>`:`<div><b>${L({zh:'视频位',en:'Video'})}</b><br>${L(it.cap)}</div>`}</div>`
+    : /\.mp4$|^data:video/.test(it[0])
+    ? `<figure class="slide anim rv${it[2]==='wide'?' wide':''}${i%2?' d1':''}"><div class="frame"><video muted loop playsinline preload="none" poster="${esc(it[3]||it[0].replace(/\.mp4$/,'.jpg'))}" src="${esc(it[0])}" aria-label="${esc(Z(it[1])||'')}"></video><span class="animtag">${L({zh:'动效',en:'Motion'})}</span></div></figure>`
     : `<figure class="slide rv${it[2]==='wide'?' wide':''}${i%2?' d1':''}"><div class="frame"><img loading="lazy" decoding="async" src="${esc(it[0])}" alt="${esc(Z(it[1])||'')}"></div></figure>`;
   const grid=(items,two)=>{let n=0;return `<div class="slides${(window.CH.two||two)?' two':''}">${items.map(it=>fig(it,it.strip!==undefined||it.embed!==undefined||it.video!==undefined?n:n++)).join('')}</div>`};
   host.innerHTML=window.CH.sections.map(s=>`<section class="case" id="${esc(s.id)}"><div class="wrap">
@@ -72,3 +74,8 @@ if(navs.length){const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isInte
 /* 页脚二维码放大 */
 document.addEventListener('click',e=>{const b=e.target.closest('.sf-qb');if(!b)return;let z=document.querySelector('.qrz');if(!z){z=document.createElement('div');z.className='qrz';z.innerHTML='<img src="img/me/qr.png" alt="微信二维码">';z.addEventListener('click',()=>z.classList.remove('on'));document.body.appendChild(z)}requestAnimationFrame(()=>z.classList.add('on'))});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const z=document.querySelector('.qrz.on');if(z)z.classList.remove('on')}});
+
+;(function(){var go=function(){var vs=document.querySelectorAll('figure.anim video');if(!vs.length)return;
+if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.preload='auto';v.play().catch(function(){})});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.preload!=='auto')v.preload='auto';v.play().catch(function(){})}else{v.pause()}})},{threshold:.35});
+vs.forEach(function(v){io.observe(v)})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,50)});else setTimeout(go,50)})();
