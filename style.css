@@ -238,4 +238,4 @@ figure.anim{cursor:zoom-in}
 
 .slide.live .frame::before{content:"可交互演示加载中…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#9aa0a8;background:#f6f7f9}
 html[data-lang=en] .slide.live .frame::before{content:"Loading interactive demo…"}
-.slide.live .frame iframe[data-src]{opacity:0;transition:opacity .35s}.slide.live .frame iframe[data-src].ok{opacity:1}
+

@@ -27,7 +27,7 @@ if(host&&window.CH){
 }
 
 /* lazy embeds */
-{const fr=$$('iframe[data-src]');if(fr.length){if('IntersectionObserver' in window){const lo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.addEventListener('load',()=>t.classList.add('ok'),{once:true});t.src=t.dataset.src;lo.unobserve(t)}}),{rootMargin:'1600px 0px'});fr.forEach(f=>lo.observe(f))}else fr.forEach(f=>f.src=f.dataset.src)}}
+{const fr=[...$$('iframe[data-src]')];if(fr.length){const go=t=>{if(!t.getAttribute('src'))t.src=t.dataset.src};if('IntersectionObserver' in window){const lo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){go(e.target);lo.unobserve(e.target)}}),{rootMargin:'2400px 0px'});fr.forEach(f=>lo.observe(f));const seq=()=>{const t=fr.find(f=>!f.getAttribute('src'));if(!t)return;go(t);let d=0;const n=()=>{if(d)return;d=1;setTimeout(seq,200)};t.addEventListener('load',n,{once:true});setTimeout(n,5000)};addEventListener('load',()=>setTimeout(seq,600),{once:true})}else fr.forEach(go)}}
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
