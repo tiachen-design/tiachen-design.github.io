@@ -27,7 +27,7 @@ if(host&&window.CH){
 }
 
 /* lazy embeds */
-{const fr=$$('iframe[data-src]');if(fr.length){if('IntersectionObserver' in window){const lo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.src=e.target.dataset.src;lo.unobserve(e.target)}}),{rootMargin:'600px 0px'});fr.forEach(f=>lo.observe(f))}else fr.forEach(f=>f.src=f.dataset.src)}}
+{const fr=$$('iframe[data-src]');if(fr.length){if('IntersectionObserver' in window){const lo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.addEventListener('load',()=>t.classList.add('ok'),{once:true});t.src=t.dataset.src;lo.unobserve(t)}}),{rootMargin:'1600px 0px'});fr.forEach(f=>lo.observe(f))}else fr.forEach(f=>f.src=f.dataset.src)}}
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
