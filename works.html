@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2222%22 fill=%22%232F6BFF%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1217f">
+<link rel="stylesheet" href="style.css?v=1217g">
 <script>{let l="zh";try{l=localStorage.getItem("lang")||"zh"}catch(e){}if(/^#en(-|$)/.test(location.hash))l="en";document.documentElement.dataset.lang=l}</script>
 <script>{const go=()=>{const h=location.hash.slice(1),m=h.match(/^(?:(en)(?:-|$))?(?:(osl|pingan|team|early)(?:-([a-z0-9]+))?)?$/);if(h&&m){if(m[1]){document.documentElement.dataset.lang="en";try{localStorage.setItem("lang","en")}catch(e){}}if(m[2])location.replace(m[2]+".html"+(m[3]?"#"+m[3]:""))}};go();addEventListener("hashchange",()=>{go();document.querySelectorAll(".lsw button").forEach(b=>b.classList.toggle("on",b.dataset.l===document.documentElement.dataset.lang))})}</script>
 <style>
@@ -349,7 +349,7 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:re
   document.querySelector('.cover').addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;mesh.style.transform=`translate(${x*-30}px,${y*-30}px)`;const cp=document.querySelector('.cv-p');if(cp)cp.style.translate=`${x*12}px 0`});
 }
 </script>
-<script src="app.js?v=1217f"></script>
+<script src="app.js?v=1217g"></script>
 <div class="wxm" id="wxm" hidden><div class="wxc"><button class="wxx" type="button" aria-label="close">×</button><img src="img/me/qr.png" alt="WeChat QR"><p><span class="zh">微信扫一扫，加我为好友</span><span class="en">Scan with WeChat to add me</span></p><small><span class="zh">添加时请备注公司</span><span class="en">Please mention your company</span></small></div></div>
 <style>.wxm{position:fixed;inset:0;z-index:9999;background:rgba(10,12,16,.55);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}.wxm[hidden]{display:none}.wxc{position:relative;background:#fff;border-radius:20px;padding:28px 28px 22px;width:min(320px,86vw);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}.wxc img{width:100%;border-radius:12px;display:block}.wxc p{margin:12px 0 2px;font-weight:600;color:#16181D}.wxc small{color:#6B707A;font-size:13px}.wxx{position:absolute;right:10px;top:6px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:#6B707A}</style>
 <script>(()=>{const m=document.getElementById('wxm');document.addEventListener('click',e=>{if(e.target.closest('[data-wx]')){e.preventDefault();m.hidden=false}else if(e.target===m||e.target.closest('.wxx'))m.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.hidden=true})})()</script>
