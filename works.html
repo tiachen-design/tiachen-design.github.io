@@ -343,8 +343,8 @@ const ch=[
  ['pingan.html','#f25c05','02','平安作品','2018.12 — 2025.02','平台设计负责人：设计体系与提效工具、AIGC 营销平台、口袋银行 APP 体验、适老化与体验管理。','img/f190-15687.jpg',['平安作品','Ping An']],
  ['xcoin.html','#5b55f0','03','XCoin 作品','2025.03 — 2025.09','资深 UI 设计师：交易平台视觉体系升级与品牌方案。','img/f724-419d.jpg',['XCoin 作品','XCoin']],
  ['lexin.html','#3366ff','04','乐信作品','2025.09 — 2025.12','消金设计负责人：礼品卡升级为买吖超市卡，购买融进借钱流程。','img/lx/l00.jpg',['乐信作品','Lexin']],
- ['early.html','#6b707a','05','更早作品','2015 — 2018',['视觉 / UI 设计师：手机 OS、智能硬件与 B 端系统。','Visual / UI designer: mobile OS, smart hardware and B2B systems.'],'img/f266-218c.jpg',['更早作品','Earlier work']],
- ['team.html','#2f6bff','06','团队管理','通用能力','平安 18 人、乐信 6 人、OSL 5 人：带团队，也保持一线交付。','img/f223-223.jpg',['团队管理','Leadership']]];
+ ['team.html','#2f6bff','06','团队管理','通用能力','平安 18 人、乐信 6 人、OSL 5 人：带团队，也保持一线交付。','img/f223-223.jpg',['团队管理','Leadership']],
+ ['early.html','#6b707a','05','更早作品','2015 — 2018',['视觉 / UI 设计师：手机 OS、智能硬件与 B 端系统。','Visual / UI designer: mobile OS, smart hardware and B2B systems.'],'img/f266-218c.jpg',['更早作品','Earlier work']]];
 document.getElementById('cards').innerHTML=ch.map((c,i)=>false?'':`<a class="cc rv d${Math.min(i,4)}" href="${c[0]}" data-color="${c[1]}" data-label="${c[3]}" data-label-en="${c[7][1].replace('&amp;','&')}" style="--c:${c[1]}"><div class="im"><img src="${c[6]}" alt=""></div><div class="hd"><b>${B(c[7])}</b><time>${B([c[4],c[4].replace('至今','Now')])}</time></div></a>`).join('');
 
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.disconnect()}}),{threshold:.5}).observe(document.getElementById('line'));
