@@ -16,7 +16,7 @@ if(host&&window.CH){
     ? `<div class="vslot rv">${it.video?`<video src="${esc(it.video)}" controls preload="metadata"></video>`:`<div><b>${L({zh:'视频位',en:'Video'})}</b><br>${L(it.cap)}</div>`}</div>`
     : /\.mp4$|^data:video/.test(it[0])
     ? `<figure class="slide anim rv${it[2]==='wide'?' wide':''}${i%2?' d1':''}"><div class="frame"><video muted loop playsinline preload="none" poster="${esc(it[3]||it[0].replace(/\.mp4$/,'.jpg'))}" src="${esc(it[0])}" aria-label="${esc(Z(it[1])||'')}"></video><span class="animtag">${L({zh:'动效',en:'Motion'})}</span></div></figure>`
-    : `<figure class="slide rv${it[2]==='wide'?' wide':''}${i%2?' d1':''}"><div class="frame"><img loading="lazy" decoding="async" src="${esc(it[0])}"${/^img\/.+\.(jpe?g|png)$/.test(it[0])?` srcset="${esc(it[0].replace(/\.(jpe?g|png)$/,'@m.jpg'))} 1000w, ${esc(it[0])} 2880w" sizes="(max-width: 900px) 100vw, 1200px"`:''} alt="${esc(Z(it[1])||'')}"></div></figure>`;
+    : `<figure class="slide rv${it[2]==='wide'?' wide':''}${i%2?' d1':''}"><div class="frame"><img loading="lazy" decoding="async" src="${esc(it[0])}"${/^img\/.+\.(jpe?g|png)$/.test(it[0])?` srcset="${esc(it[0].replace(/\.(jpe?g|png)$/,'@m.jpg'))} 1600w, ${esc(it[0])} 2880w" sizes="(max-width: 900px) 100vw, 1200px"`:''} alt="${esc(Z(it[1])||'')}"></div></figure>`;
   const grid=(items,two)=>{let n=0;return `<div class="slides${(window.CH.two||two)?' two':''}">${items.map(it=>fig(it,it.strip!==undefined||it.embed!==undefined||it.video!==undefined?n:n++)).join('')}</div>`};
   host.innerHTML=window.CH.sections.map(s=>`<section class="case" id="${esc(s.id)}"><div class="wrap">
     ${s.nohead?"":`<div class="case-head"><div class="rv"><small>${L(s.tag)}</small><h2>${L(s.title)}</h2>${s.desc?`<p>${L(s.desc)}</p>`:''}</div>
