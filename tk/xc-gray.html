@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XCoin 灰阶升级</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Inter:wght@400;600&display=swap">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0B0F1A}
+.sl{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;font-family:"Noto Sans SC",sans-serif;color:#E8EAF0;background:#0B0F1A;overflow:hidden}
+.bc{position:absolute;left:120px;top:72px;font:500 15px/20px "Geist Mono",monospace;color:#8A8FA0;letter-spacing:.04em}.bc b{color:#4D7CFF;font-family:Inter;font-weight:600;margin-right:14px}
+h1{position:absolute;left:120px;top:136px;margin:0;font-size:54px;line-height:72px;font-weight:700;color:#fff}
+.sb{position:absolute;left:120px;top:222px;margin:0;font-size:22px;line-height:32px;color:#8A8FA0;transition:opacity .3s}
+.tg{position:absolute;right:120px;top:150px;display:flex;padding:5px;border-radius:999px;background:#161B28;border:1px solid #232A3B}
+.tg button{all:unset;cursor:pointer;padding:12px 26px;border-radius:999px;font-size:18px;color:#8A8FA0;transition:background .3s,color .3s}
+.tg button.on{background:#2F54EB;color:#fff}
+.hint{position:absolute;right:124px;top:222px;font-size:15px;color:#5D6375}
+/* 左：叠加公式 */
+.fx{position:absolute;left:120px;top:300px;width:900px;height:700px}
+.fh{display:grid;grid-template-columns:190px 40px 190px 40px 190px 1fr;align-items:end;font-size:15px;color:#8A8FA0;height:28px}
+.fh span{text-align:center}
+.rows{margin-top:12px;display:grid;gap:2px}
+.r{display:grid;grid-template-columns:190px 40px 190px 40px 190px 1fr;align-items:center;transition:opacity .2s}
+.r i{display:block;height:100%;border-radius:4px}
+.r .op{height:100%;display:grid;place-items:center;border-radius:4px;font:500 14px "Geist Mono",monospace;color:#fff;background:#0707FF}
+.r .op.bad{box-shadow:inset 0 0 0 2px #FF8A3D}
+.r em{font-style:normal;text-align:center;color:#5D6375;font-size:18px}
+.r .hx{padding-left:20px;font:400 14px "Geist Mono",monospace;color:#8A8FA0;opacity:0;transition:opacity .2s}
+.rows:hover .r{opacity:.45}.rows .r:hover{opacity:1}.r:hover .hx{opacity:1}
+/* 右：界面示意 */
+.pv{position:absolute;left:1100px;top:380px;width:700px;height:520px;border-radius:20px;overflow:hidden;transition:background .5s}
+.pv .cap{position:absolute;left:0;top:-30px;font-size:15px;color:#8A8FA0}
+.pv .in{position:absolute;inset:0;padding:28px;display:grid;grid-template-rows:56px 1fr;gap:20px}
+.pv .bar,.pv .card{border-radius:14px;transition:background .5s,border-color .5s}
+.pv .bar{display:flex;align-items:center;gap:14px;padding:0 20px;border:1px solid}
+.pv .main{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pv .card{border:1px solid;padding:22px;display:flex;flex-direction:column;gap:14px}
+.ln{height:12px;border-radius:6px;transition:background .5s}
+.dv{height:1px;transition:background .5s}
+.pv .note{position:absolute;left:0;bottom:-34px;font-size:14px;color:#5D6375}
+.ft{position:absolute;left:120px;bottom:40px;font:400 13px "Geist Mono",monospace;color:#5D6375;letter-spacing:.04em}
+</style><meta name="robots" content="noindex,nofollow"><style id="gh-privacy">[data-wx],.wxi,.wxm,.sf-qb,.qr,.qrz{display:none!important}</style></head><body><div class="sl" id="sl">
+<div class="bc"><b>XCoin</b>/ 交易平台视觉升级</div>
+<h1>重建灰阶：统一叠加方式</h1>
+<p class="sb" id="sb"></p>
+<div class="tg"><button data-m="b">Before · 旧灰阶</button><button data-m="a" class="on">After · 新灰阶</button></div>
+<div class="hint">悬停色块看色值</div>
+<div class="fx"><div class="fh" id="fh"></div><div class="rows" id="rows"></div></div>
+<div class="pv" id="pv"><div class="cap">用这套灰阶搭出的界面层级（示意）</div><div class="in">
+ <div class="bar" id="bar"><div class="ln" style="width:90px" data-k="t"></div><div class="ln" style="width:60px" data-k="m"></div><div class="ln" style="width:60px" data-k="m"></div><div class="ln" style="width:60px;margin-left:auto" data-k="m"></div></div>
+ <div class="main">
+  <div class="card" data-c><div class="ln" style="width:55%" data-k="t"></div><div class="ln" style="width:80%" data-k="m"></div><div class="dv"></div><div class="ln" style="width:70%" data-k="m"></div><div class="ln" style="width:50%" data-k="m"></div><div class="ln" style="width:62%" data-k="m"></div><div class="dv"></div><div class="ln" style="width:40%" data-k="t"></div></div>
+  <div class="card" data-c><div class="ln" style="width:45%" data-k="t"></div><div class="dv"></div><div class="ln" style="width:85%" data-k="m"></div><div class="ln" style="width:75%" data-k="m"></div><div class="ln" style="width:80%" data-k="m"></div><div class="ln" style="width:60%" data-k="m"></div><div class="dv"></div><div class="ln" style="width:65%" data-k="m"></div><div class="ln" style="width:55%" data-k="m"></div></div>
+ </div></div>
+ <div class="note">示意只用左侧色阶里的颜色：背景、卡片、分割线、次要文字、主要文字</div>
+</div>
+<div class="ft">TIA CHEN  ·  PORTFOLIO 2026</div>
+</div>
+<script>
+const D={
+ b:{sub:'旧灰阶：蓝色叠加透明度 4%–7% 不统一，叠出的色阶偏蓝紫，日夜间表现不一。',
+  g:['#EDEDED','#BABABA','#8A8A8A','#656565','#555555','#454545','#353535','#333333','#2B2B2B','#242424','#1D1D1D','#131313'],
+  o:['6%','7%','7%','6%','6%','6%','5%','5%','5%','5%','5%','4%'],
+  r:['#DFDFEE','#ADADBF','#808092','#5F5F6E','#50505F','#414150','#32323F','#30303D','#292936','#22222F','#1C1C29','#12121C'],
+  ui:{bg:11,card:9,line:6,m:3,t:0},head:['基础灰','','蓝色叠加','','叠加结果','']},
+ a:{sub:'新灰阶：蓝色色阶统一 6% 叠加，15 级梯度均匀，偏色更轻。',
+  g:['#F7F7F7','#F2F2F2','#E0E0E0','#CCCCCC','#B8B8B8','#A3A3A3','#949494','#808080','#6B6B6B','#5C5C5C','#474747','#333333','#1F1F1F','#141414','#000000'],
+  bl:['#EAEEFD','#D5DDFB','#C1CCF9','#ACBBF7','#97A9F5','#8298F3','#6D87F1','#5976EF','#4263ED','#2F54EB','#2A4CD3','#2643BC','#213BA4','#13225E','#09112F'],
+  r:['#F6F6F7','#F1F1F3','#DEDFE2','#CACBCF','#B6B7BB','#A1A2A7','#919399','#7D7F86','#696B73','#5A5C65','#45474F','#32343B','#1F2027','#141519','#010103'],
+  ui:{bg:13,card:12,line:10,m:6,t:1},head:['基础灰','','蓝色色阶 · 统一 6%','','叠加结果','']}};
+const $=id=>document.getElementById(id);
+function show(m){const d=D[m];$('sb').textContent=d.sub;
+ document.querySelectorAll('.tg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+ $('fh').innerHTML=d.head.map(h=>`<span>${h}</span>`).join('');
+ const n=d.r.length,H=Math.floor((636-(n-1)*2)/n);
+ $('rows').innerHTML=d.r.map((r,i)=>{const mid=m==='b'?`<div class="op${d.o[i]!=='6%'?' bad':''}">${d.o[i]}</div>`:`<i style="background:${d.bl[i]}"></i>`;
+  return `<div class="r" style="height:${H}px"><i style="background:${d.g[i]}"></i><em>+</em>${mid}<em>=</em><i style="background:${r}"></i><span class="hx">${d.g[i]} → ${r}</span></div>`}).join('');
+ const c=k=>d.r[d.ui[k]];
+ $('pv').style.background=c('bg');
+ const bar=$('bar');bar.style.background=c('card');bar.style.borderColor=c('line');
+ document.querySelectorAll('[data-c]').forEach(e=>{e.style.background=c('card');e.style.borderColor=c('line')});
+ document.querySelectorAll('.dv').forEach(e=>e.style.background=c('line'));
+ document.querySelectorAll('.ln').forEach(e=>e.style.background=c(e.dataset.k));
+}
+document.querySelectorAll('.tg button').forEach(b=>b.onclick=()=>show(b.dataset.m));
+show('a');
+const sl=$('sl'),fit=()=>{sl.style.transform='scale('+(innerWidth/1920)+')'};fit();addEventListener('resize',fit);
+</script></body></html>

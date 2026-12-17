@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>22 modules</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Inter:wght@300;400;600&display=swap">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#fff}
+.sl{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;font-family:"Noto Sans SC",sans-serif;color:#111214;background:#fff;overflow:hidden}
+.lg{position:absolute;left:64px;top:48px;width:40px;height:22px}.bc{position:absolute;left:120px;top:50px;font-size:15px;color:#86888F;white-space:pre}
+.lv{position:absolute;right:64px;top:50px;font:500 15px/20px "Geist Mono",monospace;color:#2F8F1C;letter-spacing:.06em}.lv::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#5DCE00;margin-right:10px;vertical-align:1px}
+h1{position:absolute;left:120px;top:124px;margin:0;font-size:54px;line-height:72px;font-weight:700}
+.sb{position:absolute;left:120px;top:208px;margin:0;font-size:22px;line-height:32px;color:#86888F}
+.st{position:absolute;left:120px;top:290px;width:1180px;height:738px;border-radius:20px;background:#F2F4F7;overflow:hidden}
+.st img{position:absolute;left:28px;top:28px;width:1124px;height:682px;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 20px 50px -20px rgba(17,18,20,.35);opacity:0;transform:translateY(10px) scale(.985);transition:opacity .18s,transform .28s}
+.st img.on{opacity:1;transform:none}
+.tag{position:absolute;left:52px;bottom:48px;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 18px;border-radius:999px;background:rgba(17,18,20,.86);color:#fff;font:500 18px/24px "Noto Sans SC",sans-serif;backdrop-filter:blur(6px)}
+.tag b{font:600 16px/24px "Geist Mono",monospace;color:#B8F53D}
+.ls{position:absolute;left:1340px;top:290px;width:460px;height:738px;display:flex;flex-direction:column}
+.big{display:flex;align-items:baseline;gap:14px;padding-bottom:18px;border-bottom:1px solid #E6E9EF}
+.big b{font:300 96px/1 Inter,sans-serif;letter-spacing:-.03em}.big span{font-size:20px;color:#86888F}
+.big i{font-style:normal;font:500 18px "Geist Mono",monospace;color:#2F8F1C;margin-left:auto}
+ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:20px;row-gap:2px}
+li{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:8px;font-size:16px;line-height:22px;color:#5B5F68;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s,color .15s}
+li span{min-width:0;overflow:hidden;text-overflow:ellipsis}li small{flex:none;font:400 12px "Geist Mono",monospace;color:#B0B4BC}
+li.on{background:#111214;color:#fff!important}li.on small{color:#B8F53D}li.seen{color:#111214}
+.ctl{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:15px;color:#86888F}
+.ctl button{all:unset;cursor:pointer;padding:9px 18px;border-radius:999px;background:#111214;color:#fff;font:500 15px "Noto Sans SC",sans-serif}
+.bar{position:absolute;left:0;bottom:0;height:4px;background:#5DCE00;width:0;z-index:3}
+</style><meta name="robots" content="noindex,nofollow"><style id="gh-privacy">[data-wx],.wxi,.wxm,.sf-qb,.qr,.qrz{display:none!important}</style></head><body><div class="sl" id="sl">
+<div class="lg"><svg width="40" height="22" viewBox="0 0 40 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.14648 0.0175781C9.54202 0.0175781 12.2937 2.76859 12.2939 6.16406V15.8369C12.2938 19.2325 9.54209 21.9834 6.14648 21.9834C2.7511 21.9831 0.000132893 19.2323 0 15.8369V6.16406C0.000259084 2.76875 2.75117 0.0178375 6.14648 0.0175781ZM32.7822 15.9014C32.7822 17.302 33.9187 18.4346 35.3164 18.4346H39.2861V21.9834H35.3604C31.9765 21.9834 29.2345 19.2413 29.2344 15.8574V0.523438H32.7822V15.9014ZM20.4619 0.0263672C23.993 -0.1443 26.9092 2.67225 26.9092 6.16504H23.3604C23.3574 4.55857 21.9045 3.29287 20.2422 3.61621C19.2271 3.81335 18.4081 4.63428 18.2139 5.65234C18.1992 5.72878 18.1875 5.8054 18.1787 5.88184C18.0757 6.87927 18.6321 7.83276 19.5059 8.32715L23.8496 10.7783C25.6856 11.8141 26.9092 13.7331 26.9092 15.8398C26.9092 15.9692 26.9063 16.102 26.8975 16.2344C26.7001 19.3179 24.1491 21.8275 21.0625 21.9746C17.5316 22.1452 14.6154 19.3295 14.6152 15.8369H18.1641C18.1671 17.4434 19.6208 18.7083 21.2832 18.3848C22.2984 18.1876 23.1163 17.3668 23.3105 16.3486C23.3253 16.2721 23.3369 16.1956 23.3457 16.1191C23.4487 15.1216 22.8925 14.1682 22.0186 13.6738L17.6758 11.2227C15.8397 10.1869 14.6152 8.26796 14.6152 6.16113C14.6152 6.03191 14.6182 5.89973 14.627 5.76758C14.8241 2.68396 17.3754 0.173732 20.4619 0.0263672ZM6.14648 3.56641C4.70192 3.56667 3.53125 4.73799 3.53125 6.18262V15.8193C3.53142 17.2638 4.70203 18.4343 6.14648 18.4346C7.59116 18.4346 8.76252 17.264 8.7627 15.8193V6.18262C8.7627 4.73783 7.59127 3.56641 6.14648 3.56641Z" fill="#111214"/></svg>
+</div><div class="bc">/     设计系统驱动 AI 交付</div><div class="lv">LIVE</div>
+<h1>OSL Business Global · 22 个模块</h1>
+<p class="sb">4 名设计师、约 2 个月，用同一套组件库与 skill 交付。下面是各模块的真实设计稿。</p>
+<div class="st" id="st"><div class="tag"><b id="tn">01</b><span id="tt"></span></div><div class="bar" id="bar"></div></div>
+<div class="ls"><div class="big"><b id="cnt">0</b><span>/ 22 个模块</span><i id="sc">0 屏</i></div><ol id="ol"></ol>
+<div class="ctl"><button id="pp">暂停</button><span>悬停名称可定位到对应模块</span></div></div>
+</div>
+<script>
+const N=["Menu 导航框架", "Sign-in 登录与邀请", "Notice 消息通知", "Contact Us 联系客服", "KYB 企业认证", "Global Account 全球账户", "Profile 个人设置", "Overview 总览", "Wallet Address 钱包地址", "Counterparty 交易对手", "Earn 理财", "Payout 付款与划转", "Transactions 交易记录", "Convert 兑换", "OTC Desk", "Card 卡片", "Rewards 奖励", "StableHub", "Report 报表", "Approvals 审批", "Developers 开发者", "Settings 企业设置"],S=[[1, "01-b.jpg"], [2, "02-a.jpg"], [3, "03-a.jpg"], [4, "04-a.jpg"], [5, "05-a.jpg"], [6, "06-a.jpg"], [7, "07-a.jpg"], [8, "08-a.jpg"], [9, "09-a.jpg"], [10, "10-a.jpg"], [11, "11-a.jpg"], [12, "12-a.jpg"], [13, "13-a.jpg"], [14, "14-a.jpg"], [15, "15-a.jpg"], [16, "16-a.jpg"], [17, "17-a.jpg"], [18, "18-a.jpg"], [19, "19-a.jpg"], [20, "20-a.jpg"], [21, "21-a.jpg"], [22, "22-a.jpg"], [2, "02-b.jpg"], [3, "03-b.jpg"], [4, "04-b.jpg"], [5, "05-b.jpg"], [6, "06-b.jpg"], [7, "07-b.jpg"], [8, "08-b.jpg"], [9, "09-b.jpg"], [10, "10-b.jpg"], [11, "11-b.jpg"], [12, "12-b.jpg"], [13, "13-b.jpg"], [14, "14-b.jpg"], [15, "15-b.jpg"], [16, "16-b.jpg"], [17, "17-b.jpg"], [18, "18-b.jpg"], [19, "19-b.jpg"], [20, "20-b.jpg"], [21, "21-b.jpg"], [22, "22-b.jpg"], [5, "05-c.jpg"], [8, "08-c.jpg"], [10, "10-c.jpg"], [11, "11-c.jpg"]];
+const sl=document.getElementById('sl');const fit=()=>{sl.style.transform='scale('+(innerWidth/1920)+')'};fit();addEventListener('resize',fit);
+const st=document.getElementById('st'),ol=document.getElementById('ol');
+ol.innerHTML=N.map((n,i)=>'<li data-m="'+(i+1)+'"><small>'+String(i+1).padStart(2,'0')+'</small>'+n+'</li>').join('');
+const imgs=S.map(([m,f])=>{const im=new Image();im.src='m/'+f;im.alt=N[m-1];st.appendChild(im);return im});
+let i=-1,run=true,seen=new Set(),shots=0,timer;
+function show(k){imgs.forEach((im,j)=>im.classList.toggle('on',j===k));const m=S[k][0];document.getElementById('tn').textContent=String(m).padStart(2,'0');document.getElementById('tt').textContent=N[m-1];
+ seen.add(m);document.getElementById('cnt').textContent=seen.size;shots=Math.max(shots,k+1);document.getElementById('sc').textContent=shots+' 屏';
+ ol.querySelectorAll('li').forEach(li=>{const v=+li.dataset.m;li.classList.toggle('on',v===m);if(seen.has(v))li.classList.add('seen')});
+ document.getElementById('bar').style.width=((k+1)/S.length*100)+'%'}
+function step(){i=(i+1)%S.length;show(i);const fast=i<S.length/3?520:300;timer=setTimeout(()=>{if(run)step()},fast)}
+document.getElementById('pp').onclick=e=>{run=!run;e.target.textContent=run?'暂停':'继续';if(run)step();else clearTimeout(timer)};
+ol.querySelectorAll('li').forEach(li=>li.onmouseenter=()=>{const m=+li.dataset.m;const k=S.findIndex(s=>s[0]===m);if(k<0)return;run=false;clearTimeout(timer);document.getElementById('pp').textContent='继续';i=k;show(k)});
+let started=false;const go=()=>{if(started)return;started=true;step()};
+try{new IntersectionObserver((en,ob)=>{en.forEach(e=>{if(e.isIntersecting){go();ob.disconnect()}})},{threshold:[.4]}).observe(sl)}catch(e){go()}
+setTimeout(go,4000);
+</script></body></html>

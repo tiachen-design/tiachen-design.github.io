@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陈田华 · 设计作品</title>
+<meta name="claude:search" content="个人设计作品网站。首页是个人介绍：封面、履历、核心能力和目录，白底配柔和蓝色渐变与轻动效；从目录进入各段经历的作品章节，可滚动浏览或用演示模式逐页翻看。类似设计师个人作品站点。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2222%22 fill=%22%232F6BFF%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>{let l="zh";try{l=localStorage.getItem("lang")||"zh"}catch(e){}if(/^#en(-|$)/.test(location.hash))l="en";document.documentElement.dataset.lang=l}</script>
+<script>{const go=()=>{const h=location.hash.slice(1),m=h.match(/^(?:(en)(?:-|$))?(?:(osl|pingan|team|early)(?:-([a-z0-9]+))?)?$/);if(h&&m){if(m[1]){document.documentElement.dataset.lang="en";try{localStorage.setItem("lang","en")}catch(e){}}if(m[2])location.replace(m[2]+".html"+(m[3]?"#"+m[3]:""))}};go();addEventListener("hashchange",()=>{go();document.querySelectorAll(".lsw button").forEach(b=>b.classList.toggle("on",b.dataset.l===document.documentElement.dataset.lang))})}</script>
+<style>
+.pg{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;padding:clamp(24px,3vw,40px) 0}
+.pg>.wrap{position:relative;flex:1;display:flex;flex-direction:column;width:100%}
+.ph{display:flex;justify-content:space-between;align-items:center}
+.ph .no{display:none}
+.pg:not(.cover) .ph{display:none}
+.cover .ph .ey{visibility:hidden}
+.pf{margin-top:auto;padding-top:32px;font-family:"Geist Mono";font-size:11px;letter-spacing:.08em;color:var(--mute)}
+.mesh{position:absolute;inset:-10%;filter:blur(70px);pointer-events:none}
+.mesh b{position:absolute;border-radius:50%}
+@keyframes m1{to{transform:translate(-6%,8%) scale(1.08)}}
+@keyframes m2{to{transform:translate(8%,10%) scale(.92)}}
+@keyframes m3{to{transform:translate(-30%,-20%) scale(1.2)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.cc.strip{grid-column:1/-1;position:relative;overflow:hidden;background:#fafbfc!important;display:flex;align-items:center;gap:16px;padding:22px 28px;border:1px solid var(--line);border-radius:18px;background:#fafbfc;transition:background .3s}.cc.strip:hover{background:#f3f5f7!important}.cc.strip::before,.cc.strip::after{display:none!important}.cc.strip em{font-style:normal;font-family:"Geist Mono";font-size:12px;color:var(--c)}.cc.strip b{font-size:clamp(17px,1.5vw,20px)}.cc.strip time{font-family:"Geist Mono";font-size:12px;color:var(--mute)}.cc.strip p{margin:0 0 0 auto!important;font-size:14px;color:var(--ink2)}.cc.strip i{font-style:normal;color:var(--c);transition:transform .3s}.cc.strip:hover i{transform:translateX(6px)}@media(max-width:760px){.cc.strip{flex-wrap:wrap}.cc.strip p{margin:0;width:100%}}
+.cc.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(16px,2vw,24px);border:1px solid var(--line);border-radius:24px;background:#f6f8fc}.cc.wide .im{margin:0}.cc.wide .tx em{font-style:normal;font-family:"Geist Mono";font-size:12px;color:var(--c)}.cc.wide .tx b{display:block;margin:10px 0 12px;font-size:clamp(22px,2.2vw,30px)}.cc.wide .tx p{margin:0;color:var(--ink2);font-size:15px;line-height:1.7;max-width:30em}.cc.wide .tx i{display:inline-block;margin-top:18px;font-style:normal;color:var(--c);transition:transform .3s}.cc.wide:hover .tx i{transform:translateX(6px)}@media(max-width:760px){.cc.wide{grid-template-columns:1fr}}
+#cards{display:grid!important}
+#cards2 .acc{display:flex;gap:14px;height:clamp(220px,20vw,280px)}
+#cards2 .acc .cc{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px 24px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#fff;transition:flex .7s cubic-bezier(.2,.7,.2,1),box-shadow .4s;box-shadow:0 20px 40px -32px rgba(20,40,90,.3)}
+#cards2 .acc .cc::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--c) 55%,transparent) 0%,color-mix(in srgb,var(--c) 18%,transparent) 38%,transparent 70%);opacity:.55;transition:opacity .6s}
+#cards2 .acc .cc.on::before{opacity:1}
+#cards2 .acc .cc.on{flex:2.6}
+#cards2 .acc .cc>*{position:relative}
+#cards2 .acc .cc .top{display:flex;justify-content:space-between;gap:10px;font-family:"Geist Mono";font-size:12px;color:var(--mute);white-space:nowrap}
+#cards2 .acc .cc .top em{font-style:normal;color:var(--c);font-size:13px}
+#cards2 .acc .cc .bt b{display:block;font-size:clamp(20px,1.8vw,26px);white-space:nowrap}
+#cards2 .acc .cc .bt p{margin:10px 0 0;font-size:14px;line-height:1.65;color:var(--ink2);max-width:28em;opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s;height:0;overflow:hidden}
+#cards2 .acc .cc.on .bt p{opacity:1;transform:none;height:auto}
+#cards2 .acc .cc>i{position:absolute;right:22px;bottom:24px;font-style:normal;color:var(--c);opacity:0;transition:opacity .4s,transform .3s}
+#cards2 .acc .cc.on>i{opacity:1}#cards2 .acc .cc.on:hover>i{transform:translateX(5px)}
+#cards2 .tbar{display:flex;align-items:center;gap:16px;margin-top:14px;padding:20px 26px;border:1px solid var(--line);border-radius:18px;background:#f7f8fa;transition:background .3s}
+#cards2 .tbar:hover{background:#f0f2f6}
+#cards2 .tbar em{font-style:normal;font-family:"Geist Mono";font-size:12px;color:var(--mute)}
+#cards2 .tbar b{font-size:17px}
+#cards2 .tbar .tg{font-size:12px;color:var(--mute);padding:3px 10px;border:1px solid var(--line);border-radius:99px}
+#cards2 .tbar p{margin:0 0 0 auto;font-size:14px;color:var(--ink2)}
+#cards2 .tbar i{font-style:normal;transition:transform .3s}#cards2 .tbar:hover i{transform:translateX(6px)}
+@media(max-width:860px){#cards2 .acc{flex-direction:column;height:auto}#cards2 .acc .cc,#cards2 .acc .cc.on{flex:none;min-height:180px}#cards2 .acc .cc .bt p{opacity:1;transform:none;height:auto}#cards2 .acc .cc::before{opacity:1}#cards2 .tbar{flex-wrap:wrap}#cards2 .tbar p{margin:0;width:100%}}
+</style>
+<style>.pf{display:none!important}.abl .glow,.cvp .glow,.toc .glow{display:none!important}.tochd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}.tochd .h2{margin-bottom:0}.tochd .cta{margin:0!important}.tochd .go1{padding:5px 5px 5px 20px!important;gap:12px!important}.tochd .go1 b{font-size:14px!important}.tochd .go1 i{width:34px!important;height:34px!important}.abl .h2,.toc .h2{font-size:clamp(24px,2.2vw,32px)!important}.toc .h2{text-align:left!important;margin-left:0!important;margin-right:0!important}.toc .cards{max-width:none!important;margin:0!important;padding-top:28px!important}.toc .cta{justify-content:flex-start!important}.toc .lead{display:none!important}.toc .cc .hd b{font-size:16px!important}.toc .cc .hd{margin-top:12px!important}.toc .cc p{font-size:13px!important;margin-top:6px!important}.abl .qt{display:none!important}.abl .h2{margin-top:24px!important}.abl .caps{margin-top:28px!important}.abl .cap{min-height:300px!important}.abl .cap .n{margin-top:22px!important}.pg.abl{padding-top:40px!important;padding-bottom:40px!important}.pg.cvp,.pg.abl{min-height:auto!important;padding-top:56px!important;padding-bottom:56px!important}</style>
+<style>
+/* 12-16 fixes */
+.job>img,.lgs{flex:none}
+#cards .cc .hd,.cc .hd{display:none!important}
+.cc.gd ol{gap:8px}
+.cc.gd li{padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid var(--line);font-size:12.5px;line-height:1.2}
+#cards .cc.gd li::after,.cc.gd li:not(:last-child)::after{content:none!important;display:none!important}
+.cc.gd li::before{width:6px;height:6px}
+@media(max-width:640px){.cover .slg{margin-top:14px!important}.cover .nm{margin-bottom:0!important}.trk{display:none!important}.cc.gd ol{display:none}}
+</style><meta name="robots" content="noindex,nofollow"><style id="gh-privacy">[data-wx],.wxi,.wxm,.sf-qb,.qr,.qrz{display:none!important}</style></head>
+<body>
+<div class="curtain"><span></span></div>
+
+<style>
+.cover .mesh .a{width:62%;height:90%;right:-12%;top:-34%;background:#2f6bff;opacity:.9;animation:m1 18s ease-in-out infinite alternate}
+.cover .mesh .b{width:40%;height:55%;right:16%;top:-18%;background:#8fb0ff;opacity:.7;animation:m2 22s ease-in-out infinite alternate}
+.cover .mesh .c{width:10%;height:26%;right:-2%;top:36%;background:#ff8a6b;opacity:.55;animation:m3 14s ease-in-out infinite alternate}
+.cover .mesh .d{width:26%;height:30%;left:-8%;bottom:-6%;background:#c8f0a8;opacity:.35;animation:m2 24s ease-in-out infinite alternate-reverse}
+.pg.cover{min-height:0;height:clamp(420px,50vh,520px);padding-bottom:0}
+.cover .wrap{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);grid-template-rows:auto 1fr}
+.cover .ph{grid-column:1/-1}
+.cv-t{align-self:center;padding:40px 0}
+.cv-t>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.pill{display:inline-block;padding:7px 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:clamp(13px,1.2vw,16px)}
+.nm{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 20px;font-size:clamp(56px,8vw,112px);font-weight:900;line-height:1;letter-spacing:.02em;margin:20px 0 14px;animation-delay:.08s!important}
+.nm .yr2{font-family:"Inter";font-weight:300;font-size:.34em;letter-spacing:0;color:var(--ink2)}
+html[data-lang=en] .nm{font-family:"Inter";letter-spacing:-.03em;font-weight:800}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;animation-delay:.24s!important}
+.chs a{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.75);backdrop-filter:blur(6px);font-size:14px;font-weight:500;transition:transform .25s,border-color .25s}
+.chs a:hover{transform:translateY(-2px);border-color:#c9d6f5}
+.chs i{width:8px;height:8px;border-radius:50%}
+.sub2{font-size:clamp(16px,1.6vw,20px);color:var(--ink2);animation-delay:.16s!important}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;animation-delay:.24s!important}
+.tags span{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.7);backdrop-filter:blur(6px);font-size:14px;color:var(--ink2)}
+.cv-p{position:relative;align-self:end;justify-self:center;width:min(100%,440px);margin-bottom:0;animation:up 1.2s .25s cubic-bezier(.2,.7,.2,1) both}
+.cv-p img{width:100%;filter:drop-shadow(0 20px 36px rgba(10,40,110,.18))}
+.cover .pf{position:relative;z-index:1}
+@media(max-width:860px){.pg.cover{height:auto}.cover .wrap{grid-template-columns:1fr}.cv-p{display:none}}
+.cover .wrap{grid-template-columns:1fr!important}
+.cover .slg{margin-top:28px;font-size:clamp(20px,1.9vw,28px);font-weight:600;line-height:1.5;color:var(--ink,#16181D);max-width:30em}.cover .slg b{color:#2f6bff;font-weight:600}.cover .kd{margin-top:14px;font-size:15px;color:var(--ink2,#3A3E47);letter-spacing:.02em}.cover .kd i{font-style:normal;color:#b5b9c2;margin:0 10px}.cover .chs{margin-top:36px}
+.cover .chs{display:none!important}
+.cover .slg{position:relative;margin-top:36px}.cover .slg .q1,.cover .slg .q2{color:#2f6bff;opacity:.35;font-size:1em;line-height:0;display:inline-block}.cover .slg .q1{margin-right:.4em;vertical-align:.2em}.cover .slg .q2{margin-left:.4em;vertical-align:.2em}
+.cover .cvgo{display:none!important}.cover .kd{display:none!important}.cover .slg{color:var(--ink2,#3A3E47)!important;font-weight:500!important}.cover .slg b{font-weight:600!important}.cover .cv-t{position:relative;top:-40px}.cover .cv-t .slg{margin-top:28px!important}.cover .cv-t .pill{display:none!important}.cover .nm{margin-top:0!important}
+.cover .nm{font-size:clamp(40px,5.2vw,76px)!important;letter-spacing:.04em;margin:22px 0 6px!important}html[data-lang=en] .cover .nm{letter-spacing:-.02em}
+.cover .pill{padding:7px 16px}.cover .pava{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.9);flex:none}
+.cover .cv-t{text-align:center;margin:0 auto;display:flex;flex-direction:column;align-items:center}.cover .cv-t .nm{justify-content:center}.cover .slg{max-width:none;white-space:nowrap;font-size:clamp(18px,1.75vw,28px)}.cover .chs{justify-content:center}html[data-lang=en] .cover .slg{white-space:normal;max-width:40em}@media(max-width:860px){.cover .slg{white-space:normal}.cover .kd{font-size:12.5px}.cover .kd i{margin:0 6px}}
+.cover .mesh .a{animation:m1 11s ease-in-out infinite alternate,br 5.5s ease-in-out infinite alternate!important}
+.cover .mesh .b{animation:m2 13s ease-in-out infinite alternate,br2 7s ease-in-out infinite alternate!important}
+.cover .mesh .c{animation:m3 9s ease-in-out infinite alternate,br2 4.5s ease-in-out infinite alternate!important}
+@keyframes m1{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-12%,14%) scale(1.16)}}
+@keyframes m2{0%{transform:translate(0,0) scale(1)}100%{transform:translate(14%,16%) scale(.84)}}
+@keyframes br{0%{opacity:.72}100%{opacity:.96}}
+@keyframes br2{0%{opacity:.45}100%{opacity:.85}}
+
+</style>
+<section class="pg cover" id="top">
+  <div class="mesh" id="mesh"><b class="a"></b><b class="b"></b><b class="c"></b><b class="d"></b></div>
+  <div class="wrap">
+    <div class="ph"><div class="ey"><i></i><span class="zh">陈田华 · 设计作品</span><span class="en">Tia Chen · Portfolio</span></div><div style="display:flex;gap:8px"><a class="btn" href="index.html" style="background:rgba(255,255,255,.7)"><img src="img/me/ava3.jpg" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;margin:-10px 10px -10px -12px;vertical-align:middle"><span class="zh">简历</span><span class="en">Resume</span> ↗</a><button class="btn" type="button" data-wx style="background:rgba(255,255,255,.7)"><svg viewBox="0 0 24 24" width="36" height="36" style="width:30px;height:30px;vertical-align:middle;margin:-8px 8px -8px -8px"><path fill="currentColor" d="M9.5 3.5C5.1 3.5 1.5 6.4 1.5 10c0 2 1.1 3.8 2.9 5l-.7 2.4 2.9-1.5c.9.3 1.9.4 2.9.4h.4a5.6 5.6 0 0 1-.2-1.6c0-3.6 3.4-6.4 7.6-6.4h.4C17 5.6 13.6 3.5 9.5 3.5z"/><circle cx="6.8" cy="8.4" r="1.05" fill="#fff"/><circle cx="12.2" cy="8.4" r="1.05" fill="#fff"/><path fill="currentColor" d="M16.3 9.6c-3.6 0-6.5 2.4-6.5 5.3s2.9 5.3 6.5 5.3c.8 0 1.5-.1 2.2-.3l2.3 1.2-.6-2c1.5-1 2.5-2.5 2.5-4.2 0-2.9-2.9-5.3-6.4-5.3z"/><circle cx="14.1" cy="14" r=".9" fill="#fff"/><circle cx="18.5" cy="14" r=".9" fill="#fff"/></svg><span class="zh">微信</span><span class="en">WeChat</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="width:15px;height:15px;vertical-align:-2px;margin-left:8px"><path d="M12 5v14M5 12h14"/></svg></button><div class="lsw"><button data-l="zh">中</button><button data-l="en">EN</button></div></div></div>
+    <div class="cv-t">
+      <span class="pill"><span class="zh">产品体验设计负责人</span><span class="en">Product Experience Design Lead</span></span>
+      <h1 class="nm"><span class="zh">陈田华 · 设计作品</span><span class="en">Tia Chen · Portfolio</span></h1>
+      <p class="slg"><span class="q1" aria-hidden="true"><svg viewBox="0 0 23 17" width="1em" height="0.74em" fill="currentColor" style="transform:rotate(180deg)"><path d="M0 0h9v9l-4 8H1.5l3-8H0zM13 0h9v9l-4 8h-3.5l3-8H13z"/></svg></span><span class="zh">以<b>设计系统驱动 AI 交付</b>，让团队每个角色都能产出稳定、专业的设计</span><span class="en">Using <b>design systems to power AI delivery</b>, so every role on the team can produce consistent, professional design</span><span class="q2" aria-hidden="true"><svg viewBox="0 0 23 17" width="1em" height="0.74em" fill="currentColor"><path d="M0 0h9v9l-4 8H1.5l3-8H0zM13 0h9v9l-4 8h-3.5l3-8H13z"/></svg></span></p>
+      <p class="kd"><span class="zh">产品体验设计负责人<i>·</i>11 年+ 设计经验<i>·</i>3 套金融设计系统<i>·</i>最大带 18 人</span><span class="en">Product Experience Design Lead<i>·</i>11+ years in design<i>·</i>3 financial design systems<i>·</i>Led teams of up to 18</span></p>
+      <div class="cvgo"><a class="go1" href="osl.html" data-label="OSL 作品" data-label-en="OSL" data-color="#4fc000"><b><span class="zh">去看作品</span><span class="en">View work</span></b><i>→</i></a></div>
+      <div class="chs">
+        <a href="osl.html" data-label="OSL 作品" data-color="#4fc000" data-label-en="OSL"><span class="zh">OSL 作品</span><span class="en">OSL</span></a>
+        <a href="pingan.html" data-label="平安作品" data-color="#f25c05" data-label-en="Ping An"><span class="zh">平安作品</span><span class="en">Ping An</span></a>
+        <a href="xcoin.html" data-label="XCoin 作品" data-color="#5b55f0" data-label-en="XCoin"><span class="zh">XCoin 作品</span><span class="en">XCoin</span></a>
+        <a href="early.html" data-label="更早作品" data-color="#7c5cff" data-label-en="Earlier work"><span class="zh">更早作品</span><span class="en">Earlier work</span></a>
+        <a href="team.html" data-label="团队管理" data-color="#2f6bff" data-label-en="Leadership"><span class="zh">团队管理</span><span class="en">Leadership</span></a>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<style>
+.cvp .glow{width:46vw;height:46vw;left:-14vw;bottom:-22vw;background:#bcd0ff;opacity:.5}
+.cvg{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:32px}
+@media(max-width:900px){.cvg{grid-template-columns:1fr}}
+.h2{font-size:clamp(30px,3.4vw,52px);font-weight:700}
+.cvp .h2{font-size:clamp(28px,3vw,46px)}
+.lead{margin-top:20px;color:var(--ink2);max-width:40ch}
+.trk{margin-top:44px}
+.trk small{font-size:12px;color:var(--mute)}
+.line{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
+.line::before,.line::after{content:"";position:absolute;left:5px;right:calc(25% - 5px);top:32px;height:1px;background:var(--line)}
+.line::after{background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
+.line.in::after{transform:scaleX(1)}
+.st{opacity:0;transition:opacity .6s}
+.line.in .st{opacity:1}.line.in .st:nth-child(2){transition-delay:.4s}.line.in .st:nth-child(3){transition-delay:.8s}.line.in .st:nth-child(4){transition-delay:1.2s}
+.st em{display:block;height:20px;line-height:20px;font-style:normal;font-family:"Geist Mono";font-size:12px;color:var(--blue)}
+.st i{display:block;position:relative;z-index:1;width:11px;height:11px;margin:7px 0 10px;border-radius:50%;border:1.5px solid var(--blue);background:#fff}
+.st:last-child i{background:var(--blue)}
+.st b{display:block;font-size:15px}.st span{display:block;font-size:12px;color:var(--mute)}
+.nums{display:flex;gap:clamp(28px,5vw,64px);margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.nums b{display:block;font-family:"Inter";font-weight:300;font-size:clamp(40px,4.6vw,60px);line-height:1}
+.nums span{font-size:13px;color:var(--mute)}
+.jobs{background:#fff;border-radius:24px;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(20,40,90,.18);padding:8px clamp(16px,2.4vw,32px)}
+.job{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:center;padding:clamp(18px,2.4vw,28px) 0;border-bottom:1px solid var(--line)}
+.job:last-child{border:0}
+.job>img,.lgs{width:44px;height:44px;border-radius:12px}
+.lgs{display:flex;align-items:center;gap:1px}.lgs img{width:15px;height:15px;border-radius:4px}.lgs.two{gap:2px}.lgs.two img{width:21px;height:21px;border-radius:6px}
+.job b{display:block;font-size:16px}
+.jobs{display:block;position:relative;color:inherit;text-decoration:none;transition:transform .3s,box-shadow .3s}.jobs:hover{transform:translateY(-4px);box-shadow:0 40px 70px -30px rgba(20,40,90,.28)}
+.jgo{position:absolute;top:-16px;right:-16px;width:40px;height:40px;box-shadow:0 6px 16px -6px rgba(20,40,90,.3);border:1px solid #fff;border-radius:50%;display:grid;place-items:center;background:#F2F4F7;color:var(--ink);font-size:16px;transition:background .25s,color .25s,transform .25s}.jobs:hover .jgo{background:var(--blue);color:#fff;transform:rotate(0deg) scale(1.08)}
+.full{display:block;padding:16px 0 12px;font-size:13px;font-weight:600;color:var(--blue);border-top:1px solid var(--line)}.full:hover{text-decoration:underline}
+.jobs .job{padding:clamp(14px,1.8vw,22px) 0}.job p{font-size:13px;color:var(--mute)}
+.job time{font-family:"Geist Mono";font-size:12px;color:var(--mute);white-space:nowrap}
+</style>
+<section class="pg cvp" id="cv">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="ph"><div class="ey"><i></i>Tia Chen <span>/ <span class="zh">履历</span><span class="en">Experience</span></span></div><span class="no">01</span></div>
+    <div class="cvg">
+      <div>
+        <h2 class="h2 rv"><span class="zh">从银行、消费金融，<br>到数字资产与企业支付</span><span class="en">From banking and consumer credit to digital assets and payments</span></h2>
+        <p class="lead rv d1"><span class="zh">11 年+ 设计经验，近 8 年深耕金融。擅长强合规场景下的复杂业务流程设计，具备体验度量与体验管理经验。</span><span class="en">11+ years in design, nearly 8 in finance. Strong at complex flows in highly regulated scenarios, with hands-on UX measurement and experience management.</span></p>
+        <div class="trk rv d2"><small><span class="zh">行业轨迹</span><span class="en">Industry path</span></small>
+          <div class="line" id="line">
+            <div class="st"><em>2015</em><i></i><b><span class="zh">手机 OS</span><span class="en">Mobile OS</span></b><span><span class="zh">智能硬件</span><span class="en">Smart hardware</span></span></div>
+            <div class="st"><em>2018</em><i></i><b><span class="zh">银行</span><span class="en">Banking</span></b><span><span class="zh">平安</span><span class="en">Ping An</span></span></div>
+            <div class="st"><em>2025</em><i></i><b><span class="zh">数字资产</span><span class="en">Digital assets</span></b><span><span class="zh">消费金融</span><span class="en">Consumer finance</span></span></div>
+            <div class="st"><em>2025.12</em><i></i><b><span class="zh">企业支付</span><span class="en">Payments</span></b><span><span class="zh">交易所</span><span class="en">Exchange</span></span></div>
+          </div>
+        </div>
+              </div>
+      <a class="jobs" href="index.html" aria-label="查看完整简历"><span class="jgo" aria-hidden="true">↗</span>
+        <div class="job rv"><img src="img/me/logo-osl.png" alt=""><div><b><span class="zh">OSL 集团（863.HK）</span><span class="en">OSL Group (863.HK)</span></b><p><span class="zh">增长与体验组设计负责人</span><span class="en">Design Lead, Growth &amp; Experience</span></p></div><time><span class="zh">2025.12 — 至今</span><span class="en">2025.12 — Present</span></time></div>
+        <div class="job rv d1"><img src="img/me/logo-lexin.png" alt=""><div><b><span class="zh">乐信集团</span><span class="en">LexinFintech</span></b><p><span class="zh">消金设计负责人</span><span class="en">Design Lead, Consumer Finance</span></p></div><time>2025.09 — 2025.12</time></div>
+        <div class="job rv d1"><img src="img/me/logo-lexin2.png" alt=""><div><b>Avenir Group（XCoin）</b><p><span class="zh">资深 UI 设计师</span><span class="en">Senior UI Designer</span></p></div><time>2025.03 — 2025.09</time></div>
+        <div class="job rv d2"><img src="img/me/logo-pingan.png" alt=""><div><b><span class="zh">深圳平安综合金融服务有限公司</span><span class="en">Ping An Comprehensive Financial Services</span></b><p><span class="zh">平台设计负责人</span><span class="en">Platform Design Lead</span></p></div><time>2018.12 — 2025.02</time></div>
+        <div class="job rv d3"><div class="lgs"><img src="img/me/logo-360.png" alt=""><img src="img/me/logo-letv.png" alt=""><img src="img/me/logo-hietech.png" alt=""></div><div><b><span class="zh">360 · 乐视 · 海亿达</span><span class="en">Qihoo 360 · LeTV · Haiyida</span></b><p><span class="zh">手机 OS / 智能硬件 / B 端系统</span><span class="en">Mobile OS / Smart hardware / B2B systems</span></p></div><time>2015 — 2018</time></div>
+      </a>
+    </div>
+    <div class="pf">TIA CHEN · PORTFOLIO 2026</div>
+  </div>
+</section>
+
+<style>
+.abl .glow{width:40vw;height:40vw;right:-14vw;top:-16vw;background:#cfdcff;opacity:.6}
+.qt{position:relative;margin:48px 0 0;padding:6px 0 6px 28px;border-left:3px solid var(--blue)}
+.qt p{font-size:clamp(17px,1.7vw,22px);font-weight:700;line-height:1.55}
+html:not([data-lang=en]) .qt p{white-space:nowrap}
+@media(max-width:760px){html:not([data-lang=en]) .qt p{white-space:normal}}
+.qt .qm{position:absolute;left:18px;top:-38px;font-family:"Inter";font-weight:800;font-size:96px;line-height:1;color:var(--blue);opacity:.14;pointer-events:none}
+.cap .tg{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:12px;line-height:1.7;color:var(--ink2)}
+.cap .tg i{font-style:normal;color:#c5cad3;margin:0 2px}
+html[data-lang=en] .sub2{white-space:nowrap}
+@media(max-width:860px){html[data-lang=en] .sub2{white-space:normal}}
+html[data-lang=en] .cvg{align-items:start}
+html[data-lang=en] .cvp .h2{font-size:clamp(26px,2.4vw,34px);max-width:16em}
+html[data-lang=en] .cvp .lead{font-size:15px}
+.caps{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin-top:40px;align-content:center}
+@media(max-width:960px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.caps{grid-template-columns:1fr}}
+.cap{display:flex;flex-direction:column;min-height:400px;padding:28px 24px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,#e6eeff,#fff 46%);box-shadow:0 20px 40px -28px rgba(20,40,90,.25);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.cap:hover{transform:translateY(-8px);box-shadow:0 30px 50px -26px rgba(20,40,90,.32)}
+.cap h3{font-size:19px}
+.cap .n{margin-top:36px;font-family:"Inter";font-weight:300;font-size:clamp(48px,5vw,68px);line-height:1}
+.cap .n small{font-size:.32em;font-weight:400;margin-left:6px}
+.cap .u{margin-top:14px;font-size:14px;font-weight:600}
+.cap p{font-size:13px;color:var(--mute);margin-top:4px}
+.cap ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:auto 0 0}
+.cap li{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12px;color:var(--ink2)}
+
+/* 核心能力：线条式 */
+.caps{gap:0!important;margin-top:56px!important;border-top:1px solid var(--line)}
+.cap{min-height:0!important;padding:28px clamp(16px,2vw,28px) 4px!important;border:0!important;border-left:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important}
+.cap:first-child{border-left:0!important;padding-left:0!important}
+.cap:hover{transform:none!important;box-shadow:none!important}
+#ability .cap{position:relative}#ability .cap::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}#ability .cap:hover::before{transform:scaleX(1)}#ability .cap .ci{transition:background .3s,color .3s,transform .3s}#ability .cap:hover .ci{background:var(--blue);color:#fff;transform:translateY(-2px)}#ability .cap .ci{display:grid;place-items:center;width:40px;height:40px;margin-bottom:18px;border-radius:12px;background:#eef3ff;color:var(--blue)}#ability .cap .ci svg{width:20px;height:20px}#ability .cap h3{font-size:18px;font-weight:600;color:var(--ink)}#ability .cap p{margin-top:14px!important;font-size:14px!important;line-height:1.7;color:var(--ink2)!important;max-width:none;text-wrap:pretty}#ability .cap{padding-bottom:10px!important}
+.cap .n{margin-top:22px!important}
+.cap .tg{border-top:0!important;padding-top:0!important;margin-top:20px!important}.caps{flex:none!important;align-content:start!important;align-items:start!important}#ability .cap{min-height:0!important;padding-bottom:6px!important}
+@media(max-width:960px){.cap:nth-child(3){border-left:0!important;padding-left:0!important}.caps{row-gap:24px}}
+@media(max-width:520px){.cap{border-left:0!important;padding-left:0!important}}
+</style>
+<style>
+@media(max-width:640px){
+ .caps{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:24px!important;row-gap:0!important}
+ #ability .cap{padding:18px 12px 16px!important;border-left:1px solid var(--line)!important;border-top:0}
+ #ability .cap:nth-child(odd){border-left:0!important;padding-left:0!important}
+ #ability .cap:nth-child(n+3){border-top:1px solid var(--line)}
+ #ability .cap .ci{width:32px;height:32px;margin-bottom:12px;border-radius:9px}#ability .cap .ci svg{width:17px;height:17px}
+ #ability .cap h3{font-size:15px!important}
+ #ability .cap p{font-size:12.5px!important;margin-top:6px!important;line-height:1.6}
+ #ability .cap p br{display:none}
+ .pg.abl .h2{margin-top:8px!important}
+}
+</style>
+<section class="pg abl" id="ability">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="ph"><div class="ey"><i></i>Tia Chen <span>/ <span class="zh">核心能力</span><span class="en">Core strengths</span></span></div><span class="no">02</span></div>
+    <h2 class="h2 rv" style="margin-top:40px"><span class="zh">核心能力</span><span class="en">Core strengths</span></h2>
+    <blockquote class="qt rv d1"><span class="qm" aria-hidden="true">“</span><p><span class="zh">以设计系统驱动 AI 交付，让团队每个角色都能产出稳定、专业的设计。</span><span class="en">Using design systems to power AI delivery, so every role on the team can produce consistent, professional design.</span></p></blockquote>
+    <div class="caps" id="caps"></div>
+    <div class="pf">TIA CHEN · PORTFOLIO 2026</div>
+  </div>
+</section>
+
+<style>
+.toc .glow{width:36vw;height:36vw;right:-10vw;top:-14vw;background:#cfdcff;opacity:.55}
+.cards{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(20px,2.4vw,40px);margin-top:40px;align-content:center}
+@media(max-width:700px){.cards{grid-template-columns:1fr}}
+.cc{display:block}
+.cc .im{aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 40px -26px rgba(20,40,90,.3);transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.cc .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.cc:hover .im{transform:translateY(-8px);box-shadow:0 34px 50px -26px rgba(20,40,90,.36)}
+.cc:hover .im img{transform:scale(1.04)}
+.cc .hd{display:flex;align-items:baseline;gap:8px;margin-top:14px}
+.cc .hd em{font-style:normal;font-family:"Geist Mono";font-size:12px;color:var(--c)}
+.cc .hd b{font-size:clamp(18px,1.7vw,22px)}
+.cc .hd em{font-size:13px}
+.cc .hd time{margin-left:auto;font-family:"Geist Mono";font-size:11px;color:var(--mute)}
+.cc p{margin-top:10px;font-size:15px;color:var(--ink2)}
+.toc .h2,.toc .lead{text-align:center;margin-left:auto;margin-right:auto}
+.toc .cards{flex:none;margin:auto auto 0;padding-top:32px;width:100%;max-width:1000px}
+.cta{margin:36px 0 auto;display:flex;justify-content:center}
+.go1{display:inline-flex;align-items:center;gap:16px;padding:8px 8px 8px 28px;border-radius:999px;background:var(--ink);color:#fff;box-shadow:0 16px 32px -16px rgba(17,18,20,.55);transition:transform .35s,box-shadow .35s}.go1:hover{transform:translateY(-2px);box-shadow:0 22px 40px -16px rgba(17,18,20,.6)}
+.go1 b{font-size:16px;font-weight:600}.go1 i{font-style:normal;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:18px;transition:transform .35s}.go1:hover i{transform:translateX(4px)}
+.cc .go{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--c);transition:transform .3s}
+.cc:hover .go{transform:translateX(6px)}
+</style>
+<style>
+.cc.gd .im{display:flex;background:linear-gradient(135deg,#f7f9fc,#eef2f8);box-shadow:none}
+.cc.gd .gin{position:relative;flex:1;display:flex;flex-direction:column;padding:clamp(22px,3vw,40px)}
+.cc.gd .gin small{font-size:13px;color:var(--mute)}
+.cc.gd .gin b{margin-top:10px;font-size:clamp(22px,2.2vw,30px);line-height:1.3}
+.cc.gd ol{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;font-size:13px;color:var(--ink2)}
+.cc.gd li{display:flex;align-items:center}.cc.gd li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:6px}
+.cc.gd li:not(:last-child)::after{content:"→";margin:0 10px;color:#c5cad3}
+.cc.gd .gin i{position:absolute;right:clamp(22px,3vw,40px);top:clamp(22px,3vw,40px);width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:18px;transition:transform .35s}
+.cc.gd:hover .gin i{transform:translateX(4px)}
+</style>
+<section class="pg toc" id="toc">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="ph"><div class="ey"><i></i>Tia Chen <span>/ <span class="zh">作品目录</span><span class="en">Work</span></span></div><span class="no">03</span></div>
+    <div class="tochd"><h2 class="h2 rv" style="margin-top:40px"><span class="zh">作品目录</span><span class="en">Selected work</span></h2></div>
+    <p class="lead rv d1" style="margin-top:12px"><span class="zh">五部分：OSL 作品、平安作品、XCoin 作品、更早作品，以及跨公司的团队管理。</span><span class="en">Five parts: OSL, Ping An, XCoin, earlier work, and leadership across companies.</span></p>
+    <div class="cards" id="cards"></div>
+    <div class="pf">TIA CHEN · PORTFOLIO 2026</div>
+  </div>
+</section>
+<footer class="sf"><div class="wrap">
+<div class="sf-a"><b><span class="zh">陈田华 · 设计作品</span><span class="en">Tia Chen · Portfolio</span></b><p><a href="files/陈田华-简历-中文.pdf" target="_blank" class="zh">电话见简历 PDF</a><a href="files/Tia-Chen-Resume-EN.pdf" target="_blank" class="en">Phone: see resume PDF</a><br>815760828@qq.com</p></div>
+<div class="sf-b"><small><span class="zh">按公司</span><span class="en">By company</span></small><nav><a href="osl.html" data-label="OSL 作品" data-label-en="OSL" data-color="#4fc000" class="" style="--c:#4fc000"><i></i><span class="zh">OSL 作品</span><span class="en">OSL</span></a><a href="pingan.html" data-label="平安作品" data-label-en="Ping An" data-color="#f25c05" class="" style="--c:#f25c05"><i></i><span class="zh">平安作品</span><span class="en">Ping An</span></a><a href="xcoin.html" data-label="XCoin 作品" data-label-en="XCoin" data-color="#5b55f0" class="" style="--c:#5b55f0"><i></i><span class="zh">XCoin 作品</span><span class="en">XCoin</span></a><a href="early.html" data-label="更早作品" data-label-en="Earlier work" data-color="#6b707a" class="" style="--c:#6b707a"><i></i><span class="zh">更早作品</span><span class="en">Earlier work</span></a><a href="team.html" data-label="团队管理" data-label-en="Leadership" data-color="#2f6bff" class="" style="--c:#2f6bff"><i></i><span class="zh">团队管理</span><span class="en">Leadership</span></a></nav></div>
+<div class="sf-p"><small><span class="zh">按项目</span><span class="en">By project</span></small><nav><a href="osl.html#c1" data-label="设计系统驱动 AI 交付" data-label-en="Design system × AI" data-color="#4fc000" class="" style="--c:#4fc000"><i></i><span class="zh">设计系统驱动 AI 交付</span><span class="en">Design system × AI</span></a><a href="osl.html#c2" data-label="平台框架" data-label-en="Platform framework" data-color="#4fc000" class="" style="--c:#4fc000"><i></i><span class="zh">平台框架</span><span class="en">Platform framework</span></a><a href="osl.html#c3" data-label="KYB 企业认证" data-label-en="KYB onboarding" data-color="#4fc000" class="" style="--c:#4fc000"><i></i><span class="zh">KYB 企业认证</span><span class="en">KYB onboarding</span></a><a href="osl.html#c4" data-label="Earn 理财" data-label-en="Earn" data-color="#4fc000" class="" style="--c:#4fc000"><i></i><span class="zh">Earn 理财</span><span class="en">Earn</span></a><a href="osl.html#c6" data-label="Launchpool" data-label-en="Launchpool" data-color="#4fc000" class="" style="--c:#4fc000"><i></i><span class="zh">Launchpool</span><span class="en">Launchpool</span></a><a href="pingan.html#p1" data-label="P Design 设计体系" data-label-en="P Design system" data-color="#f25c05" class="" style="--c:#f25c05"><i></i><span class="zh">P Design 设计体系</span><span class="en">P Design system</span></a><a href="pingan.html#p2" data-label="P 系提效工具" data-label-en="P-series tools" data-color="#f25c05" class="" style="--c:#f25c05"><i></i><span class="zh">P 系提效工具</span><span class="en">P-series tools</span></a></nav></div>
+</div><div class="wrap sf-d">TIA CHEN · PORTFOLIO 2026</div></footer>
+
+
+<script>
+{
+const B=x=>`<span class="zh">${x[0]}</span><span class="en">${x[1]}</span>`;
+const caps=[
+ [['产品体验设计','Product experience'],'8','',['年深耕金融','years in finance'],['传统金融与数字资产 · 强合规流程','Traditional finance &amp; digital assets · regulated flows'],[['银行','Banking'],['消费金融','Consumer finance'],['数字资产','Digital assets'],['企业支付','Payments']]],
+ [['设计系统搭建','Design systems'],'3','',['套金融设计系统','financial design systems'],['平安 P Design · XCoin · OSL','Ping An P Design · XCoin · OSL'],[['Token','Tokens'],['组件库','Components'],['规范','Guidelines'],['文档','Docs']]],
+ [['AI 交付流程','AI delivery'],'AI','Native',['规范到代码的工作流','Guidelines-to-code workflow'],['沉淀团队 AI skill · 出图效率 +60%','Team AI skills · 60%+ faster output'],[['skill','Skills'],['Figma / HTML','Figma / HTML'],['agent 分工','Agent roles']]],
+ [['团队管理','Leadership'],'18','',['人最大团队','largest team led'],['在 140+ 人设计组织推动落地','Drove adoption across a 140+ person design org'],[['需求机制','Intake process'],['设计评审','Design reviews'],['绩效','Performance'],['跨团队','Cross-team']]]];
+const CAPD=[['8 年金融行业，熟悉传统金融与数字资产的强合规流程。','8 years in finance, across traditional finance and digital assets under strict compliance.'],['主导 3 套金融设计系统：<br>平安&nbsp;P&nbsp;Design、XCoin、OSL。','Led 3 financial design systems: Ping An P Design, XCoin and OSL.'],['从规范到代码，沉淀团队可复用的 AI skill。','From guidelines to code, building reusable AI skills for the team.'],['最多带 18 人，在 140+ 人的设计组织里推动落地。','Led teams of up to 18 and drove adoption across a 140+ person design org.']];
+const CAPI=[`<path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/>`, `<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="3.5"/>`, `<path d="M12 3l1.8 4.6L18.5 9.4l-4.7 1.8L12 16l-1.8-4.8L5.5 9.4l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/>`, `<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16.5 14.6c2.4.2 4 1.9 4.5 4.4"/>`];
+document.getElementById('caps').innerHTML=caps.map((c,i)=>`<div class="cap rv d${i}"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${CAPI[i]}</svg></span><h3>${B(c[0])}</h3><p>${B(CAPD[i])}</p></div>`).join('');
+const ch=[
+ ['osl.html','#4fc000','01','OSL 作品','2025.12 — 至今','增长与体验组设计负责人：AI 设计系统、企业支付业务、C 端官网与运营。','img/f177-15648.jpg',['OSL 作品','OSL']],
+ ['pingan.html','#f25c05','02','平安作品','2018.12 — 2025.02','平台设计负责人：设计体系、效率工具，到口袋银行的体验。','img/f190-15687.jpg',['平安作品','Ping An']],
+ ['xcoin.html','#5b55f0','03','XCoin 作品','2025.03 — 2025.09','资深 UI 设计师：交易平台视觉体系升级与品牌方案。','img/f724-419d.jpg',['XCoin 作品','XCoin']],
+ ['early.html','#6b707a','04','更早作品','2015 — 2018',['视觉 / UI 设计师：手机 OS、智能硬件与 B 端系统。','Visual / UI designer: mobile OS, smart hardware and B2B systems.'],'img/f266-218c.jpg',['更早作品','Earlier work']],
+ ['team.html','#2f6bff','05','团队管理','通用能力','平安 18 人、乐信 6 人、OSL 5 人：带团队，也保持一线交付。','img/f223-223.jpg',['团队管理','Leadership']]];
+document.getElementById('cards').innerHTML=ch.map((c,i)=>c[0]==='team.html'?`<a class="cc rv" href="${c[0]}" data-color="${c[1]}" data-label="${c[3]}" data-label-en="${c[7][1]}" style="--c:${c[1]}"><div class="im"><img src="${c[6]}" alt=""></div><div class="hd"><b>${B(c[7])}</b><time>${B(['通用能力 · 跨公司','Across companies'])}</time></div></a><a class="cc gd rv" href="osl.html" data-label="OSL 作品" data-label-en="OSL" data-color="#4fc000"><div class="im"><div class="gin"><small>${B(['不知道从哪看起？','Not sure where to start?'])}</small><b>${B(['从 OSL 作品开始，<br>按顺序看完','Start with OSL<br>and go in order'])}</b><ol>${ch.map(x=>`<li style="--c:${x[1]}">${B(x[7])}</li>`).join('')}</ol><i>→</i></div></div><div class="hd"><b>${B(['按顺序看','In order'])}</b><time>${B(['也可以全屏翻页','Or use full screen'])}</time></div></a>`:`<a class="cc rv d${Math.min(i,4)}" href="${c[0]}" data-color="${c[1]}" data-label="${c[3]}" data-label-en="${c[7][1].replace('&amp;','&')}" style="--c:${c[1]}"><div class="im"><img src="${c[6]}" alt=""></div><div class="hd"><b>${B(c[7])}</b><time>${B([c[4],c[4].replace('至今','Now')])}</time></div></a>`).join('');
+
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.disconnect()}}),{threshold:.5}).observe(document.getElementById('line'));
+const mesh=document.getElementById('mesh');
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)
+  document.querySelector('.cover').addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;mesh.style.transform=`translate(${x*-30}px,${y*-30}px)`;const cp=document.querySelector('.cv-p');if(cp)cp.style.translate=`${x*12}px 0`});
+}
+</script>
+<script src="app.js"></script>
+<div class="wxm" id="wxm" hidden><div class="wxc"><button class="wxx" type="button" aria-label="close">×</button><img src="data:," alt="WeChat QR"><p><span class="zh">微信扫一扫，加我为好友</span><span class="en">Scan with WeChat to add me</span></p></div></div>
+<style>.wxm{position:fixed;inset:0;z-index:9999;background:rgba(10,12,16,.55);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}.wxm[hidden]{display:none}.wxc{position:relative;background:#fff;border-radius:20px;padding:28px 28px 22px;width:min(320px,86vw);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}.wxc img{width:100%;border-radius:12px;display:block}.wxc p{margin:12px 0 2px;font-weight:600;color:#16181D}.wxc small{color:#6B707A;font-size:13px}.wxx{position:absolute;right:10px;top:6px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:#6B707A}</style>
+<script>(()=>{const m=document.getElementById('wxm');document.addEventListener('click',e=>{if(e.target.closest('[data-wx]')){e.preventDefault();m.hidden=false}else if(e.target===m||e.target.closest('.wxx'))m.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.hidden=true})})()</script>
+<style>
+#cards .cc.gd li::before{display:none!important}
+#cards .cc.gd li{padding:5px 12px}
+@media(max-width:640px){.job{grid-template-columns:44px minmax(0,1fr);row-gap:2px}.job time{grid-column:2;grid-row:2;margin-top:-2px}}
+@media(max-width:640px){html body .cover .cv-t .nm{margin-bottom:0!important}html body .cover .cv-t .slg{margin-top:18px!important}}
+</style>
+</body>
+</html>
