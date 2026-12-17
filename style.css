@@ -140,7 +140,7 @@ html:not([data-lang=en]) .en{display:none!important}
 
 .livecap{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:7px 14px;border-radius:999px;background:var(--accent);color:#fff;font-size:14px;font-weight:600}.livecap i{width:8px;height:8px;border-radius:50%;background:#fff;animation:lvp 1.6s infinite}@keyframes lvp{50%{opacity:.3}}
 .slides>.slide{width:min(100%,calc((100vh - 150px)*16/9));margin-left:auto;margin-right:auto}
-.slides.two>.slide{width:auto}
+.slides.two>.slide{width:100%}
 .slides>.slide.live{width:min(100%,calc((100vh - 190px)*16/9))}
 
 .livecap{background:#EEF8E6!important;color:#2F8F1C!important;font-size:13px!important;padding:5px 12px!important}.livecap i{background:#2F8F1C!important;width:6px!important;height:6px!important}
