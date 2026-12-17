@@ -226,6 +226,6 @@ a,button,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:rgb
 @media(max-width:640px){.chero .org img{width:32px;height:32px;border-radius:8px}.chero .org{gap:8px}}
 
 /* 12-17 H5 与细节 */
-.livecap{white-space:nowrap;gap:4px!important;padding:5px 10px 5px 12px!important}
-.livecap svg{width:14px;height:14px;flex:none}
+.livecap{white-space:nowrap;gap:5px!important;padding:5px 12px 5px 10px!important}
+.livecap svg{width:16px;height:16px;flex:none}
 .case-head small:empty{display:none}
