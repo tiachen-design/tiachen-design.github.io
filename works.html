@@ -353,7 +353,7 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:re
   document.querySelector('.cover').addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;mesh.style.transform=`translate(${x*-30}px,${y*-30}px)`;const cp=document.querySelector('.cv-p');if(cp)cp.style.translate=`${x*12}px 0`});
 }
 </script>
-<script src="app.js?v=1218c"></script>
+<script src="app.js?v=1218d"></script>
 <div class="wxm" id="wxm" hidden><div class="wxc"><button class="wxx" type="button" aria-label="close">×</button><img src="img/me/qr.png" alt="WeChat QR"><p><span class="zh">微信扫一扫，加我为好友</span><span class="en">Scan with WeChat to add me</span></p><small><span class="zh">添加时请备注公司</span><span class="en">Please mention your company</span></small></div></div>
 <style>.wxm{position:fixed;inset:0;z-index:9999;background:rgba(10,12,16,.55);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}.wxm[hidden]{display:none}.wxc{position:relative;background:#fff;border-radius:20px;padding:28px 28px 22px;width:min(320px,86vw);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}.wxc img{width:100%;border-radius:12px;display:block}.wxc p{margin:12px 0 2px;font-weight:600;color:#16181D}.wxc small{color:#6B707A;font-size:13px}.wxx{position:absolute;right:10px;top:6px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:#6B707A}</style>
 <script>(()=>{const m=document.getElementById('wxm');document.addEventListener('click',e=>{if(e.target.closest('[data-wx]')){e.preventDefault();m.hidden=false}else if(e.target===m||e.target.closest('.wxx'))m.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.hidden=true})})()</script>
