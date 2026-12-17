@@ -11,7 +11,7 @@ if(host&&window.CH){
   const fig=(it,i)=>it.strip!==undefined
     ? `<div class="strip rv"><div><b>${L(it.strip.t)}</b><p>${L(it.strip.d)}</p></div>${it.strip.btn?`<a class="btn solid" href="${esc(it.strip.btn[1])}" target="_blank" rel="noopener">${L(it.strip.btn[0])}${ext}</a>`:''}</div>`
     : it.embed!==undefined
-    ? `<figure class="slide live rv"><div class="livecap"><i></i>${L({zh:"可操作 Demo",en:"Interactive demo"})}${it.cap?` · ${L(it.cap)}`:""}</div><div class="frame"><iframe src="${esc(it.embed)}" title="${esc(Z(it.cap)||'')}"></iframe></div></figure>`
+    ? `<figure class="slide live rv"><div class="livecap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.5L4.3 15.4a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg>${L({zh:"可操作",en:"Interactive"})}</div><div class="frame"><iframe src="${esc(it.embed)}" title="${esc(Z(it.cap)||'')}"></iframe></div></figure>`
     : it.video!==undefined
     ? `<div class="vslot rv">${it.video?`<video src="${esc(it.video)}" controls preload="metadata"></video>`:`<div><b>${L({zh:'视频位',en:'Video'})}</b><br>${L(it.cap)}</div>`}</div>`
     : `<figure class="slide rv${it[2]==='wide'?' wide':''}${i%2?' d1':''}"><div class="frame"><img loading="lazy" decoding="async" src="${esc(it[0])}"${/^img\/(?!w\/).*\.jpg$/.test(it[0])?` srcset="${esc(it[0].replace(/^img\//,'img/w/'))} 1440w, ${esc(it[0])} 2880w" sizes="(max-width:900px) 100vw, 1280px"`:''} alt="${esc(Z(it[1])||'')}"></div></figure>`;

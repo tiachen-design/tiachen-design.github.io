@@ -224,3 +224,8 @@ a,button,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:rgb
 .chero .org img{flex:none;object-fit:contain}
 .chero .org:has(img+img){flex-wrap:wrap;row-gap:10px}
 @media(max-width:640px){.chero .org img{width:32px;height:32px;border-radius:8px}.chero .org{gap:8px}}
+
+/* 12-17 H5 与细节 */
+.livecap{white-space:nowrap;gap:6px!important;padding:5px 12px 5px 10px!important}
+.livecap svg{width:15px;height:15px;flex:none}
+.case-head small:empty{display:none}
