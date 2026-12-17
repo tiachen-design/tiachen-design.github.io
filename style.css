@@ -232,3 +232,6 @@ a,button,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:rgb
 
 figure.anim .frame{position:relative}figure.anim video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#f3f4f6}
 figure.anim .animtag{position:absolute;right:12px;top:12px;font-size:11px;line-height:1;padding:5px 8px;border-radius:999px;background:rgba(17,17,17,.55);color:#fff;letter-spacing:.04em;pointer-events:none}
+
+.lb .stage video{max-height:100%;max-width:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pg .45s cubic-bezier(.2,.7,.2,1);background:#fff}
+figure.anim{cursor:zoom-in}
