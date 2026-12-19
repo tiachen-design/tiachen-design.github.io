@@ -367,9 +367,9 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:re
 .tgc .ti{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#f2f4f7;border:1px solid var(--line)}
 .tgc .ti img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .tgc a:hover .ti img{transform:scale(1.03)}
-.tgc small{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;color:var(--mute)}
-.tgc small i{width:7px;height:7px;border-radius:50%;background:var(--c)}
-.tgc b{margin-top:4px;font-size:16px;line-height:1.45;font-weight:600}
+.tgc .tgm{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px}
+.tgc b{font-size:16px;line-height:1.45;font-weight:600;min-width:0}
+.tgc small{flex:none;font-size:13px;color:var(--mute)}
 @media(max-width:900px){.tgc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tgc{grid-template-columns:1fr}.tgf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:20px -20px 16px;padding:0 20px}.tgf::-webkit-scrollbar{display:none}.tgf button{flex:none}.tgf button{font-size:13px;padding:7px 13px}}
 </style>
@@ -380,7 +380,7 @@ const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"
 f.querySelectorAll('button[data-t]').forEach(b=>{const t=b.dataset.t;if(t)b.insertAdjacentHTML('beforeend',`<em>${CS.filter(c=>c.tg.includes(t)).length}</em>`)});
 const set=(t,push)=>{const T=t?t.split(','):[];f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',T.length?T.includes(b.dataset.t):b.dataset.t===''));
  const all=!t;all?cards.style.removeProperty('display'):cards.style.setProperty('display','none','important');if(ga)ga.style.display=all?'':'none';g.hidden=all;
- if(!all)g.innerHTML=(()=>{const O={"trade": ["osl#c2", "osl#c3", "osl#c4", "osl#c6", "xcoin#x1", "lexin#l1", "pingan#p5"], "ds": ["osl#c1", "pingan#p1", "xcoin#x1"], "tool": ["osl#c1", "pingan#p2", "pingan#p4"], "app": ["pingan#p3", "pingan#p5", "pingan#p6", "xcoin#x1", "lexin#l1", "early#e1", "early#e2", "early#e3"], "web": ["osl#c2", "osl#c3", "osl#c4", "osl#c5", "osl#c6", "osl#c7", "xcoin#x1", "pingan#p7", "pingan#p4"], "team": ["team#t1", "pingan#p7"], "ops": ["osl#c7", "osl#c6", "pingan#p3"]},R=[];T.forEach(x=>(O[x]||[]).forEach(k=>{const c=CS.find(c=>c.k===k);if(c&&!R.includes(c))R.push(c)}));CS.forEach(c=>{if(c.tg.some(x=>T.includes(x))&&!R.includes(c))R.push(c)});return R})().map(c=>`<a href="${c.h}" data-color="${c.col}" style="--c:${c.col}"><div class="ti"><img src="${c.im}" alt="" loading="lazy"></div><small><i></i><span class="zh">${E(c.c[0])}</span><span class="en">${E(c.c[1])}</span></small><b><span class="zh">${E(c.t[0])}</span><span class="en">${E(c.t[1])}</span></b></a>`).join('');
+ if(!all)g.innerHTML=(()=>{const O={"trade": ["osl#c2", "osl#c3", "osl#c4", "osl#c6", "xcoin#x1", "lexin#l1", "pingan#p5"], "ds": ["osl#c1", "pingan#p1", "xcoin#x1"], "tool": ["osl#c1", "pingan#p2", "pingan#p4"], "app": ["pingan#p3", "pingan#p5", "pingan#p6", "xcoin#x1", "lexin#l1", "early#e1", "early#e2", "early#e3"], "web": ["osl#c2", "osl#c3", "osl#c4", "osl#c5", "osl#c6", "osl#c7", "xcoin#x1", "pingan#p7", "pingan#p4"], "team": ["team#t1", "pingan#p7"], "ops": ["osl#c7", "osl#c6", "pingan#p3"]},R=[];T.forEach(x=>(O[x]||[]).forEach(k=>{const c=CS.find(c=>c.k===k);if(c&&!R.includes(c))R.push(c)}));CS.forEach(c=>{if(c.tg.some(x=>T.includes(x))&&!R.includes(c))R.push(c)});return R})().map(c=>`<a href="${c.h}" data-color="${c.col}" style="--c:${c.col}"><div class="ti"><img src="${c.im}" alt="" loading="lazy"></div><div class="tgm"><b><span class="zh">${E(c.t[0])}</span><span class="en">${E(c.t[1])}</span></b><small><span class="zh">${E(c.c[0])}</span><span class="en">${E(c.c[1])}</span></small></div></a>`).join('');
  if(push){const u=new URL(location.href);t?u.searchParams.set('tag',t):u.searchParams.delete('tag');history.replaceState(null,'',u.pathname+u.search+u.hash)}};
 f.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)set(b.dataset.t,true)});
 const q=new URLSearchParams(location.search).get('tag');if(q&&q.split(',').every(x=>f.querySelector(`button[data-t="${x}"]`))){set(q,false);if(!location.hash||location.hash==='#en')setTimeout(()=>document.getElementById('toc').scrollIntoView(),300)}}
