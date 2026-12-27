@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tia 老师 · 设计求职辅导</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2222%22 fill=%22%23FF7A45%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16181d;--ink2:#45474d;--mute:#86888f;--line:#ebecef;--card:#f7f7f9;--ac:#ff6a2b;--ac2:#fff2ea;--bl:#2f6bff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 "Inter","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+h1,h2,h3{margin:0;line-height:1.25}
+p{margin:0}
+section{padding:clamp(48px,7vw,88px) 0}
+.ey{font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--ac);text-transform:uppercase;margin-bottom:12px}
+h2{font-size:clamp(26px,3vw,36px);font-weight:800}
+.lead{margin-top:12px;color:var(--ink2);max-width:40em}
+
+.hero{position:relative;overflow:hidden;padding:clamp(56px,9vw,112px) 0 clamp(48px,6vw,72px);background:
+ radial-gradient(60% 80% at 92% 0%,#ffd9c4 0,rgba(255,217,196,0) 70%),
+ radial-gradient(50% 70% at 70% 100%,#dfe8ff 0,rgba(223,232,255,0) 70%),#fff}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid rgba(22,24,29,.08);font-size:14px;font-weight:600}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.hero h1{margin-top:22px;font-size:clamp(36px,5.2vw,64px);font-weight:900;letter-spacing:.01em}
+.hero h1 b{color:var(--ac)}
+.hero .lead{font-size:clamp(16px,1.4vw,19px);margin-top:18px}
+.nums{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,56px);margin-top:36px;padding-top:24px;border-top:1px solid rgba(22,24,29,.1)}
+.nums b{display:block;font-size:clamp(30px,3vw,40px);font-weight:300;line-height:1}
+.nums b small{font-size:.4em;font-weight:500;margin-left:3px}
+.nums span{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:32px;padding:13px 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transition:transform .25s}
+.cta:hover{transform:translateY(-2px)}
+
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:32px}
+.st{background:var(--card);border-radius:16px;padding:20px 18px}
+.st b{display:block;font-size:clamp(28px,3vw,38px);font-weight:300;line-height:1.1}
+.st span{font-size:13px;color:var(--mute)}
+.st.hl{background:var(--ac2)}.st.hl b{color:var(--ac)}
+.co{margin-top:28px}
+.co h3{font-size:15px;font-weight:600;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;background:#fff}
+.chips.of span{border-color:#ffd2bd;background:var(--ac2);color:#b5440f;font-weight:500}
+.note{margin-top:14px;font-size:12px;color:var(--mute)}
+
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.case{border:1px solid var(--line);border-radius:18px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.case .who{font-size:13px;color:var(--mute)}
+.case h3{font-size:18px;font-weight:700}
+.case p{font-size:14px;color:var(--ink2)}
+.case .res{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;font-weight:600;color:var(--ac)}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+.blk h3{font-size:16px;font-weight:700;margin-bottom:10px}
+.blk p{color:var(--ink2);font-size:15px}
+.aw{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.aw span{padding:5px 12px;border-radius:8px;background:var(--card);font-size:13px}
+
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.sv{background:var(--card);border-radius:16px;padding:18px}
+.sv b{display:block;font-size:15px;margin-bottom:4px}
+.sv span{font-size:13px;color:var(--ink2);line-height:1.6}
+.roles{margin-top:24px}
+
+.contact{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(28px,5vw,48px);display:flex;gap:32px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.contact h2{color:#fff}
+.contact p{color:rgba(255,255,255,.7);margin-top:10px}
+.qr{width:150px;height:150px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:rgba(255,255,255,.6);padding:12px}
+footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
+
+@media(max-width:560px){.hero h1{font-size:31px}}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .st:last-child{grid-column:1/-1}.cases,.two{grid-template-columns:1fr}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag"><i></i>设计求职辅导</span>
+    <h1>Tia 老师<br>陪你把<b>作品和简历</b>讲清楚</h1>
+    <p class="lead">11 年资深产品设计经验，从一线设计师做到设计负责人。熟悉大厂设计岗的用人标准和面试流程，辅导时直接对齐 JD，拆解对方真正看重的能力。</p>
+    <div class="nums">
+      <div><b>11<small>年+</small></b><span>产品设计经验</span></div>
+      <div><b>18<small>人</small></b><span>最大带队规模</span></div>
+      <div><b>5<small>次</small></b><span>行业大会分享</span></div>
+      <div><b>8<small>项</small></b><span>团队及个人奖项</span></div>
+    </div>
+    <a class="cta" href="#contact">预约咨询 →</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="ey">Results · 2026</p>
+    <h2>学员成果</h2>
+    <p class="lead">以下数据来自我自己的学员管理表，统计范围为 2026 年辅导的学员。</p>
+    <div class="stats">
+      <div class="st"><b>8</b><span>位学员</span></div>
+      <div class="st"><b>86</b><span>节一对一辅导</span></div>
+      <div class="st"><b>38</b><span>条面试与笔试记录</span></div>
+      <div class="st"><b>7</b><span>个 offer</span></div>
+      <div class="st hl"><b>71%</b><span>落地率</span></div>
+    </div>
+    <div class="co">
+      <h3>学员拿到面试或笔试的公司</h3>
+      <div class="chips"><span>字节跳动</span><span>小红书</span><span>百度</span><span>拼多多</span><span>腾讯</span><span>京东</span><span>快手</span><span>美团</span><span>美图</span><span>好未来</span><span>易方达基金</span><span>天翼视联</span></div>
+    </div>
+    <div class="co">
+      <h3>学员拿到的 offer 来自</h3>
+      <div class="chips of"><span>小红书（实习）</span><span>京东</span><span>腾讯</span><span>易方达基金（实习）</span><span>华泰（实习）</span><span>等</span></div>
+    </div>
+    <p class="note">落地率 = 已入职（含实习）的学员 ÷ 全流程辅导的学员，不含只上过单次课的学员。</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="ey">Cases</p>
+    <h2>辅导案例</h2>
+    <p class="lead">为保护学员隐私，案例均已匿名。</p>
+    <div class="cases">
+      <div class="case">
+        <span class="who">应届 · 体验 / UI 设计</span>
+        <h3>同时拿到 4 个 offer</h3>
+        <p>围绕目标岗位重新梳理作品集主线，逐家准备笔试与面试，投递字节、小红书、百度、拼多多等。</p>
+        <span class="res">小红书实习、易方达实习、华泰实习、京东，最终选择小红书</span>
+      </div>
+      <div class="case">
+        <span class="who">应届 · UI / 体验设计</span>
+        <h3>大厂笔试一路通过</h3>
+        <p>针对拼多多、百度、小红书的笔试题逐题拆解思路，配合面试模拟和表达训练。</p>
+        <span class="res">拼多多、百度笔试通过进入后续面试，字节海外岗面试通过</span>
+      </div>
+      <div class="case">
+        <span class="who">设计基础一般 · 扩大投递面</span>
+        <h3>拿下大厂正式岗</h3>
+        <p>先补齐作品表达，再调整投递策略，不只盯一类岗位，把机会面放宽。</p>
+        <span class="res">入职腾讯游戏正式岗位</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="ey">About</p>
+    <h2>关于我</h2>
+    <div class="two">
+      <div class="blk">
+        <h3>行业背景</h3>
+        <p>曾就职于乐视、360、平安等头部企业，从一线设计师到设计负责人，横跨手机 OS、消费金融、银行 APP、品牌与视觉等领域。主导过设计体系从 0 到 1 的搭建与跨团队规范落地，负责过设计评审、需求评估与团队管理（最多带领 18 人）。近年聚焦 AI 设计工作流，把设计组件与规范沉淀为团队可复用的 AI 资产，打通从设计到代码的全链路交付。</p>
+      </div>
+      <div class="blk">
+        <h3>行业分享与荣誉</h3>
+        <p>曾受邀在 IXDC 国际体验设计大会、UXPA 中国用户友好大会、UXACN 中国用户体验峰会、HiPM 产品创新力峰会、Link 金融业适老化论坛等行业会议分享 5 次，撰写行业论文 1 篇；累计获得 8 项团队及个人奖项。</p>
+        <div class="aw"><span>服务设计十大优秀案例</span><span>第六届好体验奖</span><span>体验价值奖</span><span>杰出个人奖</span><span>专业菁英奖</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="ey">Services</p>
+    <h2>辅导方向与内容</h2>
+    <div class="co roles">
+      <h3>辅导岗位方向（含实习与校招）</h3>
+      <div class="chips"><span>品牌设计</span><span>视觉设计</span><span>产品设计</span><span>UI 设计</span><span>UX 设计</span></div>
+    </div>
+    <div class="svc">
+      <div class="sv"><b>作品集梳理优化</b><span>找到作品主线，讲清问题、做法和结果</span></div>
+      <div class="sv"><b>简历诊断与重构</b><span>含机筛 / ATS 可识别性排查</span></div>
+      <div class="sv"><b>按 JD 定制投递</b><span>拆解岗位要求，定制投递策略</span></div>
+      <div class="sv"><b>面试模拟与表达</b><span>模拟真实面试，训练项目讲述</span></div>
+      <div class="sv"><b>商业项目复盘</b><span>把做过的项目复盘成能讲的案例</span></div>
+      <div class="sv"><b>行业趋势分析</b><span>了解设计行业和岗位的最新变化</span></div>
+      <div class="sv"><b>设计岗职业规划</b><span>结合个人情况规划方向和节奏</span></div>
+      <div class="sv"><b>笔试辅导</b><span>大厂设计笔试的拆题与方案表达</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>预约一次咨询</h2>
+        <p>说说你的目标岗位和现在卡在哪一步，先一起看看问题在哪。</p>
+      </div>
+      <div class="qr">联系方式待放<br>（二维码 / 平台账号）</div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Tia 老师 · 设计求职辅导</footer>
+</body>
+</html>
