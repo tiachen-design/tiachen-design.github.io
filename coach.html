@@ -77,6 +77,11 @@ h2{font-size:clamp(26px,3vw,36px);font-weight:800}
 .case .who{display:block;font-size:13px;color:var(--mute)}
 .ph{display:flex;align-items:center;gap:12px}
 .ph b{font-size:15px}
+.ca{width:44px;height:44px;flex:none}
+.case dl{margin:0;display:grid;gap:6px}
+.case dt{font-size:12px;color:var(--mute);margin-top:6px}
+.case dd{margin:0;font-size:14px;color:var(--ink2);line-height:1.65}
+.case dd.r{color:var(--ac);font-weight:600}
 .ci{width:40px;height:40px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex:none}
 .case h3{font-size:18px;font-weight:700}
 .case p{font-size:14px;color:var(--ink2)}
@@ -88,6 +93,11 @@ h2{font-size:clamp(26px,3vw,36px);font-weight:800}
 .aw{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .aw span{padding:5px 12px;border-radius:8px;background:var(--card);font-size:13px}
 
+.ovs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.ovs div{padding:20px;border-radius:16px;border:1px solid var(--line)}
+.ovs b{display:block;font-size:16px;margin-bottom:6px}
+.ovs span{font-size:14px;color:var(--ink2)}
+@media(max-width:860px){.ovs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.ovs{grid-template-columns:1fr}}
 .apr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .apr div{padding:22px;border-radius:18px;background:var(--ac2)}
 .apr b{display:block;font-size:16px;margin-bottom:6px;color:#1f3fa8}
@@ -121,7 +131,7 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
     <div class="mentor">
       <div class="mi">
         <b>Tia <i>独立设计求职顾问</i><i>AI 设计工作流</i></b>
-        <span>11 年产品设计经验，从一线设计师做到 500 强企业设计负责人，带过 18 人团队，参与过设计评审、招聘与需求评估；曾在 IXDC、UXPA 等行业大会分享。辅导学员覆盖实习、校招和社招，熟悉大厂设计岗的能力模型与面试流程，对照目标岗位拆解能力，逐项补齐作品表达和面试叙事。</span>
+        <span>11 年产品设计经验，从一线设计师做到 500 强企业设计负责人，带过 18 人团队，参与过设计评审、招聘与需求评估；曾在 IXDC、UXPA 等行业大会分享。辅导学员以海内外留学生为主，覆盖实习、校招和社招，熟悉大厂设计岗的能力模型与面试流程，对照目标岗位拆解能力，逐项补齐作品表达和面试叙事。</span>
       </div>
     </div>
     <div class="nums">
@@ -165,23 +175,34 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
     <p class="lead">为保护学员隐私，案例均已匿名。</p>
     <div class="cases">
       <div class="case">
-        <div class="ph"><span class="ci" style="background:#2f6bff">王</span><div><b>王同学</b><span class="who">应届 · 体验 / UI 设计</span></div></div>
-        <h3>两个阶段，拿下多个大厂实习</h3>
-        <p>结合他的特长重新梳理作品集主线，逐家准备笔试与面试。第一阶段小红书、京东、滴滴国际全部通过，最终选择了我推荐的小红书；第二阶段又拿到易方达、华泰的可转正实习。</p>
-        <span class="res">小红书 · 京东 · 滴滴国际 · 易方达 · 华泰</span>
+        <div class="ph"><svg class="ca" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#dfe8ff"/><g clip-path="circle(48px at 48px 48px)"><path d="M16 100c2-18 15-27 32-27s30 9 32 27z" fill="#fff" opacity=".9"/><path d="M24 50c0-17 10-27 24-27s24 10 24 27c0 10-2 18-5 24H29c-3-6-5-14-5-24z" fill="#1d2433"/><path d="M41 64h14v10c0 4-14 4-14 0z" fill="#f2c7ad"/><ellipse cx="48" cy="47" rx="15" ry="17" fill="#f6d5c0"/><path d="M33 42c4-10 11-14 18-14 7 0 12 4 15 11-9 0-19-3-25-8-2 5-5 9-8 11z" fill="#1d2433"/><circle cx="42.5" cy="48" r="1.7" fill="#1d2433"/><circle cx="53.5" cy="48" r="1.7" fill="#1d2433"/><path d="M44 56c2.4 2 5.6 2 8 0" stroke="#c97a63" stroke-width="1.8" fill="none" stroke-linecap="round"/></g></svg><div><b>同学 A</b><span class="who">应届 · 体验 / UI 设计方向</span></div></div>
+        <h3>多个大厂实习 offer</h3>
+        <dl><dt>辅导重点</dt><dd>结合个人特长重新梳理作品集主线，逐家准备笔试与面试。</dd><dt>结果</dt><dd class="r">小红书、京东、滴滴国际实习 offer，最终选择小红书；之后又拿到易方达、华泰可转正实习。</dd></dl>
       </div>
       <div class="case">
-        <div class="ph"><span class="ci" style="background:#13a37a">王</span><div><b>王同学</b><span class="who">应届 · UI / 体验设计</span></div></div>
+        <div class="ph"><svg class="ca" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#dcf3ea"/><g clip-path="circle(48px at 48px 48px)"><path d="M16 100c2-18 15-27 32-27s30 9 32 27z" fill="#fff" opacity=".9"/><path d="M41 64h14v10c0 4-14 4-14 0z" fill="#f2c7ad"/><ellipse cx="48" cy="47" rx="15" ry="17" fill="#f6d5c0"/><path d="M31 46c-2-14 6-23 17-23 11 0 19 8 17 22-2-3-4-6-7-8-6 2-14 2-21-2-3 3-5 7-6 11z" fill="#1d2433"/><circle cx="42.5" cy="48" r="1.7" fill="#1d2433"/><circle cx="53.5" cy="48" r="1.7" fill="#1d2433"/><path d="M44 56c2.4 2 5.6 2 8 0" stroke="#c97a63" stroke-width="1.8" fill="none" stroke-linecap="round"/></g></svg><div><b>同学 B</b><span class="who">应届 · UI / 体验设计方向</span></div></div>
         <h3>大厂笔试全部通过</h3>
-        <p>拼多多、百度、小红书的笔试题逐题拆解思路，配合面试模拟和表达训练；字节海外岗面试通过，也面了好未来。</p>
-        <span class="res">笔试全过，多个 offer 正在洽谈</span>
+        <dl><dt>辅导重点</dt><dd>大厂笔试逐题拆解思路，配合面试模拟与表达训练。</dd><dt>结果</dt><dd class="r">拼多多、百度、小红书笔试全部通过，字节海外岗面试通过，多个 offer 洽谈中。</dd></dl>
       </div>
       <div class="case">
-        <div class="ph"><span class="ci" style="background:#7a5cff">王</span><div><b>王同学</b><span class="who">设计基础一般 · 挖掘优势</span></div></div>
+        <div class="ph"><svg class="ca" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#ece6ff"/><g clip-path="circle(48px at 48px 48px)"><path d="M16 100c2-18 15-27 32-27s30 9 32 27z" fill="#fff" opacity=".9"/><path d="M41 64h14v10c0 4-14 4-14 0z" fill="#f2c7ad"/><ellipse cx="48" cy="47" rx="15" ry="17" fill="#f6d5c0"/><path d="M32 44c-1-13 6-21 16-21s17 7 16 20c-4-6-9-9-16-9-6 0-12 4-16 10z" fill="#1d2433"/><circle cx="42.5" cy="48" r="1.7" fill="#1d2433"/><circle cx="53.5" cy="48" r="1.7" fill="#1d2433"/><path d="M44 56c2.4 2 5.6 2 8 0" stroke="#c97a63" stroke-width="1.8" fill="none" stroke-linecap="round"/></g></svg><div><b>同学 C</b><span class="who">设计基础一般 · 挖掘优势</span></div></div>
         <h3>跨岗位进入大厂</h3>
-        <p>不硬拼纯设计岗，而是从他自身的长处出发，帮他找到更匹配的方向，拓宽投递面。</p>
-        <span class="res">跨岗位入职腾讯游戏</span>
+        <dl><dt>辅导重点</dt><dd>不硬拼纯设计岗，从自身长处出发找到更匹配的方向，拓宽投递面。</dd><dt>结果</dt><dd class="r">跨岗位入职腾讯游戏。</dd></dl>
       </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="ey">For overseas students</p>
+    <h2>留学生回国求职，专门准备</h2>
+    <p class="lead">我辅导的学员以海内外留学生为主，很清楚留学生回国找设计工作会卡在哪里。</p>
+    <div class="ovs">
+      <div><b>时间线不踩空</b><span>熟悉国内秋招、春招和实习招聘的节奏，提前规划作品集、笔试和投递时间。</span></div>
+      <div><b>海外经历讲得懂</b><span>把海外课程项目和作品，翻译成国内大厂看得懂、认可的能力和业务价值。</span></div>
+      <div><b>作品集本地化</b><span>针对国内岗位调整作品集结构、案例选择和表达方式，而不是直接搬用海外版本。</span></div>
+      <div><b>全程线上辅导</b><span>人在海外也不影响，作品修改、笔试辅导和模拟面试都可以线上完成。</span></div>
     </div>
   </div>
 </section>
