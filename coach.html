@@ -28,7 +28,7 @@ h2{font-size:clamp(26px,3vw,36px);font-weight:800}
 .tag i{width:8px;height:8px;border-radius:50%;background:var(--ac)}
 .me{display:flex;align-items:center;gap:14px}
 .av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#2f6bff,#7aa7ff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;box-shadow:0 10px 24px -12px rgba(47,107,255,.6)}
-.hero h1{margin-top:22px;font-size:clamp(26px,3.4vw,46px);font-weight:900;letter-spacing:.01em}
+.hero h1{margin-top:22px;font-size:clamp(24px,2.9vw,42px);font-weight:900;letter-spacing:.01em}
 .hero h1 b{color:var(--ac)}
 .hero h1 .nm{display:block;font-size:1.3em;line-height:1.1;margin-bottom:10px}
 .sub2{margin-top:14px;font-size:clamp(18px,1.7vw,24px);font-weight:600;color:var(--ink2)}
@@ -38,7 +38,11 @@ h2{font-size:clamp(26px,3vw,36px);font-weight:800}
 .nums b small{font-size:.4em;font-weight:500;margin-left:3px}
 .nums span{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
 .corp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px}
-.mentor{display:flex;gap:18px;align-items:center;margin-top:30px;padding:18px 22px;border-radius:20px;background:rgba(255,255,255,.75);border:1px solid rgba(22,24,29,.07);max-width:640px}
+.hg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr);gap:24px;align-items:end}
+.pt{align-self:end;margin-bottom:calc(-1*clamp(48px,6vw,72px))}
+.pt img{width:100%;max-width:400px;margin-left:auto;display:block}
+@media(max-width:860px){.hg{grid-template-columns:1fr}.pt{margin:0 0 calc(-1*clamp(48px,6vw,72px))}.pt img{max-width:240px;margin:0 auto}}
+.mentor{display:flex;gap:18px;align-items:center;margin-top:28px;padding:16px 20px;border-radius:20px;background:rgba(255,255,255,.75);border:1px solid rgba(22,24,29,.07);max-width:640px}
 .avs{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover}
 .mi b{display:block;font-size:18px}
 .mi>span{display:block;font-size:14px;color:var(--ink2);margin-top:2px}
@@ -81,6 +85,11 @@ h2{font-size:clamp(26px,3vw,36px);font-weight:800}
 .aw{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .aw span{padding:5px 12px;border-radius:8px;background:var(--card);font-size:13px}
 
+.apr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.apr div{padding:22px;border-radius:18px;background:var(--ac2)}
+.apr b{display:block;font-size:16px;margin-bottom:6px;color:#1f3fa8}
+.apr span{font-size:14px;color:var(--ink2)}
+@media(max-width:860px){.apr{grid-template-columns:1fr}}
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
 .sv{background:var(--card);border-radius:16px;padding:18px}
 .sv b{display:block;font-size:15px;margin-bottom:4px}
@@ -100,20 +109,15 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
 <body>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap hg">
+  <div class="hl">
     <span class="tag">设计求职辅导</span>
-    <h1>从作品集到面试，每一步都有人帮你把关，<br>让你少走弯路，找到<b>真正想要的设计工作</b>。</h1>
+    <h1>从作品集到面试，每一步都有人帮你把关，让你少走弯路，找到<b>真正想要的设计工作</b>。</h1>
     <p class="lead">辅导过校招、实习和社招的设计同学。我会站在面试官和设计负责人的角度，帮你看清行业和目标岗位真正看重什么，从你做过的项目里挖出优势和亮点，把作品集、简历和面试表达串成一条清楚的主线。</p>
     <div class="mentor">
-      <img class="avs" src="img/me/ava3.jpg" alt="Tia 导师">
       <div class="mi">
         <b>Tia 导师</b>
-        <span>11 年资深产品设计经验，从一线设计师做到大厂设计负责人，曾在 IXDC、UXPA 等行业大会分享</span>
-        <div class="corp">
-          <span class="cp"><img src="img/me/logo-letv-v2.png" alt="">乐视</span>
-          <span class="cp"><img src="img/me/logo-360-v2.png" alt="">360</span>
-          <span class="cp"><img src="img/me/logo-pingan.png" alt="">中国平安</span>
-        </div>
+        <span>11 年资深产品设计经验，从一线设计师做到 500 强企业设计负责人；曾在 IXDC 等行业大会分享，沉淀了一套自己的作品集与面试辅导方法论。</span>
       </div>
     </div>
     <div class="nums">
@@ -122,6 +126,8 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
       <div><b>5<small>次</small></b><span>行业大会分享</span></div>
       <div><b>8<small>项</small></b><span>团队及个人奖项</span></div>
     </div>
+  </div>
+  <div class="pt"><img src="img/coach/tia.webp" alt="Tia 导师"></div>
   </div>
 </header>
 
@@ -138,7 +144,7 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
     </div>
     <div class="co">
       <h3>学员拿到面试或笔试的公司</h3>
-      <div class="chips lg"><span><img src="img/logo/bytedance.png" alt="">字节跳动</span><span><img src="img/logo/xhs.png" alt="">小红书</span><span><img src="img/logo/baidu.png" alt="">百度</span><span><img src="img/logo/pdd.png" alt="">拼多多</span><span><img src="img/logo/tencent.png" alt="">腾讯</span><span><img src="img/logo/jd.png" alt="">京东</span><span><img src="img/logo/kuaishou.png" alt="">快手</span><span><img src="img/logo/meituan.png" alt="">美团</span><span><img src="img/logo/meitu.png" alt="">美图</span><span><img src="img/logo/tal.png" alt="">好未来</span><span><img src="img/logo/efunds.png" alt="">易方达基金</span></div>
+      <div class="chips lg"><span><img src="img/logo/bytedance.png" alt="">字节跳动</span><span><img src="img/logo/xhs.png" alt="">小红书</span><span><img src="img/logo/baidu.png" alt="">百度</span><span><img src="img/logo/pdd.png" alt="">拼多多</span><span><img src="img/logo/tencent.png" alt="">腾讯</span><span><img src="img/logo/jd.png" alt="">京东</span><span><img src="img/logo/kuaishou.png" alt="">快手</span><span><img src="img/logo/didi.png" alt="">滴滴国际</span><span><img src="img/logo/meituan.png" alt="">美团</span><span><img src="img/logo/meitu.png" alt="">美图</span><span><img src="img/logo/tal.png" alt="">好未来</span><span><img src="img/logo/efunds.png" alt="">易方达基金</span></div>
     </div>
     <div class="co">
       <h3>学员拿到的 offer 来自</h3>
@@ -156,22 +162,34 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
     <div class="cases">
       <div class="case">
         <div class="ph"><span class="ci" style="background:#2f6bff">王</span><div><b>王同学</b><span class="who">应届 · 体验 / UI 设计</span></div></div>
-        <h3>同时拿到 4 个 offer</h3>
-        <p>围绕目标岗位重新梳理作品集主线，逐家准备笔试与面试，投递字节、小红书、百度、拼多多等。</p>
-        <span class="res">小红书实习、易方达实习、华泰实习、京东，最终选择小红书</span>
+        <h3>两个阶段，拿下多个大厂实习</h3>
+        <p>结合他的特长重新梳理作品集主线，逐家准备笔试与面试。第一阶段小红书、京东、滴滴国际全部通过，最终选择了我推荐的小红书；第二阶段又拿到易方达、华泰的可转正实习。</p>
+        <span class="res">小红书 · 京东 · 滴滴国际 · 易方达 · 华泰</span>
       </div>
       <div class="case">
         <div class="ph"><span class="ci" style="background:#13a37a">王</span><div><b>王同学</b><span class="who">应届 · UI / 体验设计</span></div></div>
-        <h3>大厂笔试一路通过</h3>
-        <p>针对拼多多、百度、小红书的笔试题逐题拆解思路，配合面试模拟和表达训练。</p>
-        <span class="res">拼多多、百度笔试通过进入后续面试，字节海外岗面试通过</span>
+        <h3>大厂笔试全部通过</h3>
+        <p>拼多多、百度、小红书的笔试题逐题拆解思路，配合面试模拟和表达训练；字节海外岗面试通过，也面了好未来。</p>
+        <span class="res">笔试全过，多个 offer 正在洽谈</span>
       </div>
       <div class="case">
-        <div class="ph"><span class="ci" style="background:#7a5cff">王</span><div><b>王同学</b><span class="who">设计基础一般 · 扩大投递面</span></div></div>
-        <h3>拿下大厂正式岗</h3>
-        <p>先补齐作品表达，再调整投递策略，不只盯一类岗位，把机会面放宽。</p>
-        <span class="res">入职腾讯游戏正式岗位</span>
+        <div class="ph"><span class="ci" style="background:#7a5cff">王</span><div><b>王同学</b><span class="who">设计基础一般 · 挖掘优势</span></div></div>
+        <h3>跨岗位进入大厂</h3>
+        <p>不硬拼纯设计岗，而是从他自身的长处出发，帮他找到更匹配的方向，拓宽投递面。</p>
+        <span class="res">跨岗位入职腾讯游戏</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="ey">Approach</p>
+    <h2>我的辅导方式</h2>
+    <div class="apr">
+      <div><b>因人而异，不套模板</b><span>先看你的特长、擅长的方向和现有作品，分析清楚再动手，而不是千篇一律地改。</span></div>
+      <div><b>挖掘优势，讲出亮点</b><span>从你做过的项目里找到真正的优势，把它们变成作品集和面试里的亮点。</span></div>
+      <div><b>面试官视角，全程把关</b><span>站在面试官和设计负责人的角度，从简历、作品集到笔试面试，每一步都帮你把关。</span></div>
     </div>
   </div>
 </section>
@@ -183,7 +201,7 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
     <div class="two">
       <div class="blk">
         <h3>行业背景</h3>
-        <p>曾就职于乐视、360、平安等头部企业，从一线设计师到设计负责人，横跨手机 OS、消费金融、银行 APP、品牌与视觉等领域。主导过设计体系从 0 到 1 的搭建与跨团队规范落地，负责过设计评审、需求评估与团队管理（最多带领 18 人）。近年聚焦 AI 设计工作流，把设计组件与规范沉淀为团队可复用的 AI 资产，打通从设计到代码的全链路交付。</p>
+        <p>曾就职于多家头部互联网与金融企业，从一线设计师做到 500 强企业设计负责人，横跨手机 OS、消费金融、银行 APP、品牌与视觉等领域。主导过设计体系从 0 到 1 的搭建与跨团队规范落地，负责过设计评审、需求评估与团队管理（最多带领 18 人）。近年聚焦 AI 设计工作流，把设计组件与规范沉淀为团队可复用的 AI 资产，打通从设计到代码的全链路交付。</p>
       </div>
       <div class="blk">
         <h3>行业分享与荣誉</h3>
@@ -203,10 +221,10 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
       <div class="chips"><span>品牌设计</span><span>视觉设计</span><span>产品设计</span><span>UI 设计</span><span>UX 设计</span></div>
     </div>
     <div class="svc">
-      <div class="sv"><b>作品集梳理优化</b><span>找到作品主线，把做过的项目复盘成讲得清问题、做法和结果的案例</span></div>
       <div class="sv"><b>简历诊断与重构</b><span>重写经历亮点，含机筛 / ATS 可识别性排查</span></div>
+      <div class="sv"><b>作品集梳理优化</b><span>找到作品主线，把做过的项目复盘成讲得清问题、做法和结果的案例</span></div>
       <div class="sv"><b>笔试与面试辅导</b><span>大厂笔试拆题、模拟面试、项目讲述与表达训练</span></div>
-      <div class="sv"><b>投递策略与规划</b><span>按 JD 定制投递；跳槽、转方向的职业规划</span></div>
+      <div class="sv"><b>投递策略与规划</b><span>按岗位定制投递；跳槽、转方向的职业规划</span></div>
     </div>
   </div>
 </section>
