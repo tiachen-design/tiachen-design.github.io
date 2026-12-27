@@ -34,12 +34,13 @@ nav.top .wrap{display:flex;justify-content:space-between;align-items:center;heig
 .hero{position:relative;padding:clamp(110px,12vw,140px) 0 clamp(56px,6vw,80px);background:linear-gradient(180deg,#fff 0%,#eef1f5 100%)}
 .hg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(32px,5vw,72px);align-items:end}
 .tag{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--ac2);color:var(--ac);font-size:13px;font-weight:600}
-.hero h1{margin-top:20px;font-size:clamp(24px,2.25vw,32px);font-weight:900;letter-spacing:.005em;line-height:1.28}
+.hero h1{margin-top:0;font-size:clamp(24px,2.25vw,32px);font-weight:900;letter-spacing:.005em;line-height:1.28}
 .hero h1 b{color:var(--ac)}
 .sub{margin-top:16px;font-size:clamp(15px,1.25vw,18px);color:var(--mute)}
 .intro{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
 .intro .nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .intro .nm b{font-size:20px;margin-right:4px}
+.role{font-size:14px;color:var(--mute)}
 .pill{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
 .pill.a{background:var(--ac2);border-color:transparent;color:var(--ac)}
 .facts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
@@ -67,6 +68,7 @@ nav.top .wrap{display:flex;justify-content:space-between;align-items:center;heig
 .logos span{display:inline-flex;align-items:center;gap:9px;font-size:15px}
 .logos img{width:26px;height:26px;border-radius:7px;object-fit:cover}
 .logos.of span{font-weight:600}
+.logos .soe{padding:3px 12px;border-radius:8px;background:var(--soft)}
 .logos em{font-style:normal;font-size:12px;color:var(--mute);font-weight:400}
 .note{margin-top:22px;font-size:12px;color:var(--mute)}
 
@@ -116,16 +118,15 @@ footer{padding:28px 0 40px;text-align:center;font-size:12px;color:var(--mute)}
 </style>
 </head>
 <body>
-<nav class="top"><div class="wrap"><span class="brand">Tia<span>独立设计求职顾问</span></span><button class="btn gh sm" type="button" data-wx><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.7 4C4.9 4 2 6.5 2 9.6c0 1.8 1 3.4 2.6 4.4L4 16l2.3-1.2c.7.2 1.5.3 2.4.3h.4a5 5 0 0 1-.2-1.4c0-3 2.9-5.4 6.5-5.4h.4C15.2 5.6 12.3 4 8.7 4zm-2.2 3.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.5 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM15.4 9.3c-3.1 0-5.6 2.1-5.6 4.6s2.5 4.6 5.6 4.6c.7 0 1.3-.1 1.9-.3l1.9 1-.5-1.7c1.3-.8 2.2-2.1 2.2-3.6 0-2.5-2.5-4.6-5.5-4.6zm-1.8 2.6a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5zm3.7 0a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5z"/></svg>联系我</button></div></nav>
+<nav class="top"><div class="wrap"><span class="brand">Tia</span><button class="btn gh sm" type="button" data-wx><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.7 4C4.9 4 2 6.5 2 9.6c0 1.8 1 3.4 2.6 4.4L4 16l2.3-1.2c.7.2 1.5.3 2.4.3h.4a5 5 0 0 1-.2-1.4c0-3 2.9-5.4 6.5-5.4h.4C15.2 5.6 12.3 4 8.7 4zm-2.2 3.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.5 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM15.4 9.3c-3.1 0-5.6 2.1-5.6 4.6s2.5 4.6 5.6 4.6c.7 0 1.3-.1 1.9-.3l1.9 1-.5-1.7c1.3-.8 2.2-2.1 2.2-3.6 0-2.5-2.5-4.6-5.5-4.6zm-1.8 2.6a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5zm3.7 0a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5z"/></svg>联系我</button></div></nav>
 
 <header class="hero">
   <div class="wrap hg">
     <div>
-      <span class="tag">设计求职辅导</span>
       <h1>从挖掘优势到落地 offer，<br>帮设计师把个人实力变成<b>看得见的结果</b></h1>
       <p class="sub">用 AI 放大你的竞争力，围绕目标岗位做针对性准备，不做模板化改稿</p>
       <div class="intro">
-        <div class="nm"><b>Tia</b><span class="pill a">独立设计求职顾问</span></div>
+        <div class="nm"><b>Tia</b><span class="role">独立设计求职顾问</span></div>
         <ul class="facts">
           <li><b>11 年</b>产品设计经验，从一线设计师做到 500 强企业设计负责人</li>
           <li>参与过<b>设计评审与招聘</b>，熟悉大厂设计岗的能力模型与面试流程</li>
@@ -146,9 +147,9 @@ footer{padding:28px 0 40px;text-align:center;font-size:12px;color:var(--mute)}
   <div class="wrap">
     <div class="st"><h2>学员成果</h2></div>
     <p class="lead">2026 年辅导数据，来自我自己的学员管理表。</p>
-    <div class="nums"><div><b>86<small>节</small></b><span>一对一辅导</span></div><div><b>12<small>家</small></b><span>公司发出面试或笔试</span></div><div><b>7<small>个</small></b><span>offer</span></div><div><b>71<small>%</small></b><span>落地率</span></div></div>
-    <div class="co"><h3>学员拿到面试或笔试的公司</h3><div class="logos"><span><img src="img/logo/bytedance.png" alt="">字节跳动</span><span><img src="img/logo/xhs.png" alt="">小红书</span><span><img src="img/logo/baidu.png" alt="">百度</span><span><img src="img/logo/pdd.png" alt="">拼多多</span><span><img src="img/logo/tencent.png" alt="">腾讯</span><span><img src="img/logo/jd.png" alt="">京东</span><span><img src="img/logo/kuaishou.png" alt="">快手</span><span><img src="img/logo/didi.png" alt="">滴滴国际</span><span><img src="img/logo/meituan.png" alt="">美团</span><span><img src="img/logo/meitu.png" alt="">美图</span><span><img src="img/logo/tal.png" alt="">好未来</span><span><img src="img/logo/efunds.png" alt="">易方达基金</span></div></div>
-    <div class="co"><h3>学员拿到的 offer 来自</h3><div class="logos of"><span><img src="img/logo/xhs.png" alt="">小红书<em>实习</em></span><span><img src="img/logo/jd.png" alt="">京东</span><span><img src="img/logo/tencent.png" alt="">腾讯</span><span><img src="img/logo/hailiang.png" alt="">海亮集团</span><span><img src="img/logo/efunds.png" alt="">易方达基金<em>实习 · 可转正</em></span><span><img src="img/logo/htsc.png" alt="">华泰<em>实习 · 可转正</em></span></div></div>
+    <div class="nums"><div><b>86<small>节</small></b><span>一对一辅导</span></div><div><b>14<small>家</small></b><span>公司发出面试或笔试</span></div><div><b>7<small>个</small></b><span>offer</span></div><div><b>71<small>%</small></b><span>落地率</span></div></div>
+    <div class="co"><h3>14 家发出面试或笔试的公司</h3><div class="logos"><span><img src="img/logo/bytedance.png" alt="">字节跳动</span><span><img src="img/logo/xhs.png" alt="">小红书</span><span><img src="img/logo/baidu.png" alt="">百度</span><span><img src="img/logo/pdd.png" alt="">拼多多</span><span><img src="img/logo/tencent.png" alt="">腾讯</span><span><img src="img/logo/jd.png" alt="">京东</span><span><img src="img/logo/kuaishou.png" alt="">快手</span><span><img src="img/logo/didi.png" alt="">滴滴国际</span><span><img src="img/logo/meituan.png" alt="">美团</span><span><img src="img/logo/meitu.png" alt="">美图</span><span><img src="img/logo/tal.png" alt="">好未来</span><span><img src="img/logo/efunds.png" alt="">易方达基金</span><span><img src="img/logo/htsc.png" alt="">华泰</span><span><img src="img/logo/hailiang.png" alt="">海亮集团</span></div></div>
+    <div class="co"><h3>7 个 offer 来自</h3><div class="logos of"><span><img src="img/logo/xhs.png" alt="">小红书<em>实习</em></span><span><img src="img/logo/jd.png" alt="">京东</span><span><img src="img/logo/tencent.png" alt="">腾讯</span><span><img src="img/logo/hailiang.png" alt="">海亮集团</span><span><img src="img/logo/efunds.png" alt="">易方达基金<em>实习 · 可转正</em></span><span><img src="img/logo/htsc.png" alt="">华泰<em>实习 · 可转正</em></span><span class="soe">某国企</span></div></div>
     <p class="note">以上为学员面试或入职的公司，与本人无合作关系。</p>
   </div>
 </section>
