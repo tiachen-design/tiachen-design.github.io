@@ -17,7 +17,7 @@
 | `works.html` | 作品首页：头图、作品目录（带类型筛选）、履历、核心能力 |
 | `osl.html` `pingan.html` `xcoin.html` `lexin.html` `early.html` `team.html` | 各章节：OSL、平安、XCoin、乐信、更早作品（2015–2018）、团队管理 |
 | `index.html` | 简历页（`resume.html` 只是跳转到这里） |
-| `coach.html` | **求职辅导介绍页**（「Tia 导师」）。面向学员，和作品集完全独立：作品集不放入口，辅导页也不链回作品集，不出现真名，也不写具体公司名（只写「500 强企业设计负责人」）；头图用简历同款抠图照片 `img/coach/tia.webp`；单文件，样式写在页面内 |
+| `coach.html` | **求职辅导介绍页**（「Tia · 独立设计求职顾问」）。面向学员，和作品集完全独立：作品集不放入口，辅导页也不链回作品集，不出现真名，也不写具体公司名（只写「500 强企业设计负责人」）；头图用简历同款抠图照片 `img/coach/tia.webp`；单文件，样式写在页面内 |
 | `files/` | 简历 PDF：`陈田华-简历-中文.pdf`、`Tia-Chen-Resume-EN.pdf` |
 | `img/logo/` | 辅导页用的公司 Logo（学员面试 / 入职公司，取自各公司官网图标，64px） |
 | `img/` | 作品集页面图。文件名是 Figma 节点号（如 `f280-515.jpg`），`@m` 结尾的是手机版小图；`img/early/` 是早期作品，`img/me/` 是头像和公司 Logo |
