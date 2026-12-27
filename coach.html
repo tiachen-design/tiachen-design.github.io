@@ -21,7 +21,7 @@ section{padding:clamp(48px,7vw,88px) 0}
 h2{font-size:clamp(26px,3vw,36px);font-weight:800}
 .lead{margin-top:12px;color:var(--ink2);max-width:40em}
 
-.hero{position:relative;overflow:hidden;padding:clamp(48px,6.5vw,84px) 0 clamp(40px,5vw,60px);background:
+.hero{position:relative;overflow:hidden;padding:clamp(48px,6.5vw,84px) 0 clamp(36px,4vw,48px);background:
  radial-gradient(60% 80% at 92% 0%,#c9dbff 0,rgba(201,219,255,0) 70%),
  radial-gradient(50% 70% at 70% 100%,#dff4ff 0,rgba(223,244,255,0) 70%),#fff}
 .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid rgba(22,24,29,.08);font-size:14px;font-weight:600}
@@ -47,11 +47,11 @@ h2{font-size:clamp(26px,3vw,36px);font-weight:800}
 .wxc img{width:100%;border-radius:10px}
 .wxc p{margin-top:8px;font-size:14px;color:var(--ink2)}
 .wxx{position:absolute;top:8px;right:10px;border:0;background:none;font-size:24px;line-height:1;color:var(--mute);cursor:pointer}
-.hg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr);gap:24px;align-items:end}
-.pt{align-self:end;margin-bottom:calc(-1*clamp(48px,6vw,72px))}
-.pt img{width:100%;max-width:330px;margin-left:auto;display:block}
-@media(max-width:860px){.hg{grid-template-columns:1fr}.pt{margin:0 0 calc(-1*clamp(48px,6vw,72px))}.pt img{max-width:240px;margin:0 auto}}
-.mentor{display:flex;gap:18px;align-items:center;margin-top:22px;padding:16px 20px;border-radius:20px;background:rgba(255,255,255,.75);border:1px solid rgba(22,24,29,.07);max-width:640px}
+.hg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr);gap:24px;align-items:stretch}
+.pt{position:relative;align-self:stretch}
+.pt img{position:absolute;right:0;bottom:calc(-1*clamp(36px,4vw,48px));height:calc(100% + clamp(36px,4vw,48px));width:auto;max-width:none;display:block}
+@media(max-width:860px){.hg{grid-template-columns:1fr}.pt{margin:0 0 calc(-1*clamp(36px,4vw,48px))}.pt img{position:static;height:auto;width:100%;max-width:240px;margin:0 auto}}
+.mentor{position:relative;z-index:2;display:flex;gap:18px;align-items:center;margin-top:22px;padding:16px 20px;border-radius:20px;background:rgba(255,255,255,.75);border:1px solid rgba(22,24,29,.07);max-width:640px}
 .avs{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover}
 .mi b{display:block;font-size:18px}
 .mi b i{font-style:normal;font-size:13px;font-weight:600;color:var(--ac);background:var(--ac2);padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:3px}
@@ -141,13 +141,8 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
     <div class="mentor">
       <div class="mi">
         <b>Tia <i>独立设计求职顾问</i><i>AI 设计工作流</i></b>
-        <span>11 年产品设计经验，从一线设计师做到 500 强企业设计负责人，带过 18 人团队，参与过设计评审、招聘与需求评估；曾在 IXDC、UXPA 等行业大会分享，近年专注 AI 在设计领域的应用。辅导学员以海内外留学生为主，覆盖实习、校招和社招，熟悉大厂设计岗的能力模型与面试流程，对照目标岗位拆解能力，逐项补齐作品表达和面试叙事。</span>
+        <span>11 年产品设计经验，从一线设计师做到 500 强企业设计负责人，参与过设计评审、招聘与需求评估；曾在 IXDC、UXPA 等行业大会分享 5 次，获得 8 项团队及个人奖项，近年专注 AI 在设计领域的应用。辅导学员以海内外留学生为主，覆盖实习、校招和社招，熟悉大厂设计岗的能力模型与面试流程，对照目标岗位拆解能力，逐项补齐作品表达和面试叙事。</span>
       </div>
-    </div>
-    <div class="nums">
-      <div><b>11<small>年+</small></b><span>产品设计经验</span></div>
-      <div><b>5<small>次</small></b><span>行业大会分享</span></div>
-      <div><b>8<small>项</small></b><span>团队及个人奖项</span></div>
     </div>
   </div>
   <div class="pt"><img src="img/coach/tia.webp" alt="Tia"></div>
