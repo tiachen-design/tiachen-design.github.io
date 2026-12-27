@@ -5,216 +5,170 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Tia · 独立设计求职顾问</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2222%22 fill=%22%232F6BFF%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2222%22 fill=%22%233358D4%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#16181d;--ink2:#45474d;--mute:#86888f;--line:#ebecef;--card:#f7f7f9;--ac:#2f6bff;--ac2:#eef3ff;--bl:#2f6bff}
+:root{--ink:#14171f;--ink2:#4a4f5a;--mute:#8a909b;--line:#e5e8ee;--soft:#f4f6f9;--ac:#3358d4;--ac2:#eaf0ff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 "Inter","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
-h1,h2,h3{margin:0;line-height:1.25}
-p{margin:0}
-section{padding:clamp(48px,7vw,88px) 0}
-.ey{font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--ac);text-transform:uppercase;margin-bottom:12px}
-h2{font-size:clamp(26px,3vw,36px);font-weight:800}
-.lead{margin-top:12px;color:var(--ink2);max-width:40em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+h1,h2,h3{margin:0;line-height:1.3}p{margin:0}
+section{padding:clamp(56px,7vw,96px) 0}
+section.alt{background:var(--soft)}
+.st{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.st h2{font-size:clamp(26px,2.8vw,34px);font-weight:800}
+.st .no{font:500 14px/1 Inter;color:var(--ac)}
+.lead{margin-top:10px;color:var(--ink2);max-width:42em}
 
-.hero{position:relative;overflow:hidden;padding:clamp(48px,6.5vw,84px) 0 clamp(36px,4vw,48px);background:
- radial-gradient(60% 80% at 92% 0%,#c9dbff 0,rgba(201,219,255,0) 70%),
- radial-gradient(50% 70% at 70% 100%,#dff4ff 0,rgba(223,244,255,0) 70%),#fff}
-.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid rgba(22,24,29,.08);font-size:14px;font-weight:600}
-.tag i{width:8px;height:8px;border-radius:50%;background:var(--ac)}
-.me{display:flex;align-items:center;gap:14px}
-.av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#2f6bff,#7aa7ff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;box-shadow:0 10px 24px -12px rgba(47,107,255,.6)}
-.hero h1{margin-top:22px;font-size:clamp(24px,2.5vw,36px);font-weight:900;letter-spacing:.01em}
+nav.top{position:absolute;inset:0 0 auto 0;z-index:5}
+nav.top .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
+.brand{font-weight:700;font-size:15px}.brand span{color:var(--mute);font-weight:500;margin-left:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font:600 15px/1 inherit;cursor:pointer;border:1px solid transparent;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.dk{background:var(--ink);color:#fff}
+.btn.gh{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:9px 16px;font-size:14px}
+
+.hero{position:relative;padding:clamp(110px,12vw,140px) 0 clamp(56px,6vw,80px);background:linear-gradient(180deg,#fff 0%,#f1f3f7 100%)}
+.hg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
+.tag{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--ac2);color:var(--ac);font-size:13px;font-weight:600}
+.hero h1{margin-top:20px;font-size:clamp(24px,2.3vw,33px);font-weight:900;letter-spacing:.005em;line-height:1.28}
 .hero h1 b{color:var(--ac)}
-.hero h1 .nm{display:block;font-size:1.3em;line-height:1.1;margin-bottom:10px}
-.sub2{margin-top:14px;font-size:clamp(15px,1.25vw,18px);font-weight:400;color:var(--mute);line-height:1.7}
-.hero .lead{font-size:clamp(16px,1.4vw,19px);margin-top:18px}
-.nums{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,56px);margin-top:22px}
-.nums b{display:block;font-size:clamp(30px,3vw,40px);font-weight:300;line-height:1}
-.nums b small{font-size:.4em;font-weight:500;margin-left:3px}
-.nums span{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
-.corp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px}
-.topbar{position:absolute;top:clamp(16px,2.5vw,32px);right:clamp(16px,4vw,48px);z-index:5}
-.ct{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.7);backdrop-filter:blur(10px);font:600 14px/1 inherit;color:var(--ink);cursor:pointer;transition:transform .2s}
-.ct:hover{transform:translateY(-1px)}
-.wxm{position:fixed;inset:0;background:rgba(10,12,20,.45);display:flex;align-items:center;justify-content:center;z-index:50}
-.wxm[hidden]{display:none}
-.wxc{position:relative;background:#fff;border-radius:20px;padding:24px 24px 18px;width:min(320px,86vw);text-align:center}
-.wxc img{width:100%;border-radius:10px}
-.wxc p{margin-top:8px;font-size:14px;color:var(--ink2)}
-.wxx{position:absolute;top:8px;right:10px;border:0;background:none;font-size:24px;line-height:1;color:var(--mute);cursor:pointer}
-.hg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr);gap:24px;align-items:stretch}
-.pt{position:relative;align-self:stretch}
-.pt img{position:absolute;right:-40px;bottom:calc(-1*clamp(36px,4vw,48px));height:calc(100% + clamp(36px,4vw,48px));width:auto;max-width:none;display:block}
-@media(max-width:860px){.hg{grid-template-columns:1fr}.pt{margin:0 0 calc(-1*clamp(36px,4vw,48px))}.pt img{position:static;height:auto;width:100%;max-width:240px;margin:0 auto}}
-.mentor{position:relative;z-index:2;margin-top:30px;padding-top:24px;border-top:1px solid rgba(22,24,29,.1);max-width:560px}
-.avs{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover}
-.mi b{display:block;font-size:20px}
-.mi b i{font-style:normal;font-size:13px;font-weight:600;color:var(--ac);background:var(--ac2);padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:3px}
-.mi>span{line-height:1.75}
-.mi b i+i{margin-left:6px;background:#f1f2f4;color:var(--ink2)}
-.mi>span{display:block;font-size:15px;color:var(--ink2);margin-top:10px}
-.cp{font-size:14px!important}.cp img{width:24px!important;height:24px!important;border-radius:6px!important}
-.corp .cl{font-size:13px;color:var(--mute)}
-.cp{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
-.cp img{width:30px;height:30px;border-radius:8px;object-fit:cover}
-.cta{display:inline-flex;align-items:center;gap:10px;margin-top:32px;padding:13px 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transition:transform .25s}
-.cta:hover{transform:translateY(-2px)}
+.sub{margin-top:16px;font-size:clamp(15px,1.25vw,18px);color:var(--mute)}
+.intro{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.intro .nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.intro .nm b{font-size:20px;margin-right:4px}
+.pill{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.pill.a{background:var(--ac2);border-color:transparent;color:var(--ac)}
+.intro p{margin-top:10px;font-size:15px;color:var(--ink2);line-height:1.8}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.photo{position:relative}
+.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:28px;box-shadow:0 40px 80px -40px rgba(30,40,70,.45)}
+.chip{position:absolute;display:flex;flex-direction:column;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);box-shadow:0 14px 30px -16px rgba(30,40,70,.35)}
+.chip b{font:600 22px/1.1 Inter}.chip b small{font-size:12px;margin-left:2px}
+.chip span{font-size:12px;color:var(--mute);margin-top:2px}
+.chip.c1{left:-28px;top:14%}.chip.c2{right:-24px;bottom:12%}
 
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
-.st{background:var(--card);border-radius:16px;padding:20px 18px}
-.st b{display:block;font-size:clamp(28px,3vw,38px);font-weight:300;line-height:1.1}
-.st span{font-size:13px;color:var(--mute)}
-.st.hl{background:var(--ac2)}.st.hl b{color:var(--ac)}
-.co{margin-top:36px}
-.co h3{font-size:15px;font-weight:600;margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;background:#fff}
-.chips.lg{gap:14px 28px}
-.chips.lg span{display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;font-size:15px}
-.chips.lg em{font-style:normal;font-size:12px;color:var(--mute);margin-left:2px}
-.chips.lg img{width:24px;height:24px;border-radius:6px;object-fit:cover}
-.chips.of span{color:var(--ink);font-weight:600}
-.note{margin-top:14px;font-size:12px;color:var(--mute)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;background:#fff;border-radius:24px;border:1px solid var(--line)}
+.nums div{padding:28px 32px}.nums div+div{border-left:1px solid var(--line)}
+.nums b{display:block;font:300 clamp(36px,4vw,52px)/1 Inter;color:var(--ink)}
+.nums div:last-child b{color:var(--ac)}
+.nums span{display:block;margin-top:10px;font-size:14px;color:var(--mute)}
+.co{margin-top:40px}.co h3{font-size:15px;font-weight:600;margin-bottom:16px;color:var(--ink2)}
+.logos{display:flex;flex-wrap:wrap;gap:16px 30px}
+.logos span{display:inline-flex;align-items:center;gap:9px;font-size:15px}
+.logos img{width:26px;height:26px;border-radius:7px;object-fit:cover}
+.logos.of span{font-weight:600}
+.logos em{font-style:normal;font-size:12px;color:var(--mute);font-weight:400}
+.note{margin-top:22px;font-size:12px;color:var(--mute)}
 
-.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
-.case{border:1px solid var(--line);border-radius:18px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px}
-.case .who{display:block;font-size:13px;color:var(--mute)}
-.ph{display:flex;align-items:center;gap:12px}
-.ph b{font-size:15px}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.case{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.ph{display:flex;align-items:center;gap:12px}.ph b{display:block;font-size:15px}.ph span{font-size:13px;color:var(--mute)}
 .ca{width:48px;height:48px;flex:none}
-.case dl{margin:0;display:grid;gap:6px}
-.case dt{font-size:12px;color:var(--mute);margin-top:6px}
-.case dd{margin:0;font-size:14px;color:var(--ink2);line-height:1.65}
-.case dd.r{color:var(--ac);font-weight:600}
-.ci{width:40px;height:40px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex:none}
-.case h3{font-size:18px;font-weight:700}
-.case p{font-size:14px;color:var(--ink2)}
-.case .res{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;font-weight:600;color:var(--ac)}
+.case h3{font-size:19px;font-weight:700}
+.case dl{margin:0;display:grid;gap:4px}.case dt{font-size:12px;color:var(--mute);margin-top:8px}
+.case dd{margin:0;font-size:14px;color:var(--ink2);line-height:1.7}.case dd.r{color:var(--ac);font-weight:600}
 
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}
-.blk h3{font-size:16px;font-weight:700;margin-bottom:10px}
-.blk p{color:var(--ink2);font-size:15px}
-.aw{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.aw span{padding:5px 12px;border-radius:8px;background:var(--card);font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.steps div{border-top:2px solid var(--ink);padding-top:18px}
+.steps i{font:500 13px/1 Inter;color:var(--ac);font-style:normal}
+.steps b{display:block;font-size:18px;margin:10px 0 8px}
+.steps span{font-size:14px;color:var(--ink2)}
 
-.ovs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
-.ovs div{padding:20px;border-radius:16px;border:1px solid var(--line)}
-.ovs b{display:block;font-size:16px;margin-bottom:6px}
-.ovs span{font-size:14px;color:var(--ink2)}
-@media(max-width:860px){.ovs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.ovs{grid-template-columns:1fr}}
-.apr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
-.apr div{padding:22px;border-radius:18px;background:var(--ac2)}
-.apr b{display:block;font-size:16px;margin-bottom:6px;color:#1f3fa8}
-.apr span{font-size:14px;color:var(--ink2)}
-@media(max-width:860px){.apr{grid-template-columns:1fr}}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:28px}
-.sv{background:var(--card);border-radius:16px;padding:18px}
-.sv.ai{background:var(--ac2)}.sv.ai b{color:#1f3fa8}
-.sv b{display:block;font-size:15px;margin-bottom:4px}
-.sv span{font-size:13px;color:var(--ink2);line-height:1.6}
-.roles{margin-top:24px}
+.ov{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.ovl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ovl div{background:#fff;border-radius:18px;padding:22px;border:1px solid var(--line)}
+.ovl b{display:block;font-size:16px;margin-bottom:6px}.ovl span{font-size:14px;color:var(--ink2)}
 
-.contact{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(28px,5vw,48px);display:flex;gap:32px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.contact h2{color:#fff}
-.contact p{color:rgba(255,255,255,.7);margin-top:10px}
-.qr{width:150px;height:150px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:rgba(255,255,255,.6);padding:12px}
-footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.roles span{padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;background:#fff}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:20px}
+.sv{padding:22px;border-radius:18px;background:var(--soft)}
+.sv b{display:block;font-size:16px;margin-bottom:6px}.sv span{font-size:14px;color:var(--ink2)}
+.sv.ai{background:var(--ac2)}.sv.ai b{color:var(--ac)}
 
-@media(max-width:560px){.hero{padding-top:76px!important}.hero h1{font-size:20px}.mentor{padding-top:18px}.avs{width:56px;height:56px}}
-@media(max-width:860px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.cases,.two{grid-template-columns:1fr}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:32px}
+.two h3{font-size:16px;margin-bottom:10px}.two p{color:var(--ink2);font-size:15px;line-height:1.8}
+.aw{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.aw span{padding:5px 12px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:13px}
+
+.cta{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(32px,5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:clamp(24px,2.6vw,32px)}.cta p{color:rgba(255,255,255,.65);margin-top:8px}
+.cta .btn{background:#fff;color:var(--ink)}
+footer{padding:28px 0 40px;text-align:center;font-size:12px;color:var(--mute)}
+
+.wxm{position:fixed;inset:0;background:rgba(10,12,20,.45);display:flex;align-items:center;justify-content:center;z-index:50}.wxm[hidden]{display:none}
+.wxc{position:relative;background:#fff;border-radius:20px;padding:24px 24px 18px;width:min(320px,86vw);text-align:center}
+.wxc img{width:100%;border-radius:10px}.wxc p{margin-top:8px;font-size:14px;color:var(--ink2)}
+.wxx{position:absolute;top:8px;right:10px;border:0;background:none;font-size:24px;line-height:1;color:var(--mute);cursor:pointer}
+
+@media(max-width:900px){.hg,.ov{grid-template-columns:1fr}.photo{max-width:420px}.chip.c1{left:-8px}.chip.c2{right:-8px}.cases,.steps{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+@media(max-width:560px){.brand span{display:none}.hero{padding-top:96px}.hero h1{font-size:21px}.nums{grid-template-columns:1fr}.nums div+div{border-left:0;border-top:1px solid var(--line)}.ovl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<nav class="top"><div class="wrap"><span class="brand">Tia<span>独立设计求职顾问</span></span><button class="btn gh sm" type="button" data-wx><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.7 4C4.9 4 2 6.5 2 9.6c0 1.8 1 3.4 2.6 4.4L4 16l2.3-1.2c.7.2 1.5.3 2.4.3h.4a5 5 0 0 1-.2-1.4c0-3 2.9-5.4 6.5-5.4h.4C15.2 5.6 12.3 4 8.7 4zm-2.2 3.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.5 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM15.4 9.3c-3.1 0-5.6 2.1-5.6 4.6s2.5 4.6 5.6 4.6c.7 0 1.3-.1 1.9-.3l1.9 1-.5-1.7c1.3-.8 2.2-2.1 2.2-3.6 0-2.5-2.5-4.6-5.5-4.6zm-1.8 2.6a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5zm3.7 0a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5z"/></svg>联系我</button></div></nav>
 
 <header class="hero">
-<div class="topbar"><button class="ct" type="button" data-wx><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.7 4C4.9 4 2 6.5 2 9.6c0 1.8 1 3.4 2.6 4.4L4 16l2.3-1.2c.7.2 1.5.3 2.4.3h.4a5 5 0 0 1-.2-1.4c0-3 2.9-5.4 6.5-5.4h.4C15.2 5.6 12.3 4 8.7 4zm-2.2 3.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.5 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM15.4 9.3c-3.1 0-5.6 2.1-5.6 4.6s2.5 4.6 5.6 4.6c.7 0 1.3-.1 1.9-.3l1.9 1-.5-1.7c1.3-.8 2.2-2.1 2.2-3.6 0-2.5-2.5-4.6-5.5-4.6zm-1.8 2.6a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5zm3.7 0a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5z"/></svg>联系我</button></div>
   <div class="wrap hg">
-  <div class="hl">
-    <span class="tag">设计求职辅导</span>
-    <h1>从挖掘优势到落地 offer，<br>帮设计师把个人实力变成<b>看得见的结果</b></h1>
-    <p class="sub2">用 AI 放大你的竞争力，围绕目标岗位做针对性准备，不做模板化改稿</p>
-    <div class="mentor">
-      <div class="mi">
-        <b>Tia <i>独立设计求职顾问</i><i>AI 设计工作流</i></b>
-        <span>11 年产品设计经验，从一线设计师做到 500 强企业设计负责人，参与过设计评审、招聘与需求评估；曾在 IXDC、UXPA 等行业大会分享 5 次，获得 8 项团队及个人奖项，近年专注 AI 在设计领域的应用。辅导学员以海内外留学生为主，覆盖实习、校招和社招，熟悉大厂设计岗的能力模型与面试流程，对照目标岗位拆解能力，逐项补齐作品表达和面试叙事。</span>
+    <div>
+      <span class="tag">设计求职辅导</span>
+      <h1>从挖掘优势到落地 offer，<br>帮设计师把个人实力变成<b>看得见的结果</b></h1>
+      <p class="sub">用 AI 放大你的竞争力，围绕目标岗位做针对性准备，不做模板化改稿</p>
+      <div class="intro">
+        <div class="nm"><b>Tia</b><span class="pill a">独立设计求职顾问</span><span class="pill">AI 设计工作流</span></div>
+        <p>11 年产品设计经验，从一线设计师做到 500 强企业设计负责人，参与过设计评审、招聘与需求评估；曾在 IXDC、UXPA 等行业大会分享 5 次，获得 8 项团队及个人奖项，近年专注 AI 在设计领域的应用。辅导学员以海内外留学生为主，覆盖实习、校招和社招，熟悉大厂设计岗的能力模型与面试流程，对照目标岗位拆解能力，逐项补齐作品表达和面试叙事。</p>
       </div>
+      <div class="acts"><button class="btn dk" type="button" data-wx><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.7 4C4.9 4 2 6.5 2 9.6c0 1.8 1 3.4 2.6 4.4L4 16l2.3-1.2c.7.2 1.5.3 2.4.3h.4a5 5 0 0 1-.2-1.4c0-3 2.9-5.4 6.5-5.4h.4C15.2 5.6 12.3 4 8.7 4zm-2.2 3.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.5 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM15.4 9.3c-3.1 0-5.6 2.1-5.6 4.6s2.5 4.6 5.6 4.6c.7 0 1.3-.1 1.9-.3l1.9 1-.5-1.7c1.3-.8 2.2-2.1 2.2-3.6 0-2.5-2.5-4.6-5.5-4.6zm-1.8 2.6a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5zm3.7 0a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5z"/></svg>预约咨询</button><a class="btn gh" href="#results">看学员成果 ↓</a></div>
     </div>
-  </div>
-  <div class="pt"><img src="img/coach/tia.webp" alt="Tia"></div>
+    <div class="photo">
+      <img src="img/coach/tia2.jpg" alt="Tia">
+      <div class="chip c1"><b>11<small>年+</small></b><span>产品设计经验</span></div>
+      <div class="chip c2"><b>5<small>次</small></b><span>IXDC / UXPA 等大会分享</span></div>
+    </div>
   </div>
 </header>
 
-<section>
+<section id="results">
   <div class="wrap">
-    <h2>学员成果</h2>
+    <div class="st"><span class="no">01</span><h2>学员成果</h2></div>
     <p class="lead">2026 年辅导数据，来自我自己的学员管理表。</p>
-    <div class="stats">
-      <div class="st"><b>86</b><span>节一对一辅导</span></div>
-      <div class="st"><b>7</b><span>个 offer</span></div>
-      <div class="st hl"><b>71%</b><span>落地率</span></div>
-    </div>
-    <div class="co">
-      <h3>学员拿到面试或笔试的公司</h3>
-      <div class="chips lg"><span><img src="img/logo/bytedance.png" alt="">字节跳动</span><span><img src="img/logo/xhs.png" alt="">小红书</span><span><img src="img/logo/baidu.png" alt="">百度</span><span><img src="img/logo/pdd.png" alt="">拼多多</span><span><img src="img/logo/tencent.png" alt="">腾讯</span><span><img src="img/logo/jd.png" alt="">京东</span><span><img src="img/logo/kuaishou.png" alt="">快手</span><span><img src="img/logo/didi.png" alt="">滴滴国际</span><span><img src="img/logo/meituan.png" alt="">美团</span><span><img src="img/logo/meitu.png" alt="">美图</span><span><img src="img/logo/tal.png" alt="">好未来</span><span><img src="img/logo/efunds.png" alt="">易方达基金</span></div>
-    </div>
-    <div class="co">
-      <h3>学员拿到的 offer 来自</h3>
-      <div class="chips lg of"><span><img src="img/logo/xhs.png" alt="">小红书<em>实习</em></span><span><img src="img/logo/jd.png" alt="">京东</span><span><img src="img/logo/tencent.png" alt="">腾讯</span><span><img src="img/logo/hailiang.png" alt="">海亮集团</span><span><img src="img/logo/efunds.png" alt="">易方达基金<em>实习 · 可转正</em></span><span><img src="img/logo/htsc.png" alt="">华泰<em>实习 · 可转正</em></span></div>
-    </div>
+    <div class="nums"><div><b>86</b><span>节一对一辅导</span></div><div><b>7</b><span>个 offer</span></div><div><b>71%</b><span>落地率</span></div></div>
+    <div class="co"><h3>学员拿到面试或笔试的公司</h3><div class="logos"><span><img src="img/logo/bytedance.png" alt="">字节跳动</span><span><img src="img/logo/xhs.png" alt="">小红书</span><span><img src="img/logo/baidu.png" alt="">百度</span><span><img src="img/logo/pdd.png" alt="">拼多多</span><span><img src="img/logo/tencent.png" alt="">腾讯</span><span><img src="img/logo/jd.png" alt="">京东</span><span><img src="img/logo/kuaishou.png" alt="">快手</span><span><img src="img/logo/didi.png" alt="">滴滴国际</span><span><img src="img/logo/meituan.png" alt="">美团</span><span><img src="img/logo/meitu.png" alt="">美图</span><span><img src="img/logo/tal.png" alt="">好未来</span><span><img src="img/logo/efunds.png" alt="">易方达基金</span></div></div>
+    <div class="co"><h3>学员拿到的 offer 来自</h3><div class="logos of"><span><img src="img/logo/xhs.png" alt="">小红书<em>实习</em></span><span><img src="img/logo/jd.png" alt="">京东</span><span><img src="img/logo/tencent.png" alt="">腾讯</span><span><img src="img/logo/hailiang.png" alt="">海亮集团</span><span><img src="img/logo/efunds.png" alt="">易方达基金<em>实习 · 可转正</em></span><span><img src="img/logo/htsc.png" alt="">华泰<em>实习 · 可转正</em></span></div></div>
     <p class="note">以上为学员面试或入职的公司，与本人无合作关系。</p>
   </div>
 </section>
 
-<section style="padding-top:0">
+<section class="alt">
   <div class="wrap">
-    <h2>辅导案例</h2>
+    <div class="st"><span class="no">02</span><h2>辅导案例</h2></div>
     <p class="lead">2026 年的三位学员，起点和方向都不一样。为保护隐私，案例均已匿名。</p>
-    <div class="cases">
-      <div class="case">
-        <div class="ph"><svg class="ca" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#dfe8ff"/><defs><clipPath id="cc1"><circle cx="48" cy="48" r="48"/></clipPath></defs><g clip-path="url(#cc1)"><g transform="translate(48 56) scale(1.18) translate(-48 -52)"><path d="M16 100c2-18 15-27 32-27s30 9 32 27z" fill="#fff" opacity=".9"/><path d="M24 50c0-17 10-27 24-27s24 10 24 27c0 10-2 18-5 24H29c-3-6-5-14-5-24z" fill="#1d2433"/><path d="M41 64h14v10c0 4-14 4-14 0z" fill="#f2c7ad"/><ellipse cx="48" cy="47" rx="15" ry="17" fill="#f6d5c0"/><path d="M33 42c4-10 11-14 18-14 7 0 12 4 15 11-9 0-19-3-25-8-2 5-5 9-8 11z" fill="#1d2433"/><circle cx="42.5" cy="48" r="1.7" fill="#1d2433"/><circle cx="53.5" cy="48" r="1.7" fill="#1d2433"/><path d="M44 56c2.4 2 5.6 2 8 0" stroke="#c97a63" stroke-width="1.8" fill="none" stroke-linecap="round"/></g></g></svg><div><b>同学 A</b><span class="who">应届 · 体验 / UI 设计方向</span></div></div>
-        <h3>多个大厂实习 offer</h3>
-        <dl><dt>辅导重点</dt><dd>结合个人特长重新梳理作品集主线，逐家准备笔试与面试。</dd><dt>结果</dt><dd class="r">小红书、京东、滴滴国际实习 offer，最终选择小红书；之后又拿到易方达、华泰可转正实习。</dd></dl>
-      </div>
-      <div class="case">
-        <div class="ph"><svg class="ca" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#dcf3ea"/><defs><clipPath id="cc2"><circle cx="48" cy="48" r="48"/></clipPath></defs><g clip-path="url(#cc2)"><g transform="translate(48 56) scale(1.18) translate(-48 -52)"><path d="M16 100c2-18 15-27 32-27s30 9 32 27z" fill="#fff" opacity=".9"/><path d="M41 64h14v10c0 4-14 4-14 0z" fill="#f2c7ad"/><ellipse cx="48" cy="47" rx="15" ry="17" fill="#f6d5c0"/><path d="M31 46c-2-14 6-23 17-23 11 0 19 8 17 22-2-3-4-6-7-8-6 2-14 2-21-2-3 3-5 7-6 11z" fill="#1d2433"/><circle cx="42.5" cy="48" r="1.7" fill="#1d2433"/><circle cx="53.5" cy="48" r="1.7" fill="#1d2433"/><path d="M44 56c2.4 2 5.6 2 8 0" stroke="#c97a63" stroke-width="1.8" fill="none" stroke-linecap="round"/></g></g></svg><div><b>同学 B</b><span class="who">应届 · UI / 体验设计方向</span></div></div>
-        <h3>大厂笔试全部通过</h3>
-        <dl><dt>辅导重点</dt><dd>大厂笔试逐题拆解思路，配合面试模拟与表达训练。</dd><dt>结果</dt><dd class="r">拼多多、百度、小红书笔试全部通过，字节海外岗面试通过，多个 offer 洽谈中。</dd></dl>
-      </div>
-      <div class="case">
-        <div class="ph"><svg class="ca" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#ece6ff"/><defs><clipPath id="cc3"><circle cx="48" cy="48" r="48"/></clipPath></defs><g clip-path="url(#cc3)"><g transform="translate(48 56) scale(1.18) translate(-48 -52)"><path d="M16 100c2-18 15-27 32-27s30 9 32 27z" fill="#fff" opacity=".9"/><path d="M41 64h14v10c0 4-14 4-14 0z" fill="#f2c7ad"/><ellipse cx="48" cy="47" rx="15" ry="17" fill="#f6d5c0"/><path d="M32 44c-1-13 6-21 16-21s17 7 16 20c-4-6-9-9-16-9-6 0-12 4-16 10z" fill="#1d2433"/><circle cx="42.5" cy="48" r="1.7" fill="#1d2433"/><circle cx="53.5" cy="48" r="1.7" fill="#1d2433"/><path d="M44 56c2.4 2 5.6 2 8 0" stroke="#c97a63" stroke-width="1.8" fill="none" stroke-linecap="round"/></g></g></svg><div><b>同学 C</b><span class="who">设计基础一般 · 挖掘优势</span></div></div>
-        <h3>跨岗位进入大厂</h3>
-        <dl><dt>辅导重点</dt><dd>不硬拼纯设计岗，从自身长处出发找到更匹配的方向，拓宽投递面。</dd><dt>结果</dt><dd class="r">跨岗位入职腾讯游戏。</dd></dl>
-      </div>
-    </div>
+    <div class="cases"><article class="case"><div class="ph"><svg class="ca" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#dfe8ff"/><defs><clipPath id="cc1"><circle cx="48" cy="48" r="48"/></clipPath></defs><g clip-path="url(#cc1)"><g transform="translate(48 56) scale(1.18) translate(-48 -52)"><path d="M16 100c2-18 15-27 32-27s30 9 32 27z" fill="#fff" opacity=".9"/><path d="M24 50c0-17 10-27 24-27s24 10 24 27c0 10-2 18-5 24H29c-3-6-5-14-5-24z" fill="#1d2433"/><path d="M41 64h14v10c0 4-14 4-14 0z" fill="#f2c7ad"/><ellipse cx="48" cy="47" rx="15" ry="17" fill="#f6d5c0"/><path d="M33 42c4-10 11-14 18-14 7 0 12 4 15 11-9 0-19-3-25-8-2 5-5 9-8 11z" fill="#1d2433"/><circle cx="42.5" cy="48" r="1.7" fill="#1d2433"/><circle cx="53.5" cy="48" r="1.7" fill="#1d2433"/><path d="M44 56c2.4 2 5.6 2 8 0" stroke="#c97a63" stroke-width="1.8" fill="none" stroke-linecap="round"/></g></g></svg><div><b>同学 A</b><span>应届 · 体验 / UI 设计方向</span></div></div><h3>多个大厂实习 offer</h3><dl><dt>辅导重点</dt><dd>结合个人特长重新梳理作品集主线，逐家准备笔试与面试。</dd><dt>结果</dt><dd class="r">小红书、京东、滴滴国际实习 offer，最终选择小红书；之后又拿到易方达、华泰可转正实习。</dd></dl></article><article class="case"><div class="ph"><svg class="ca" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#dcf3ea"/><defs><clipPath id="cc2"><circle cx="48" cy="48" r="48"/></clipPath></defs><g clip-path="url(#cc2)"><g transform="translate(48 56) scale(1.18) translate(-48 -52)"><path d="M16 100c2-18 15-27 32-27s30 9 32 27z" fill="#fff" opacity=".9"/><path d="M41 64h14v10c0 4-14 4-14 0z" fill="#f2c7ad"/><ellipse cx="48" cy="47" rx="15" ry="17" fill="#f6d5c0"/><path d="M31 46c-2-14 6-23 17-23 11 0 19 8 17 22-2-3-4-6-7-8-6 2-14 2-21-2-3 3-5 7-6 11z" fill="#1d2433"/><circle cx="42.5" cy="48" r="1.7" fill="#1d2433"/><circle cx="53.5" cy="48" r="1.7" fill="#1d2433"/><path d="M44 56c2.4 2 5.6 2 8 0" stroke="#c97a63" stroke-width="1.8" fill="none" stroke-linecap="round"/></g></g></svg><div><b>同学 B</b><span>应届 · UI / 体验设计方向</span></div></div><h3>大厂笔试全部通过</h3><dl><dt>辅导重点</dt><dd>大厂笔试逐题拆解思路，配合面试模拟与表达训练。</dd><dt>结果</dt><dd class="r">拼多多、百度、小红书笔试全部通过，字节海外岗面试通过，多个 offer 洽谈中。</dd></dl></article><article class="case"><div class="ph"><svg class="ca" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#ece6ff"/><defs><clipPath id="cc3"><circle cx="48" cy="48" r="48"/></clipPath></defs><g clip-path="url(#cc3)"><g transform="translate(48 56) scale(1.18) translate(-48 -52)"><path d="M16 100c2-18 15-27 32-27s30 9 32 27z" fill="#fff" opacity=".9"/><path d="M41 64h14v10c0 4-14 4-14 0z" fill="#f2c7ad"/><ellipse cx="48" cy="47" rx="15" ry="17" fill="#f6d5c0"/><path d="M32 44c-1-13 6-21 16-21s17 7 16 20c-4-6-9-9-16-9-6 0-12 4-16 10z" fill="#1d2433"/><circle cx="42.5" cy="48" r="1.7" fill="#1d2433"/><circle cx="53.5" cy="48" r="1.7" fill="#1d2433"/><path d="M44 56c2.4 2 5.6 2 8 0" stroke="#c97a63" stroke-width="1.8" fill="none" stroke-linecap="round"/></g></g></svg><div><b>同学 C</b><span>设计基础一般 · 挖掘优势</span></div></div><h3>跨岗位进入大厂</h3><dl><dt>辅导重点</dt><dd>不硬拼纯设计岗，从自身长处出发找到更匹配的方向，拓宽投递面。</dd><dt>结果</dt><dd class="r">跨岗位入职腾讯游戏。</dd></dl></article></div>
   </div>
 </section>
 
-
-
-
-
-
-<section style="padding-top:0">
+<section>
   <div class="wrap">
-    <h2>我的辅导方式</h2>
+    <div class="st"><span class="no">03</span><h2>我的辅导方式</h2></div>
     <p class="lead">案例里的结果不是靠模板做出来的。每个人的起点不同，辅导也从你本人出发。</p>
-    <div class="apr">
-      <div><b>因人而异，不套模板</b><span>先看你的特长、擅长的方向和现有作品，分析清楚再动手，而不是千篇一律地改。</span></div>
-      <div><b>挖掘优势，讲出亮点</b><span>从你做过的项目里找到真正的优势，把它们变成作品集和面试里的亮点。</span></div>
-      <div><b>面试官视角，全程把关</b><span>站在面试官和设计负责人的角度，从简历、作品集到笔试面试，每一步都帮你把关。</span></div>
+    <div class="steps">
+      <div><i>01</i><b>因人而异，不套模板</b><span>先看你的特长、擅长的方向和现有作品，分析清楚再动手，而不是千篇一律地改。</span></div>
+      <div><i>02</i><b>挖掘优势，讲出亮点</b><span>从你做过的项目里找到真正的优势，把它们变成作品集和面试里的亮点。</span></div>
+      <div><i>03</i><b>面试官视角，全程把关</b><span>站在面试官和设计负责人的角度，从简历、作品集到笔试面试，每一步都帮你把关。</span></div>
     </div>
   </div>
 </section>
-<section style="padding-top:0">
-  <div class="wrap">
-    <h2>留学生回国求职</h2>
-    <p class="lead">我的学员以海外留学生为主，很清楚留学生回国找设计工作会卡在哪些地方，这几件事会提前帮你准备好。</p>
-    <div class="ovs">
+
+<section class="alt">
+  <div class="wrap ov">
+    <div>
+      <div class="st"><span class="no">04</span><h2>留学生回国求职</h2></div>
+      <p class="lead">我的学员以海外留学生为主，很清楚留学生回国找设计工作会卡在哪些地方，这几件事会提前帮你准备好。</p>
+    </div>
+    <div class="ovl">
       <div><b>时间线不踩空</b><span>熟悉国内秋招、春招和实习招聘的节奏，提前规划作品集、笔试和投递时间。</span></div>
       <div><b>海外经历讲得懂</b><span>把海外课程项目和作品，翻译成国内大厂看得懂、认可的能力和业务价值。</span></div>
       <div><b>作品集本地化</b><span>针对国内岗位调整作品集结构、案例选择和表达方式，而不是直接搬用海外版本。</span></div>
@@ -222,14 +176,12 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
     </div>
   </div>
 </section>
-<section style="padding-top:0">
+
+<section>
   <div class="wrap">
-    <h2>辅导内容</h2>
-    <p class="lead">可以只做其中一项，也可以从简历到面试全程陪跑。</p>
-    <div class="co roles">
-      <h3>辅导岗位方向（实习、校招、社招）</h3>
-      <div class="chips"><span>产品设计</span><span>体验设计</span><span>UI / UX 设计</span><span>AI 体验设计</span><span>AI 设计转型</span><span>视觉设计</span><span>品牌设计</span></div>
-    </div>
+    <div class="st"><span class="no">05</span><h2>辅导内容</h2></div>
+    <p class="lead">可以只做其中一项，也可以从简历到面试全程陪跑。辅导岗位方向（实习、校招、社招）：</p>
+    <div class="roles"><span>产品设计</span><span>体验设计</span><span>UI / UX 设计</span><span>AI 体验设计</span><span>AI 设计转型</span><span>视觉设计</span><span>品牌设计</span></div>
     <div class="svc">
       <div class="sv"><b>简历诊断与重构</b><span>重写经历亮点，含机筛 / ATS 可识别性排查</span></div>
       <div class="sv"><b>作品集梳理优化</b><span>找到作品主线，把做过的项目复盘成讲得清问题、做法和结果的案例</span></div>
@@ -239,20 +191,21 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
     </div>
   </div>
 </section>
-<section style="padding-top:0">
+
+<section class="alt">
   <div class="wrap">
-    <h2>背景与荣誉</h2>
+    <div class="st"><span class="no">06</span><h2>背景与荣誉</h2></div>
     <div class="two">
-      <div class="blk">
-        <h3>行业背景</h3>
-        <p>曾就职于多家头部互联网与金融企业，从一线设计师做到 500 强企业设计负责人，横跨手机 OS、消费金融、银行 APP、品牌与视觉等领域。主导过设计体系从 0 到 1 的搭建与跨团队规范落地，负责过设计评审、需求评估与团队管理（最多带领 18 人）。近年聚焦 AI 设计工作流，把设计组件与规范沉淀为团队可复用的 AI 资产，打通从设计到代码的全链路交付。</p>
-      </div>
-      <div class="blk">
-        <h3>行业分享与荣誉</h3>
-        <p>曾受邀在 IXDC 国际体验设计大会、UXPA 中国用户友好大会、UXACN 中国用户体验峰会、HiPM 产品创新力峰会、Link 金融业适老化论坛等行业会议分享 5 次，撰写行业论文 1 篇；累计获得 8 项团队及个人奖项。</p>
-        <div class="aw"><span>服务设计十大优秀案例</span><span>第六届好体验奖</span><span>体验价值奖</span><span>杰出个人奖</span><span>专业菁英奖</span></div>
-      </div>
+      <div><h3>行业背景</h3><p>曾就职于多家头部互联网与金融企业，从一线设计师做到 500 强企业设计负责人，横跨手机 OS、消费金融、银行 APP、品牌与视觉等领域。主导过设计体系从 0 到 1 的搭建与跨团队规范落地，负责过设计评审、需求评估与团队管理。近年聚焦 AI 设计工作流，把设计组件与规范沉淀为团队可复用的 AI 资产，打通从设计到代码的全链路交付。</p></div>
+      <div><h3>行业分享与荣誉</h3><p>曾受邀在 IXDC 国际体验设计大会、UXPA 中国用户友好大会、UXACN 中国用户体验峰会、HiPM 产品创新力峰会、Link 金融业适老化论坛等行业会议分享 5 次，撰写行业论文 1 篇；累计获得 8 项团队及个人奖项。</p>
+      <div class="aw"><span>服务设计十大优秀案例</span><span>第六届好体验奖</span><span>体验价值奖</span><span>杰出个人奖</span><span>专业菁英奖</span></div></div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta"><div><h2>想聊聊你的情况？</h2><p>说说你的目标岗位和现在卡在哪一步，先一起看看问题在哪。</p></div><button class="btn" type="button" data-wx><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.7 4C4.9 4 2 6.5 2 9.6c0 1.8 1 3.4 2.6 4.4L4 16l2.3-1.2c.7.2 1.5.3 2.4.3h.4a5 5 0 0 1-.2-1.4c0-3 2.9-5.4 6.5-5.4h.4C15.2 5.6 12.3 4 8.7 4zm-2.2 3.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.5 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM15.4 9.3c-3.1 0-5.6 2.1-5.6 4.6s2.5 4.6 5.6 4.6c.7 0 1.3-.1 1.9-.3l1.9 1-.5-1.7c1.3-.8 2.2-2.1 2.2-3.6 0-2.5-2.5-4.6-5.5-4.6zm-1.8 2.6a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5zm3.7 0a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5z"/></svg>微信联系我</button></div>
   </div>
 </section>
 
