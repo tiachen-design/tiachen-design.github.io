@@ -28,16 +28,21 @@ h2{font-size:clamp(26px,3vw,36px);font-weight:800}
 .tag i{width:8px;height:8px;border-radius:50%;background:var(--ac)}
 .me{display:flex;align-items:center;gap:14px}
 .av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#2f6bff,#7aa7ff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;box-shadow:0 10px 24px -12px rgba(47,107,255,.6)}
-.hero h1{margin-top:22px;font-size:clamp(24px,3vw,40px);font-weight:900;letter-spacing:.01em}
+.hero h1{margin-top:22px;font-size:clamp(26px,3.4vw,46px);font-weight:900;letter-spacing:.01em}
 .hero h1 b{color:var(--ac)}
 .hero h1 .nm{display:block;font-size:1.3em;line-height:1.1;margin-bottom:10px}
 .sub2{margin-top:14px;font-size:clamp(18px,1.7vw,24px);font-weight:600;color:var(--ink2)}
 .hero .lead{font-size:clamp(16px,1.4vw,19px);margin-top:18px}
-.nums{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,56px);margin-top:36px;padding-top:24px;border-top:1px solid rgba(22,24,29,.1)}
+.nums{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,56px);margin-top:28px}
 .nums b{display:block;font-size:clamp(30px,3vw,40px);font-weight:300;line-height:1}
 .nums b small{font-size:.4em;font-weight:500;margin-left:3px}
 .nums span{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
-.corp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:28px}
+.corp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px}
+.mentor{display:flex;gap:18px;align-items:center;margin-top:30px;padding:18px 22px;border-radius:20px;background:rgba(255,255,255,.75);border:1px solid rgba(22,24,29,.07);max-width:640px}
+.avs{width:72px;height:72px;flex:none}
+.mi b{display:block;font-size:18px}
+.mi>span{display:block;font-size:14px;color:var(--ink2);margin-top:2px}
+.cp{font-size:14px!important}.cp img{width:24px!important;height:24px!important;border-radius:6px!important}
 .corp .cl{font-size:13px;color:var(--mute)}
 .cp{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
 .cp img{width:30px;height:30px;border-radius:8px;object-fit:cover}
@@ -84,7 +89,7 @@ h2{font-size:clamp(26px,3vw,36px);font-weight:800}
 .qr{width:150px;height:150px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:rgba(255,255,255,.6);padding:12px}
 footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
 
-@media(max-width:560px){.hero h1{font-size:22px}.hero h1 br{display:none}}
+@media(max-width:560px){.hero h1{font-size:24px}.hero h1 br{display:none}.mentor{align-items:flex-start;padding:16px}.avs{width:56px;height:56px}}
 @media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cases,.two{grid-template-columns:1fr}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -93,18 +98,25 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
 <header class="hero">
   <div class="wrap">
     <span class="tag">设计求职辅导</span>
-    <h1><span class="nm">Tia 导师</span>从作品集到面试，每一步都有人帮你把关，<br>让你少走弯路，找到<b>真正想要的设计工作</b>。</h1>
-    <p class="lead">11 年资深产品设计经验，从一线设计师做到设计负责人。辅导过校招、实习和社招的设计同学，熟悉大厂设计岗的用人标准和面试流程，直接对齐 JD，帮你拆清楚对方真正看重的能力。</p>
+    <h1>从作品集到面试，每一步都有人帮你把关，<br>让你少走弯路，找到<b>真正想要的设计工作</b>。</h1>
+    <p class="lead">辅导过校招、实习和社招的设计同学。我会站在面试官的角度，先和你一起对齐 JD，看清岗位真正要什么；再从你做过的项目里挖出优势和亮点，把作品集、简历和面试表达串成一条清楚的主线。</p>
+    <div class="mentor">
+      <svg class="avs" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#e6eeff"/><clipPath id="avc"><circle cx="48" cy="48" r="48"/></clipPath><g clip-path="url(#avc)"><path d="M14 100c2-20 16-30 34-30s32 10 34 30z" fill="#2f6bff"/><path d="M40 62h16v12c0 4-16 4-16 0z" fill="#f2c7ad"/><path d="M27 44c0-15 9-24 21-24s21 9 21 24c0 8-1 16-4 22H31c-3-6-4-14-4-22z" fill="#1d2433"/><ellipse cx="48" cy="46" rx="14" ry="17" fill="#f6d5c0"/><path d="M33 40c3-10 10-14 17-14 6 0 11 3 14 9-8 1-18-1-24-6-2 4-4 8-7 11z" fill="#1d2433"/><circle cx="42.5" cy="47" r="1.6" fill="#1d2433"/><circle cx="53.5" cy="47" r="1.6" fill="#1d2433"/><path d="M44 55c2.4 2 5.6 2 8 0" stroke="#c97a63" stroke-width="1.8" fill="none" stroke-linecap="round"/></g></svg>
+      <div class="mi">
+        <b>Tia 导师</b>
+        <span>11 年资深产品设计经验，从一线设计师做到设计负责人</span>
+        <div class="corp"><span class="cl">曾就职于</span>
+          <span class="cp"><img src="img/me/logo-letv-v2.png" alt="">乐视</span>
+          <span class="cp"><img src="img/me/logo-360-v2.png" alt="">360</span>
+          <span class="cp"><img src="img/me/logo-pingan.png" alt="">中国平安</span>
+        </div>
+      </div>
+    </div>
     <div class="nums">
       <div><b>11<small>年+</small></b><span>产品设计经验</span></div>
       <div><b>18<small>人</small></b><span>最大带队规模</span></div>
       <div><b>5<small>次</small></b><span>行业大会分享</span></div>
       <div><b>8<small>项</small></b><span>团队及个人奖项</span></div>
-    </div>
-    <div class="corp"><span class="cl">曾就职于</span>
-      <span class="cp"><img src="img/me/logo-letv-v2.png" alt="">乐视</span>
-      <span class="cp"><img src="img/me/logo-360-v2.png" alt="">360</span>
-      <span class="cp"><img src="img/me/logo-pingan.png" alt="">中国平安</span>
     </div>
   </div>
 </header>
