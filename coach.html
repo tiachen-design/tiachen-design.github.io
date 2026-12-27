@@ -99,7 +99,8 @@ nav.top .wrap{display:flex;justify-content:space-between;align-items:center;heig
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:20px}
 .sv{padding:22px;border-radius:18px;background:var(--soft)}
 .sv b{display:block;font-size:16px;margin-bottom:6px}.sv span{font-size:14px;color:var(--ink2)}
-.sv.ai{background:var(--ac2)}.sv.ai b{color:var(--ac)}
+.svc{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ailine{margin-top:14px;display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:18px;background:var(--ac2);font-size:14px;color:var(--ink2)}.ailine b{color:var(--ac)}.ailine .ic{background:#fff;margin:0;flex:none}
 
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:32px}
 .two h3{font-size:16px;margin-bottom:10px}.two p{color:var(--ink2);font-size:15px;line-height:1.8}
@@ -149,11 +150,11 @@ section{padding:44px 0}
 .cases{gap:12px;margin-top:22px}.case{padding:18px;gap:8px;border-radius:18px}.case h3{font-size:17px}.case dt{margin-top:4px}.case dd{font-size:13.5px}
 .steps{gap:10px;margin-top:22px}.steps div{padding:16px 18px;border-radius:16px}.steps b{font-size:16px;margin-bottom:4px}.steps span{font-size:13.5px}
 .ov{gap:20px}
-.ovl,.svc{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ovl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.svc{gap:10px}
 .ovl div,.sv{padding:16px 14px;border-radius:16px}
 .ic{width:34px;height:34px;border-radius:10px;margin-bottom:10px}.ic svg{width:19px;height:19px}
 .ovl b,.sv b{font-size:14.5px;margin-bottom:4px}.ovl div>span:not(.ic),.sv>span:not(.ic){display:block;font-size:12.5px;line-height:1.6}
-.sv.ai{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.sv.ai .ic{grid-row:span 2;margin:0}.sv.ai b{margin:0}
+.svc{grid-template-columns:1fr}.sv{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.sv .ic{grid-row:span 2;margin:0}.sv b{margin:0}.ailine{padding:14px 16px;font-size:13px;gap:12px;align-items:flex-start}
 .roles{gap:6px;margin-top:16px}.roles span{font-size:13px;padding:5px 11px}
 .two{gap:24px;margin-top:20px}.two p{font-size:14px}.awl li{font-size:13px}
 .cta{border-radius:20px;padding:28px 22px}.cta .btn{width:100%;justify-content:center}
@@ -237,12 +238,11 @@ section{padding:44px 0}
     <p class="lead">可以只做其中一项，也可以从简历到面试全程陪跑。辅导岗位方向（实习、校招、社招）：</p>
     <div class="roles"><span>产品设计</span><span>体验设计</span><span>UI / UX 设计</span><span>AI 体验设计</span><span>AI 设计转型</span><span>视觉设计</span><span>品牌设计</span></div>
     <div class="svc">
-      <div class="sv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5M9.5 12.5h6M9.5 16h4"/></svg></span><b>简历诊断与重构</b><span>重写经历亮点，含机筛 / ATS 排查</span></div>
+      <div class="sv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5M9.5 12.5h6M9.5 16h4"/></svg></span><b>简历与投递</b><span>简历诊断重构（含机筛 / ATS 排查），按目标岗位定投递策略与节奏</span></div>
       <div class="sv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><b>作品集梳理优化</b><span>找到主线，讲清问题、做法和结果</span></div>
       <div class="sv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-4.5 3.5v-3.5H4z"/><path d="M8.5 10.5h7"/></svg></span><b>笔试与面试辅导</b><span>笔试拆题、模拟面试、表达训练</span></div>
-      <div class="sv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span><b>投递策略与规划</b><span>按岗位定制投递，跳槽与转方向规划</span></div>
-      <div class="sv ai"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><b>AI 辅助准备</b><span>用 AI 提效作品与面试，变成你的加分项</span></div>
     </div>
+    <p class="ailine"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><span><b>AI 贯穿每个环节：</b>快速梳理经历、打磨作品集表达、模拟面试问答，把 AI 变成你的加分项</span></p>
   </div>
 </section>
 
