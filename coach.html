@@ -47,6 +47,7 @@ h2{font-size:clamp(26px,3vw,36px);font-weight:800}
 .mi b{display:block;font-size:18px}
 .mi b i{font-style:normal;font-size:13px;font-weight:600;color:var(--ac);background:var(--ac2);padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:3px}
 .mi>span{line-height:1.75}
+.mi b i+i{margin-left:6px;background:#f1f2f4;color:var(--ink2)}
 .mi>span{display:block;font-size:14px;color:var(--ink2);margin-top:2px}
 .cp{font-size:14px!important}.cp img{width:24px!important;height:24px!important;border-radius:6px!important}
 .corp .cl{font-size:13px;color:var(--mute)}
@@ -92,8 +93,9 @@ h2{font-size:clamp(26px,3vw,36px);font-weight:800}
 .apr b{display:block;font-size:16px;margin-bottom:6px;color:#1f3fa8}
 .apr span{font-size:14px;color:var(--ink2)}
 @media(max-width:860px){.apr{grid-template-columns:1fr}}
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:28px}
 .sv{background:var(--card);border-radius:16px;padding:18px}
+.sv.ai{background:var(--ac2)}.sv.ai b{color:#1f3fa8}
 .sv b{display:block;font-size:15px;margin-bottom:4px}
 .sv span{font-size:13px;color:var(--ink2);line-height:1.6}
 .roles{margin-top:24px}
@@ -115,10 +117,10 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
   <div class="hl">
     <span class="tag">设计求职辅导</span>
     <h1>从挖掘优势到落地 offer，<br>帮设计师把<b>实力变成结果</b></h1>
-    <p class="sub2">围绕目标岗位做针对性准备，不做模板化改稿</p>
+    <p class="sub2">用 AI 放大你的竞争力，<br>围绕目标岗位做针对性准备，不做模板化改稿</p>
     <div class="mentor">
       <div class="mi">
-        <b>Tia <i>独立设计求职顾问</i></b>
+        <b>Tia <i>独立设计求职顾问</i><i>AI 设计工作流</i></b>
         <span>11 年产品设计经验，从一线设计师做到 500 强企业设计负责人，带过 18 人团队，参与过设计评审、招聘与需求评估；曾在 IXDC、UXPA 等行业大会分享。辅导学员覆盖实习、校招和社招，熟悉大厂设计岗的能力模型与面试流程，对照目标岗位拆解能力，逐项补齐作品表达和面试叙事。</span>
       </div>
     </div>
@@ -227,6 +229,7 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
       <div class="sv"><b>作品集梳理优化</b><span>找到作品主线，把做过的项目复盘成讲得清问题、做法和结果的案例</span></div>
       <div class="sv"><b>笔试与面试辅导</b><span>大厂笔试拆题、模拟面试、项目讲述与表达训练</span></div>
       <div class="sv"><b>投递策略与规划</b><span>按岗位定制投递；跳槽、转方向的职业规划</span></div>
+      <div class="sv ai"><b>AI 辅助准备</b><span>用 AI 提效作品集制作、梳理项目思路、模拟面试问答，把 AI 能力变成你的加分项</span></div>
     </div>
   </div>
 </section>
