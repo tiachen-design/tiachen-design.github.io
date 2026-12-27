@@ -35,6 +35,10 @@ h2{font-size:clamp(26px,3vw,36px);font-weight:800}
 .nums b{display:block;font-size:clamp(30px,3vw,40px);font-weight:300;line-height:1}
 .nums b small{font-size:.4em;font-weight:500;margin-left:3px}
 .nums span{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+.corp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:28px}
+.corp .cl{font-size:13px;color:var(--mute)}
+.cp{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.cp img{width:30px;height:30px;border-radius:8px;object-fit:cover}
 .cta{display:inline-flex;align-items:center;gap:10px;margin-top:32px;padding:13px 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transition:transform .25s}
 .cta:hover{transform:translateY(-2px)}
 
@@ -83,7 +87,7 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
 
 <header class="hero">
   <div class="wrap">
-    <div class="me"><span class="av" aria-hidden="true">T</span><span class="tag"><i></i>设计求职辅导</span></div>
+    <div class="me"><span class="av" aria-hidden="true">T</span><span class="tag">设计求职辅导</span></div>
     <h1>Tia 老师<br>陪你把<b>作品和简历</b>讲清楚</h1>
     <p class="lead">11 年资深产品设计经验，从一线设计师做到设计负责人。熟悉大厂设计岗的用人标准和面试流程，辅导时直接对齐 JD，拆解对方真正看重的能力。</p>
     <div class="nums">
@@ -92,7 +96,11 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
       <div><b>5<small>次</small></b><span>行业大会分享</span></div>
       <div><b>8<small>项</small></b><span>团队及个人奖项</span></div>
     </div>
-    <a class="cta" href="#contact">预约咨询 →</a>
+    <div class="corp"><span class="cl">曾就职于</span>
+      <span class="cp"><img src="img/me/logo-letv-v2.png" alt="">乐视</span>
+      <span class="cp"><img src="img/me/logo-360-v2.png" alt="">360</span>
+      <span class="cp"><img src="img/me/logo-pingan.png" alt="">中国平安</span>
+    </div>
   </div>
 </header>
 
@@ -187,17 +195,6 @@ footer{padding:28px 0 40px;font-size:12px;color:var(--mute);text-align:center}
   </div>
 </section>
 
-<section style="padding-top:0" id="contact">
-  <div class="wrap">
-    <div class="contact">
-      <div>
-        <h2>预约一次咨询</h2>
-        <p>说说你的目标岗位和现在卡在哪一步，先一起看看问题在哪。</p>
-      </div>
-      <div class="qr">联系方式待放<br>（二维码 / 平台账号）</div>
-    </div>
-  </div>
-</section>
 
 <footer>© 2026 Tia 老师 · 设计求职辅导</footer>
 </body>
