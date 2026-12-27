@@ -90,6 +90,9 @@ nav.top .wrap{display:flex;justify-content:space-between;align-items:center;heig
 .ov{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
 .ovl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .ovl div{background:#fff;border-radius:18px;padding:22px;border:1px solid var(--line)}
+.ic{display:inline-flex;width:40px;height:40px;border-radius:12px;background:var(--ac2);color:var(--ac);align-items:center;justify-content:center;margin-bottom:14px}
+.ic svg{width:22px;height:22px}
+.sv .ic{background:#fff}
 .ovl b{display:block;font-size:16px;margin-bottom:6px}.ovl span{font-size:14px;color:var(--ink2)}
 
 .roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
@@ -185,10 +188,10 @@ footer{padding:28px 0 40px;text-align:center;font-size:12px;color:var(--mute)}
       <p class="lead">我的学员以海外留学生为主，很清楚留学生回国找设计工作会卡在哪些地方，这几件事会提前帮你准备好。</p>
     </div>
     <div class="ovl">
-      <div><b>时间线不踩空</b><span>熟悉国内秋招、春招和实习招聘的节奏，提前规划作品集、笔试和投递时间。</span></div>
-      <div><b>海外经历讲得懂</b><span>把海外课程项目和作品，翻译成国内大厂看得懂、认可的能力和业务价值。</span></div>
-      <div><b>作品集本地化</b><span>针对国内岗位调整作品集结构、案例选择和表达方式，而不是直接搬用海外版本。</span></div>
-      <div><b>全程线上辅导</b><span>人在海外也不影响，作品修改、笔试辅导和模拟面试都可以线上完成。</span></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h3"/></svg></span><b>时间线不踩空</b><span>按国内秋招、春招和实习节奏，提前规划准备和投递。</span></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.7 5.4 3.7 8.5s-1.2 5.9-3.7 8.5c-2.5-2.6-3.7-5.4-3.7-8.5S9.5 6.1 12 3.5z"/></svg></span><b>海外经历讲得懂</b><span>把海外项目讲成国内大厂认可的能力。</span></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M10 9.5V20"/></svg></span><b>作品集本地化</b><span>按国内岗位调整结构和案例，不直接搬海外版。</span></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><b>全程线上辅导</b><span>人在海外也不影响，改稿、笔试、模拟面试都能线上完成。</span></div>
     </div>
   </div>
 </section>
@@ -199,11 +202,11 @@ footer{padding:28px 0 40px;text-align:center;font-size:12px;color:var(--mute)}
     <p class="lead">可以只做其中一项，也可以从简历到面试全程陪跑。辅导岗位方向（实习、校招、社招）：</p>
     <div class="roles"><span>产品设计</span><span>体验设计</span><span>UI / UX 设计</span><span>AI 体验设计</span><span>AI 设计转型</span><span>视觉设计</span><span>品牌设计</span></div>
     <div class="svc">
-      <div class="sv"><b>简历诊断与重构</b><span>重写经历亮点，含机筛 / ATS 可识别性排查</span></div>
-      <div class="sv"><b>作品集梳理优化</b><span>找到作品主线，把做过的项目复盘成讲得清问题、做法和结果的案例</span></div>
-      <div class="sv"><b>笔试与面试辅导</b><span>大厂笔试拆题、模拟面试、项目讲述与表达训练</span></div>
-      <div class="sv"><b>投递策略与规划</b><span>按岗位定制投递；跳槽、转方向的职业规划</span></div>
-      <div class="sv ai"><b>AI 辅助准备</b><span>用 AI 提效作品集制作、梳理项目思路、模拟面试问答，把 AI 能力变成你的加分项</span></div>
+      <div class="sv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5M9.5 12.5h6M9.5 16h4"/></svg></span><b>简历诊断与重构</b><span>重写经历亮点，含机筛 / ATS 排查</span></div>
+      <div class="sv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><b>作品集梳理优化</b><span>找到主线，讲清问题、做法和结果</span></div>
+      <div class="sv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-4.5 3.5v-3.5H4z"/><path d="M8.5 10.5h7"/></svg></span><b>笔试与面试辅导</b><span>笔试拆题、模拟面试、表达训练</span></div>
+      <div class="sv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span><b>投递策略与规划</b><span>按岗位定制投递，跳槽与转方向规划</span></div>
+      <div class="sv ai"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><b>AI 辅助准备</b><span>用 AI 提效作品与面试，变成你的加分项</span></div>
     </div>
   </div>
 </section>
