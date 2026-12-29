@@ -81,3 +81,4 @@ input[type=range]{accent-color:var(--blue)}
  .slogan{font-size:23px}
  .demo{margin:20px 0}
 }
+.side a.it.todo.on{color:var(--ink)}
