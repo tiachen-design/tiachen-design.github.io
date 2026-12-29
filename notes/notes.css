@@ -1,4 +1,4 @@
-:root{--ink:#1F2328;--ink2:#4B5058;--ink3:#80858E;--ink4:#B4B8BE;--line:#EEEFF1;--bg:#FFFFFF;--soft:#F4F6F9;--accent:#4A7BD0;--side:240px}
+:root{--ink:#1F2328;--ink2:#4B5058;--ink3:#80858E;--ink4:#B4B8BE;--line:#EEEFF1;--bg:#FFFFFF;--soft:#F4F6F9;--accent:#0A55D0;--side:240px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.9;-webkit-font-smoothing:antialiased;font-size:15.5px}
@@ -6,7 +6,7 @@ a{color:inherit}
 /* sidebar */
 .side{position:fixed;left:0;top:0;bottom:0;width:var(--side);padding:56px 20px 32px 32px;overflow-y:auto;background:var(--bg);z-index:20}
 .side .home{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:16px;font-weight:500;margin-bottom:34px}
-.side .home s{width:10px;height:10px;border-radius:50%;background:conic-gradient(#3B6FF5,#FF7A2F,#2FAE5A,#7B5CFF,#F2B33D,#1FB5A6,#3B6FF5)}
+.side .home s{width:10px;height:10px;border-radius:50%;background:conic-gradient(#0A55D0,#5C95FF,#8FD45C,#F2C94C,#A3AEBB,#0A55D0)}
 .side .gap{height:18px}
 .side a.it{display:flex;gap:12px;align-items:center;text-decoration:none;font-size:14px;color:var(--ink3);padding:6px 0;line-height:1.5}
 .side a.it i{flex:none;width:12px;height:12px;border-radius:4px;opacity:.45}
@@ -18,12 +18,25 @@ a{color:inherit}
 /* main */
 main{margin-left:var(--side);padding:56px 48px 120px}
 .wrap{max-width:660px;margin:0 auto}
-.hero{position:relative;overflow:hidden;border-radius:14px;padding:76px 32px 64px;background:linear-gradient(180deg,var(--tint,#C9D7E6) 0%,color-mix(in srgb,var(--tint,#C9D7E6) 45%,#fff) 55%,#fff 100%);isolation:isolate;margin:0 -120px 52px;text-align:center}
-.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(50px);z-index:-1}
-.hero::before{width:55%;height:130%;right:-8%;top:-50%;background:var(--accent);opacity:.5;animation:f1 18s ease-in-out infinite alternate}
-.hero::after{width:40%;height:90%;left:-6%;top:-40%;background:#fff;opacity:.55;animation:f2 20s ease-in-out infinite alternate}
-@keyframes f1{to{transform:translate(-12%,10%) scale(1.1)}}
-@keyframes f2{to{transform:translate(10%,-8%) scale(1.15)}}
+.hero{position:relative;overflow:hidden;border-radius:14px;padding:76px 32px 64px;background:#E4EFFF;isolation:isolate;margin:0 -120px 52px;text-align:center}
+.hero .mesh{position:absolute;inset:-20%;z-index:-2;filter:blur(60px) saturate(115%)}
+.hero .blob{position:absolute;border-radius:50%;will-change:transform}
+.hero .b1{width:62%;height:90%;right:-8%;top:-30%;background:#0A55D0;opacity:.85;animation:d1 18s ease-in-out infinite alternate}
+.hero .b2{width:42%;height:55%;right:22%;top:-12%;background:#5C95FF;opacity:.75;animation:d2 22s ease-in-out infinite alternate}
+.hero .b3{width:60%;height:80%;left:8%;top:24%;background:#fff;opacity:.95;animation:d3 20s ease-in-out infinite alternate}
+.hero .b4{width:12%;height:26%;right:6%;top:48%;background:#F2C94C;opacity:.85;animation:d4 14s ease-in-out infinite alternate}
+.hero .b5{width:42%;height:45%;right:-6%;bottom:-18%;background:#6FB8FF;opacity:.7;animation:d5 24s ease-in-out infinite alternate}
+.hero .b6{width:30%;height:42%;left:2%;top:0;background:#C9D3DF;opacity:.7;animation:d6 26s ease-in-out infinite alternate}
+.hero .b7{width:9%;height:20%;left:16%;bottom:10%;background:#8FD45C;opacity:.5;animation:d7 17s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);z-index:-1}
+@keyframes d1{to{transform:translate(-6%,8%) scale(1.08) rotate(8deg)}}
+@keyframes d2{to{transform:translate(10%,12%) scale(.92)}}
+@keyframes d3{to{transform:translate(6%,-6%) scale(1.06)}}
+@keyframes d4{to{transform:translate(-40%,-25%) scale(1.25)}}
+@keyframes d5{to{transform:translate(-8%,-10%) scale(1.1)}}
+@keyframes d6{to{transform:translate(12%,10%) scale(1.12)}}
+@keyframes d7{to{transform:translate(30%,-20%) scale(1.2)}}
+@media (prefers-reduced-motion:reduce){.hero .blob{animation:none}}
 .hero .no{font-size:12px;color:var(--ink3);letter-spacing:.14em}
 .hero h1{font-size:28px;font-weight:600;line-height:1.35;margin:8px 0 10px;letter-spacing:.01em}
 .hero p{font-size:14px;color:var(--ink3);max-width:520px;margin:0 auto}
