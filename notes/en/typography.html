@@ -5,21 +5,71 @@
 <title>Type · Tia’s Notes</title>
 <meta name="description" content="Choosing a typeface is like choosing a flatmate: you’ll live together a long time, so don’t judge on first sight">
 <link rel="stylesheet" href="../notes.css">
+<style>article h2{margin-top:40px} .tbd{font-size:14.5px}</style>
 </head>
 <body data-page="typography">
 <main><div class="wrap">
  <div class="hero">
-  <div class="no">Design system fundamentals</div>
+  <div class="no"></div>
   <h1>Type</h1>
-  <p>Choosing a typeface is like choosing a flatmate: you’ll live together a long time, so don’t judge on first sight<span class="draft">Outline</span></p>
+  <p>Choosing a typeface is like choosing a flatmate: you’ll live together a long time, so don’t judge on first sight<span class="draft">Draft</span></p>
  </div>
- <article class="outline">
-  <h2>What it was</h2>
-  <ul><li>Brand personality, language coverage, screen legibility and licensing</li><li>How Chinese and Latin pair, and what to use for numbers</li><li>Sizes, weights and line heights as one scale, not decided page by page</li></ul>
+ <article>
+  <p>Choosing a typeface is like choosing a flatmate: you’ll live together a long time, so don’t judge on first sight. The one that looks great at first isn’t always easy to live with; the plain one may grow on you.</p>
+  <p>This chapter follows the order I went through when building a type system: decide which typeface, set the details, build tokens, then put it into Figma and an AI workflow.</p>
+
+  <h2>First question: custom, or off the shelf?</h2>
+  <p>I once surveyed the websites of a dozen or so fintech, Web3 and tech companies. Two trends stood out:</p>
+  <ul>
+   <li><strong>Over half of the leading brands use custom typefaces.</strong> Type is turning from a design element into a brand asset.</li>
+   <li><strong>A brand typeface plus a product typeface is increasingly common.</strong> Headlines use the brand face for recognition; body text uses the product face for legibility.</li>
+  </ul>
+  <p>But custom type is expensive and slow. For most teams the realistic route is: <strong>start with a free, mature product typeface, and enhance brand moments separately.</strong> Get legibility and usability right first; distinctiveness can come later.</p>
+
+  <h2>How to choose: what to look at</h2>
+  <ul>
+   <li><strong>Fit with the business.</strong> Financial products need trust and restraint; consumer products can be livelier.</li>
+   <li><strong>Licence and cost.</strong> Free and open source, or priced by traffic or weight; commercial use and ownership.</li>
+   <li><strong>Numbers.</strong> Tabular figures? Can you tell 0 from O and 1 from l? A financial screen is full of numbers.</li>
+   <li><strong>Language coverage.</strong> Does it mix well with Chinese, cover Traditional Chinese and other scripts, and does the page jump when switching languages?</li>
+   <li><strong>Small-size legibility.</strong> Is 12px still readable on screen?</li>
+   <li><strong>Engineering cost.</strong> How many weights, how large the files, is there a variable font, how fast does it load?</li>
+  </ul>
+  <p>Some common examples: for Latin, Inter is free and open source and stays clear at small sizes and in data tables, a common choice for body text; commercial faces like Söhne or Circular have more character but aren’t cheap to license. For Chinese, most products use system fonts or free ones like MiSans or Source Han Sans.</p>
+  <p class="tbd">TBD: the hardest trade-off you made.</p>
+
+  <h2>Set the details: turn type into rules</h2>
+  <ul>
+   <li><strong>A size scale.</strong> One set of sizes, such as 12, 14, 16, 20, 24, 32, not picked page by page.</li>
+   <li><strong>Only a few weights.</strong> Regular, medium, bold; more just adds noise.</li>
+   <li><strong>Line height.</strong> Looser for body, tighter for headings.</li>
+   <li><strong>Letter spacing.</strong> Slightly tighter for large headings, slightly looser for small text.</li>
+   <li><strong>Numbers.</strong> Tabular figures in tables and amounts, so columns line up.</li>
+   <li><strong>Mixed Chinese and Latin.</strong> Sizes and baselines aligned so they read as one.</li>
+  </ul>
+
+  <h2>Build tokens: a purpose name for each kind of text</h2>
+  <p>Three layers, just like colour:</p>
+  <ol>
+   <li><strong>Base.</strong> Raw values: family, size, weight, line height.</li>
+   <li><strong>Semantic.</strong> Named by purpose: display, heading, body, supporting text, numbers. Each points to a set of base values.</li>
+   <li><strong>Component.</strong> Buttons, tables and tags reference only the semantic layer, never raw values.</li>
+  </ol>
+  <p>Changing the typeface or language then only touches the base layer; components don’t change a line.</p>
+
+  <h2>Into Figma</h2>
+  <ul>
+   <li>Store family, size, weight and line height as variables, and bind text styles to them.</li>
+   <li>Use modes to switch language or platform: the same “body” uses a different family for Chinese, English or Traditional Chinese.</li>
+   <li>Keep variable names identical to the code, so nothing needs translating at handoff.</li>
+  </ul>
+
   <h2>With AI</h2>
-  <ul><li>Write the type scale as tokens: headings, body and supporting text each get a purpose name</li><li>AI lays out by purpose name, so sizes stop jumping around</li></ul>
-  <h2 class="tbd">TBD</h2>
-  <ul><li class=tbd>TBD: what matters most to you when choosing a typeface</li></ul>
+  <ul>
+   <li>AI lays out by semantic name rather than guessing pixels, so sizes stop jumping around.</li>
+   <li>Write the type rules as instructions AI can read: which level for which situation, what not to use.</li>
+   <li>Have AI scan for hard-coded sizes and weights and find where tokens aren’t used.</li>
+  </ul>
  </article>
  <div class="pager"></div>
 </div></main>
