@@ -84,15 +84,31 @@ input[type=range]{accent-color:var(--accent)}
 .lang:hover{color:var(--ink);border-color:var(--ink4)}
 .mbar .home{text-decoration:none;color:inherit;font-weight:500}
 .mbar .r{display:flex;align-items:center;gap:10px}
-/* 侧栏：分组 + 彩色小贴纸 */
+/* 侧栏：分组；标题旁的小标识用作品集同款蓝色渐变 */
 .side .grp{margin-bottom:18px}
 .side .gl{font-size:11.5px;color:var(--ink4);letter-spacing:.04em;margin:0 0 6px 8px}
 .side a.it{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:14px;color:var(--ink3);padding:6px 8px;margin:1px 0;border-radius:8px;line-height:1.45;transition:background .15s,color .15s}
-.side a.it i{flex:none;width:14px;height:14px;border-radius:4.5px;background:linear-gradient(145deg,var(--a),var(--b));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(20,40,80,.14);opacity:.42;transform:rotate(-4deg);transition:opacity .15s,transform .2s}
-.side a.it:nth-child(even) i{transform:rotate(3deg)}
 .side a.it:hover{background:#F3F5F8;color:var(--ink)}
-.side a.it:hover i{opacity:1;transform:rotate(0)}
 .side a.it.ok{color:var(--ink2)}
-.side a.it.ok i{opacity:1}
 .side a.it.on{background:#EEF3FB;color:var(--ink);font-weight:500}
-.side a.it.on i{opacity:1;transform:rotate(0) scale(1.08)}
+.side .home .mk{flex:none;width:20px;height:20px;border-radius:6px;background:radial-gradient(circle at 78% 22%,#0A55D0 0 22%,transparent 60%),radial-gradient(circle at 30% 80%,#8FD45C 0 8%,transparent 38%),radial-gradient(circle at 85% 85%,#F2C94C 0 6%,transparent 30%),linear-gradient(150deg,#EAF1FF 10%,#6FA3FF 70%,#2F6FE4);box-shadow:inset 0 0 0 1px rgba(10,40,100,.08)}
+.side a.it i.ti{flex:none;font-size:16px;color:var(--ink4);width:18px;text-align:center;transition:color .15s}
+.side a.it:hover i.ti,.side a.it.on i.ti{color:var(--ink)}
+.side a.it.ok i.ti{color:var(--ink3)}
+/* 侧栏小动效 */
+.side a.it span{transition:transform .2s ease}
+.side a.it i.ti{transition:color .15s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.side a.it:hover span{transform:translateX(2px)}
+.side a.it:hover i.ti{transform:scale(1.15) rotate(-8deg)}
+.side a.it.on i.ti{color:#2F6FE4}
+.side a.it:hover i.ti-sun{transform:rotate(90deg) scale(1.1)}
+.side a.it:hover i.ti-sparkles,.side a.it.on i.ti-sparkles{animation:tw 1.2s ease-in-out infinite}
+.side a.it:hover i.ti-code{transform:translateX(2px)}
+.side a.it:hover i.ti-eye{animation:blink .5s ease}
+.side a.it:hover i.ti-tool{transform:rotate(-25deg)}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.2) rotate(12deg)}}
+@keyframes blink{0%,100%{transform:scaleY(1)}45%{transform:scaleY(.15)}}
+.side .home .mk{background-size:160% 160%;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.side .home:hover .mk{transform:rotate(-10deg) scale(1.08);animation:mk 3s ease-in-out infinite alternate}
+@keyframes mk{to{background-position:100% 100%}}
+@media (prefers-reduced-motion:reduce){.side a.it i.ti,.side a.it span,.side .home .mk{transition:none;animation:none!important;transform:none!important}}
