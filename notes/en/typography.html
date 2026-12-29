@@ -5,7 +5,52 @@
 <title>Type · Tia’s Notes</title>
 <meta name="description" content="Choosing a typeface is like choosing a flatmate: you’ll live together a long time, so don’t judge on first sight">
 <link rel="stylesheet" href="../notes.css">
-<style>article h2{margin-top:40px} .tbd{font-size:14.5px}</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+<style>
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px -60px}
+.routes .r{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:#fff}
+.routes .r h4{margin:0 0 4px;font-size:15px}
+.routes .r .k{font-size:12.5px;color:var(--ink3);margin:0 0 12px}
+.routes .r ul{list-style:none;margin:0;padding:0}
+.routes .r li{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:6px 0;border-top:1px solid var(--line)}
+.routes .r li span{color:var(--ink3)}
+.routes .r .dot{width:28px;height:4px;border-radius:2px;margin-bottom:12px}
+.tk2{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.tk2 > div{padding:18px 20px}
+.tk2 > div + div{border-left:1px solid var(--line)}
+.tk2 h5{margin:0 0 10px;font-size:12.5px;font-weight:500;color:var(--ink3)}
+.tick{font-family:Inter,system-ui,sans-serif;font-size:15px;width:100%;border-collapse:collapse}
+.tick td{padding:5px 0;border-bottom:1px solid #F4F5F7}
+.tick td:last-child{text-align:right}
+.tick .up{color:#14935F}.tick .dn{color:#D6453D}
+.tick.tab td:last-child{font-variant-numeric:tabular-nums}
+.tick.prop td:last-child{font-variant-numeric:proportional-nums}
+.fc{display:grid;grid-template-columns:1.25fr 1fr;gap:0}
+.fc > div{padding:22px 22px}
+.fc > div + div{border-left:1px solid var(--line);background:#FCFCFD}
+.fc .t{font-size:24px;font-weight:600;line-height:1.25;margin:0 0 8px;letter-spacing:-.01em}
+.fc .amt{font-size:30px;font-weight:600;margin:14px 0 2px;font-variant-numeric:tabular-nums}
+.fc .sm{font-size:12px;color:var(--ink3);margin:0 0 14px}
+.fc .b{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:500}
+.fc .conf{font-size:34px;letter-spacing:.06em;margin:0 0 6px}
+.fc .note{font-size:13px;color:var(--ink2);line-height:1.7;margin:10px 0 0}
+.fc .lab{font-size:12px;color:var(--ink3);margin:0 0 6px}
+.lg{display:grid;grid-template-columns:1.2fr 1fr}
+.lg > div{padding:22px}
+.lg > div + div{border-left:1px solid var(--line);background:#FCFCFD}
+.lg .card h4{margin:0 0 6px;font-size:20px}
+.lg .card p{margin:0 0 12px;font-size:14px;line-height:1.7;color:var(--ink2)}
+.lg .card .amt{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.lg table{width:100%;border-collapse:collapse;font-size:12.5px}
+.lg td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.lg td:first-child{font-family:ui-monospace,Menlo,monospace;color:var(--ink2);padding-right:10px;white-space:nowrap}
+.lg td.fl{transition:background .4s}
+.lg td.fl.hit{background:#FFF4C2}
+@media(max-width:900px){.routes{grid-template-columns:1fr;margin:24px 0}.tk2,.fc,.lg{grid-template-columns:1fr}.tk2>div+div,.fc>div+div,.lg>div+div{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<style>article h2{margin-top:40px} .tbd{font-size:14.5px} .aside{color:var(--ink3);font-size:13.5px}</style>
 </head>
 <body data-page="typography">
 <main><div class="wrap">
@@ -24,6 +69,8 @@
    <li><strong>Over half of the leading brands use custom typefaces.</strong> Type is turning from a design element into a brand asset.</li>
    <li><strong>A brand typeface plus a product typeface is increasingly common.</strong> Headlines use the brand face for recognition; body text uses the product face for legibility.</li>
   </ul>
+  <div class="routes"><div class="r"><div class="dot" style="background:#0A55D0"></div><h4>Institutional infrastructure</h4><p class="k">institutions, trust, infrastructure</p><ul><li>Stripe<span>Söhne</span></li><li>Bridge<span>ABC Diatype</span></li><li>Adyen<span>Adyen Sans</span></li></ul></div><div class="r"><div class="dot" style="background:#7CC452"></div><h4>Global payment networks</h4><p class="k">payments, global reach, ease of use</p><ul><li>Circle<span>CircularXX</span></li><li>Airwallex<span>AxLLCircular</span></li><li>Wise<span>Wise Sans</span></li></ul></div><div class="r"><div class="dot" style="background:#F2C94C"></div><h4>Fintech products</h4><p class="k">technology, product, efficiency</p><ul><li>Revolut<span>Aeonik Pro</span></li><li>Ramp<span>Satoshi</span></li><li>HashKey<span>Inter</span></li></ul></div></div>
+  <p class="aside">Routes and examples come from public websites I looked at; typefaces as they were on those sites at the time.</p>
   <p>But custom type is expensive and slow. For most teams the realistic route is: <strong>start with a free, mature product typeface, and enhance brand moments separately.</strong> Get legibility and usability right first; distinctiveness can come later.</p>
 
   <h2>How to choose: what to look at</h2>
@@ -35,6 +82,14 @@
    <li><strong>Small-size legibility.</strong> Is 12px still readable on screen?</li>
    <li><strong>Engineering cost.</strong> How many weights, how large the files, is there a variable font, how fast does it load?</li>
   </ul>
+  <div class="demo" id="fontDemo">
+  <div class="bar"><span>Try a typeface</span><span class="seg" id="fontSeg"><button data-i="0" class=on>Inter</button><button data-i="1">IBM Plex Sans</button><button data-i="2">Roboto</button><button data-i="3">Montserrat</button><button data-i="4">System</button></span></div>
+  <div class="fc">
+   <div id="fcPrev"><p class="t">Global payments, settled in seconds</p><p class="sm">Move money across 150+ countries with one account.</p><p class="amt">$1,048,576.90</p><p class="sm">Available balance · updated 10:42</p><span class="b">Confirm transfer</span></div>
+   <div><p class="lab">Easily confused characters</p><p class="conf" id="fcConf">0O 1lI 4 9 5S 8B</p><p class="note" id="fcNote"></p></div>
+  </div>
+  <div class="cap">Free typefaces only. Commercial faces like Söhne or Circular can’t be loaded on a web page.</div>
+ </div>
   <p>Some common examples: for Latin, Inter is free and open source and stays clear at small sizes and in data tables, a common choice for body text; commercial faces like Söhne or Circular have more character but aren’t cheap to license. For Chinese, most products use system fonts or free ones like MiSans or Source Han Sans.</p>
   <p class="tbd">TBD: the hardest trade-off you made.</p>
 
@@ -47,6 +102,15 @@
    <li><strong>Numbers.</strong> Tabular figures in tables and amounts, so columns line up.</li>
    <li><strong>Mixed Chinese and Latin.</strong> Sizes and baselines aligned so they read as one.</li>
   </ul>
+
+  <div class="demo" id="tickDemo">
+  <div class="bar"><span>The same ticking prices: proportional figures on the left, tabular on the right</span><span class="seg" id="tickRun"><button class="on" data-v="1">Play</button><button data-v="0">Pause</button></span></div>
+  <div class="tk2">
+   <div><h5>Proportional: each digit has its own width</h5><table class="tick prop" id="tickA"></table></div>
+   <div><h5>Tabular: every digit is the same width</h5><table class="tick tab" id="tickB"></table></div>
+  </div>
+  <div class="cap">Watch the right-hand column: as prices change, the left side jitters while the right stays still. For trading, tables and amounts, use tabular figures.</div>
+ </div>
 
   <h2>Build tokens: a purpose name for each kind of text</h2>
   <p>Three layers, just like colour:</p>
@@ -64,6 +128,15 @@
    <li>Keep variable names identical to the code, so nothing needs translating at handoff.</li>
   </ul>
 
+  <div class="demo" id="langDemo">
+  <div class="bar"><span>Switch language and watch the “body” token change family</span><span class="seg" id="langSeg"><button class="on" data-v="sc">简体中文</button><button data-v="tc">繁體中文</button><button data-v="en">English</button></span></div>
+  <div class="lg">
+   <div class="card" id="lgCard"><h4></h4><p></p><div class="amt">$12,480.00</div></div>
+   <div><table id="lgTok"></table></div>
+  </div>
+  <div class="cap">Components only know purpose names like text.heading and text.body. Switching language only re-points the family in the semantic layer; components don’t change a line.</div>
+ </div>
+
   <h2>With AI</h2>
   <ul>
    <li>AI lays out by semantic name rather than guessing pixels, so sizes stop jumping around.</li>
@@ -73,6 +146,33 @@
  </article>
  <div class="pager"></div>
 </div></main>
+<script>
+(function(){
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // 1 跳动的价格
+ const rows=[['USD/EUR',0.9213,4],['GBP/USD',1.2741,4],['USD/JPY',151.32,2],['Gold',2338.4,2],['Index A',18734.25,2],['Index B',5182.9,2]];
+ const A=document.getElementById('tickA'),B=document.getElementById('tickB');
+ function draw(){const h=rows.map(r=>{const d=r[3]||0;const v=r[1].toLocaleString('en-US',{minimumFractionDigits:r[2],maximumFractionDigits:r[2]});return `<tr><td>${r[0]}</td><td class="${d>=0?'up':'dn'}">${v}</td></tr>`}).join('');A.innerHTML=h;B.innerHTML=h}
+ function step(){rows.forEach(r=>{const ch=(Math.random()-.5)*r[1]*0.004;r[3]=ch;r[1]=Math.max(0.0001,r[1]+ch)});draw()}
+ draw();let run=!RM,timer=null;function sync(){clearInterval(timer);if(run)timer=setInterval(step,450);document.querySelectorAll('#tickRun button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===run))}
+ document.getElementById('tickRun').onclick=e=>{const b=e.target.closest('button');if(!b)return;run=b.dataset.v==='1';sync()};sync();
+ // 2 字体对比
+ const F=[["'Inter',sans-serif", "Free and open source. Clear at small sizes, good tabular figures; a common first choice for body text."], ["'IBM Plex Sans',sans-serif", "Free and open source. Sturdy, industrial shapes; easily confused digits and letters are clearly distinct."], ["'Roboto',sans-serif", "Free and open source. Android’s old friend; narrow figures fit more digits on small screens."], ["'Montserrat',sans-serif", "Free and open source. Lots of presence, good for marketing headlines; noisy in dense data tables."], ["-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif", "Zero loading cost; looks different on each platform, but dependable."]];
+ const prev=document.getElementById('fcPrev'),conf=document.getElementById('fcConf'),note=document.getElementById('fcNote');
+ function setF(i){prev.style.fontFamily=F[i][0]+",'PingFang SC','Microsoft YaHei',sans-serif";conf.style.fontFamily=F[i][0];note.textContent=F[i][1];document.querySelectorAll('#fontSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
+ document.getElementById('fontSeg').onclick=e=>{const b=e.target.closest('button');if(b)setF(+b.dataset.i)};setF(0);
+ // 4 语言切换
+ const L={sc:{h:'全球收付款，几秒到账',p:'一个账户，管理多种货币的收款、换汇和付款。',fam:"'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif",fn:'PingFang SC / 思源黑体',lh:'1.7'},
+  tc:{h:'全球收付款，幾秒到賬',p:'一個賬戶，管理多種貨幣的收款、換匯和付款。',fam:"'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif",fn:'PingFang TC / 思源黑體',lh:'1.7'},
+  en:{h:'Global payments, settled in seconds',p:'One account to collect, convert and pay out in multiple currencies.',fam:"'Inter',sans-serif",fn:'Inter',lh:'1.6'}};
+ const card=document.getElementById('lgCard'),tok=document.getElementById('lgTok');let cur=null;
+ function setL(k){const v=L[k];card.style.fontFamily=v.fam;card.querySelector('h4').textContent=v.h;const p=card.querySelector('p');p.textContent=v.p;p.style.lineHeight=v.lh;card.querySelector('.amt').style.fontFamily="'Inter',sans-serif";
+  const R=[['font.family.text',v.fn,1],['text.heading','font.family.text · 20 / 600',0],['text.body','font.family.text · 14 / '+v.lh,1],['text.number','Inter · tabular',0]];
+  tok.innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td class="fl${r[2]&&cur?' hit':''}">${r[1]}</td></tr>`).join('');cur=k;setTimeout(()=>tok.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit')),700);
+  document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}
+ document.getElementById('langSeg').onclick=e=>{const b=e.target.closest('button');if(b)setL(b.dataset.v)};setL('sc');
+})();
+</script>
 <script src="../notes.js"></script>
 </body>
 </html>

@@ -5,7 +5,52 @@
 <title>字体 · Tia 的笔记</title>
 <meta name="description" content="选字体像选室友，要长期相处，别只看第一眼">
 <link rel="stylesheet" href="notes.css">
-<style>article h2{margin-top:40px} .tbd{font-size:14.5px}</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+<style>
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px -60px}
+.routes .r{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:#fff}
+.routes .r h4{margin:0 0 4px;font-size:15px}
+.routes .r .k{font-size:12.5px;color:var(--ink3);margin:0 0 12px}
+.routes .r ul{list-style:none;margin:0;padding:0}
+.routes .r li{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:6px 0;border-top:1px solid var(--line)}
+.routes .r li span{color:var(--ink3)}
+.routes .r .dot{width:28px;height:4px;border-radius:2px;margin-bottom:12px}
+.tk2{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.tk2 > div{padding:18px 20px}
+.tk2 > div + div{border-left:1px solid var(--line)}
+.tk2 h5{margin:0 0 10px;font-size:12.5px;font-weight:500;color:var(--ink3)}
+.tick{font-family:Inter,system-ui,sans-serif;font-size:15px;width:100%;border-collapse:collapse}
+.tick td{padding:5px 0;border-bottom:1px solid #F4F5F7}
+.tick td:last-child{text-align:right}
+.tick .up{color:#14935F}.tick .dn{color:#D6453D}
+.tick.tab td:last-child{font-variant-numeric:tabular-nums}
+.tick.prop td:last-child{font-variant-numeric:proportional-nums}
+.fc{display:grid;grid-template-columns:1.25fr 1fr;gap:0}
+.fc > div{padding:22px 22px}
+.fc > div + div{border-left:1px solid var(--line);background:#FCFCFD}
+.fc .t{font-size:24px;font-weight:600;line-height:1.25;margin:0 0 8px;letter-spacing:-.01em}
+.fc .amt{font-size:30px;font-weight:600;margin:14px 0 2px;font-variant-numeric:tabular-nums}
+.fc .sm{font-size:12px;color:var(--ink3);margin:0 0 14px}
+.fc .b{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:500}
+.fc .conf{font-size:34px;letter-spacing:.06em;margin:0 0 6px}
+.fc .note{font-size:13px;color:var(--ink2);line-height:1.7;margin:10px 0 0}
+.fc .lab{font-size:12px;color:var(--ink3);margin:0 0 6px}
+.lg{display:grid;grid-template-columns:1.2fr 1fr}
+.lg > div{padding:22px}
+.lg > div + div{border-left:1px solid var(--line);background:#FCFCFD}
+.lg .card h4{margin:0 0 6px;font-size:20px}
+.lg .card p{margin:0 0 12px;font-size:14px;line-height:1.7;color:var(--ink2)}
+.lg .card .amt{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.lg table{width:100%;border-collapse:collapse;font-size:12.5px}
+.lg td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.lg td:first-child{font-family:ui-monospace,Menlo,monospace;color:var(--ink2);padding-right:10px;white-space:nowrap}
+.lg td.fl{transition:background .4s}
+.lg td.fl.hit{background:#FFF4C2}
+@media(max-width:900px){.routes{grid-template-columns:1fr;margin:24px 0}.tk2,.fc,.lg{grid-template-columns:1fr}.tk2>div+div,.fc>div+div,.lg>div+div{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<style>article h2{margin-top:40px} .tbd{font-size:14.5px} .aside{color:var(--ink3);font-size:13.5px}</style>
 </head>
 <body data-page="typography">
 <main><div class="wrap">
@@ -24,6 +69,8 @@
    <li><strong>头部品牌一大半用定制字体。</strong>字体正在从一个设计元素，变成品牌资产。</li>
    <li><strong>品牌字体 + 产品字体的双字体越来越常见。</strong>标题用品牌字体建立识别，正文用产品字体保证可读。</li>
   </ul>
+  <div class="routes"><div class="r"><div class="dot" style="background:#0A55D0"></div><h4>机构金融基础设施</h4><p class="k">机构、信任、基础设施</p><ul><li>Stripe<span>Söhne</span></li><li>Bridge<span>ABC Diatype</span></li><li>Adyen<span>Adyen Sans</span></li></ul></div><div class="r"><div class="dot" style="background:#7CC452"></div><h4>全球支付网络</h4><p class="k">支付、全球化、易用</p><ul><li>Circle<span>CircularXX</span></li><li>Airwallex<span>AxLLCircular</span></li><li>Wise<span>Wise Sans</span></li></ul></div><div class="r"><div class="dot" style="background:#F2C94C"></div><h4>金融科技产品</h4><p class="k">科技、产品、效率</p><ul><li>Revolut<span>Aeonik Pro</span></li><li>Ramp<span>Satoshi</span></li><li>HashKey<span>Inter</span></li></ul></div></div>
+  <p class="aside">三条路线和例子来自我之前看过的公开官网，字体以各家官网当时的情况为准。</p>
   <p>但定制字体贵，周期也长。对大多数团队，更现实的路线是：<strong>先用一款免费、成熟的产品字体打底，品牌场景再单独增强。</strong>先把能读、好用这件事做好，辨识度可以慢慢加。</p>
 
   <h2>怎么选：看这几件事</h2>
@@ -35,6 +82,14 @@
    <li><strong>小字号可读性。</strong>屏幕上 12px 的字还能不能看清。</li>
    <li><strong>研发落地成本。</strong>字重有几档、文件多大、有没有可变字体，加载慢不慢。</li>
   </ul>
+  <div class="demo" id="fontDemo">
+  <div class="bar"><span>换个字体看看</span><span class="seg" id="fontSeg"><button data-i="0" class=on>Inter</button><button data-i="1">IBM Plex Sans</button><button data-i="2">Roboto</button><button data-i="3">Montserrat</button><button data-i="4">系统字体</button></span></div>
+  <div class="fc">
+   <div id="fcPrev"><p class="t">全球收付款，几秒到账</p><p class="sm">Global payments, settled in seconds</p><p class="amt">$1,048,576.90</p><p class="sm">可用余额 · 更新于 10:42</p><span class="b">确认转账</span></div>
+   <div><p class="lab">容易看错的字符</p><p class="conf" id="fcConf">0O 1lI 4 9 5S 8B</p><p class="note" id="fcNote"></p></div>
+  </div>
+  <div class="cap">只放了免费字体。Söhne、Circular 这类商业字体网页上加载不了，就不放了。中文标题会用系统中文字体显示。</div>
+ </div>
   <p>举几个常见的例子：拉丁文里，Inter 开源免费，小字号和数据表格都很清楚，是很多产品的正文首选；Söhne、Circular 这类商业字体气质更强，但授权不便宜。中文多半用系统字体，或者 MiSans、思源黑体这类免费字体。</p>
   <p class="tbd">待补：你当时最难的一个取舍。</p>
 
@@ -47,6 +102,15 @@
    <li><strong>数字。</strong>表格和金额用等宽数字，上下对得齐。</li>
    <li><strong>中英混排。</strong>中英文的字号、基线对齐，看起来是一个整体。</li>
   </ul>
+
+  <div class="demo" id="tickDemo">
+  <div class="bar"><span>同一组跳动的价格，左边用比例数字，右边用等宽数字</span><span class="seg" id="tickRun"><button class="on" data-v="1">播放</button><button data-v="0">暂停</button></span></div>
+  <div class="tk2">
+   <div><h5>比例数字：每个数字宽度不同</h5><table class="tick prop" id="tickA"></table></div>
+   <div><h5>等宽数字：每个数字一样宽</h5><table class="tick tab" id="tickB"></table></div>
+  </div>
+  <div class="cap">看最右边一列：价格变动时，左边整行会左右晃，右边稳稳不动。交易、表格、金额这类场景，用等宽数字。</div>
+ </div>
 
   <h2>建 Token：给每种文字起个用途名</h2>
   <p>和色彩一样分三层：</p>
@@ -64,6 +128,15 @@
    <li>变量和代码里的名字保持一致，交接时不用翻译。</li>
   </ul>
 
+  <div class="demo" id="langDemo">
+  <div class="bar"><span>切换语言，看「正文」这个 Token 怎么换字族</span><span class="seg" id="langSeg"><button class="on" data-v="sc">简体中文</button><button data-v="tc">繁體中文</button><button data-v="en">English</button></span></div>
+  <div class="lg">
+   <div class="card" id="lgCard"><h4></h4><p></p><div class="amt">$12,480.00</div></div>
+   <div><table id="lgTok"></table></div>
+  </div>
+  <div class="cap">组件只认 text.heading、text.body 这些用途名；换语言时，只是语义层指向的字族换了，组件一行没改。</div>
+ </div>
+
   <h2>在 AI 下怎么做</h2>
   <ul>
    <li>AI 按语义名排版，不按像素猜，字号才不会忽大忽小。</li>
@@ -73,6 +146,33 @@
  </article>
  <div class="pager"></div>
 </div></main>
+<script>
+(function(){
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // 1 跳动的价格
+ const rows=[['USD/EUR',0.9213,4],['GBP/USD',1.2741,4],['USD/JPY',151.32,2],['Gold',2338.4,2],['Index A',18734.25,2],['Index B',5182.9,2]];
+ const A=document.getElementById('tickA'),B=document.getElementById('tickB');
+ function draw(){const h=rows.map(r=>{const d=r[3]||0;const v=r[1].toLocaleString('en-US',{minimumFractionDigits:r[2],maximumFractionDigits:r[2]});return `<tr><td>${r[0]}</td><td class="${d>=0?'up':'dn'}">${v}</td></tr>`}).join('');A.innerHTML=h;B.innerHTML=h}
+ function step(){rows.forEach(r=>{const ch=(Math.random()-.5)*r[1]*0.004;r[3]=ch;r[1]=Math.max(0.0001,r[1]+ch)});draw()}
+ draw();let run=!RM,timer=null;function sync(){clearInterval(timer);if(run)timer=setInterval(step,450);document.querySelectorAll('#tickRun button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===run))}
+ document.getElementById('tickRun').onclick=e=>{const b=e.target.closest('button');if(!b)return;run=b.dataset.v==='1';sync()};sync();
+ // 2 字体对比
+ const F=[["'Inter',sans-serif", "开源免费。小字号清楚，等宽数字好用，是很多产品正文的首选。"], ["'IBM Plex Sans',sans-serif", "开源免费。字形硬朗，有工业感，易混的数字和字母区分得很开，防看错。"], ["'Roboto',sans-serif", "开源免费。安卓的老朋友，数字偏窄，小屏幕上能塞下更多位数。"], ["'Montserrat',sans-serif", "开源免费。张力强，适合营销标题；放进密集的数据表格就有点吵。"], ["-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif", "零加载成本，各平台看起来不一样，但足够稳。"]];
+ const prev=document.getElementById('fcPrev'),conf=document.getElementById('fcConf'),note=document.getElementById('fcNote');
+ function setF(i){prev.style.fontFamily=F[i][0]+",'PingFang SC','Microsoft YaHei',sans-serif";conf.style.fontFamily=F[i][0];note.textContent=F[i][1];document.querySelectorAll('#fontSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
+ document.getElementById('fontSeg').onclick=e=>{const b=e.target.closest('button');if(b)setF(+b.dataset.i)};setF(0);
+ // 4 语言切换
+ const L={sc:{h:'全球收付款，几秒到账',p:'一个账户，管理多种货币的收款、换汇和付款。',fam:"'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif",fn:'PingFang SC / 思源黑体',lh:'1.7'},
+  tc:{h:'全球收付款，幾秒到賬',p:'一個賬戶，管理多種貨幣的收款、換匯和付款。',fam:"'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif",fn:'PingFang TC / 思源黑體',lh:'1.7'},
+  en:{h:'Global payments, settled in seconds',p:'One account to collect, convert and pay out in multiple currencies.',fam:"'Inter',sans-serif",fn:'Inter',lh:'1.6'}};
+ const card=document.getElementById('lgCard'),tok=document.getElementById('lgTok');let cur=null;
+ function setL(k){const v=L[k];card.style.fontFamily=v.fam;card.querySelector('h4').textContent=v.h;const p=card.querySelector('p');p.textContent=v.p;p.style.lineHeight=v.lh;card.querySelector('.amt').style.fontFamily="'Inter',sans-serif";
+  const R=[['font.family.text',v.fn,1],['text.heading','font.family.text · 20 / 600',0],['text.body','font.family.text · 14 / '+v.lh,1],['text.number','Inter · tabular',0]];
+  tok.innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td class="fl${r[2]&&cur?' hit':''}">${r[1]}</td></tr>`).join('');cur=k;setTimeout(()=>tok.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit')),700);
+  document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}
+ document.getElementById('langSeg').onclick=e=>{const b=e.target.closest('button');if(b)setL(b.dataset.v)};setL('sc');
+})();
+</script>
 <script src="notes.js"></script>
 </body>
 </html>
