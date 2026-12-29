@@ -21,7 +21,7 @@ window.NOTES={
  const side=document.createElement('nav');side.className='side';
  let h='<a class="home" href="./">AI × 设计系统笔记<small>Tia Chen</small></a>';
  N.parts.forEach(p=>{h+=`<div class="grp">${p.k} · ${p.t}</div>`;p.items.forEach(i=>{h+=`<a class="it${i[1]===here?' on':''}${i[4]?'':' todo'}" href="${i[1]}.html"><i>${i[0]}</i>${i[2]}</a>`})});
- h+='<div class="foot"><a href="https://tiachen-design.github.io/">作品集</a> · 持续更新中</div>';
+ h+='<div class="foot">持续更新中</div>';
  side.innerHTML=h;document.body.prepend(side);
  const mb=document.createElement('div');mb.className='mbar';mb.innerHTML='<span>AI × 设计系统笔记</span><button type="button">目录</button>';
  document.querySelector('main').before(mb);
