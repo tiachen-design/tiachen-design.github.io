@@ -6,13 +6,17 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Before we start", "d": "How this a
  const N=EN?window.NOTES_EN:window.NOTES, here=document.body.dataset.page||'';
  const L=EN?{name:'Tia’s Notes',toc:'Contents',prev:'← Previous',next:'Next →',start:'← Back to start',sw:'中文',swT:'切换到中文'}:{name:'Tia 的笔记',toc:'目录',prev:'← 上一篇',next:'下一篇 →',start:'← 回到开头',sw:'EN',swT:'Switch to English'};
  const other=(EN?'../':'en/')+(here?here+'.html':'');
+ const C={'序':['#B7C0CC','#8E99A8'],'一':['#5C95FF','#0A55D0'],'二':['#8DBBFF','#3D7BEB'],'三':['#A8DE7E','#5DAE3A'],'四':['#FFD86B','#E9AE1C'],'五':['#9FD3FF','#4FA3E6']};
  const flat=[];N.parts.forEach(p=>p.items.forEach(i=>flat.push([...i,p])));
  const cur=flat.find(i=>i[1]===here);
  const hero=document.querySelector('.hero');if(hero&&!hero.querySelector('.mesh')){const m=document.createElement('div');m.className='mesh';m.setAttribute('aria-hidden','true');m.innerHTML=[1,2,3,4,5,6,7].map(n=>`<div class="blob b${n}"></div>`).join('');hero.prepend(m)}
  const sw=`<a class="lang" href="${other}" title="${L.swT}" lang="${EN?'zh':'en'}">${L.sw}</a>`;
  const side=document.createElement('nav');side.className='side';
  let h=`<div class="top"><a class="home" href="./">${L.name}</a>${sw}</div>`;
- N.parts.forEach((p,pi)=>{if(pi)h+='<div class="gap"></div>';p.items.forEach(i=>{h+=`<a class="it${i[1]===here?' on':''}${i[4]?' ok':''}" href="${i[1]}.html">${i[5]||i[2]}</a>`})});
+ N.parts.forEach(p=>{const c=C[p.k]||C['序'];const solo=p.items.length===1&&p.items[0][2]===p.t;
+  h+=`<div class="grp">${solo?'':`<div class="gl">${p.t}</div>`}`;
+  p.items.forEach(i=>{h+=`<a class="it${i[1]===here?' on':''}${i[4]?' ok':''}" href="${i[1]}.html"><i style="--a:${c[0]};--b:${c[1]}"></i><span>${i[5]||i[2]}</span></a>`});
+  h+='</div>'});
  side.innerHTML=h;document.body.prepend(side);
  const mb=document.createElement('div');mb.className='mbar';mb.innerHTML=`<a class="home" href="./">${L.name}</a><span class="r">${sw}<button type="button">${L.toc}</button></span>`;
  document.querySelector('main').before(mb);
