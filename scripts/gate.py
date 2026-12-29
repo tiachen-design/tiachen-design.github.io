@@ -26,7 +26,7 @@ def links(text):
     return [h for h in re.findall(r'(?:href|src)="([^"]*)"', text) if not h.startswith("data:")]
 
 root_pages = sorted(ROOT.glob("*.html"))
-notes_pages = sorted((ROOT / "notes").glob("*.html"))
+notes_pages = sorted((ROOT / "notes").glob("*.html")) + sorted((ROOT / "notes" / "en").glob("*.html"))
 coach = ROOT / "coach.html"
 portfolio = [p for p in root_pages if p.name != "coach.html"]
 
@@ -55,7 +55,14 @@ bad_targets(coach, links(read(coach)), ["notes/", "index.html", "works.html", "o
             "pingan.html", "xcoin.html", "lexin.html", "early.html", "team.html", "resume.html"])
 for p in notes_pages:
     for h in links(read(p)):
-        if h.startswith("../") or "coach" in h or "tiachen-design.github.io" in h:
+        if re.match(r'^(https?:|//)', h) or "coach" in h:
+            if "coach" in h or "tiachen-design.github.io" in h:
+                err(f"{p.relative_to(ROOT)} 只能链接 notes/ 内部页面（发现 {h}）")
+            continue
+        if h.startswith(("#", "mailto:")):
+            continue
+        t = (p.parent / unquote(urlparse(h).path)).resolve()
+        if not str(t).startswith(str((ROOT / "notes").resolve())):
             err(f"{p.relative_to(ROOT)} 只能链接 notes/ 内部页面（发现 {h}）")
 
 # 3. 公开页面不出现手机号、微信号
@@ -75,27 +82,30 @@ for w in ["陈田华", "平安", "OSL", "乐信", "XCoin", "乐视"]:
 # 5. notes 不出现公司名和辅导内容
 for p in notes_pages + [ROOT / "notes" / "notes.js"]:
     t = read(p)
-    for w in ["平安", "OSL", "乐信", "XCoin", "乐视", "陈田华", "学员", "求职辅导", "求职顾问"]:
+    for w in ["平安", "OSL", "乐信", "XCoin", "乐视", "陈田华", "学员", "求职辅导", "求职顾问", "Ping An", "PingAn", "Lexin"]:
         if w in t:
             err(f"{p.relative_to(ROOT)} 不能出现「{w}」")
 
 # 6. notes 目录和页面一致，notes.js 语法正确
 js = ROOT / "notes" / "notes.js"
-m = re.search(r"window\.NOTES=(\{.*?\]\});", read(js), re.S)
-if not m:
-    err("notes.js 里找不到 window.NOTES")
-else:
+for var, sub in (("NOTES", ""), ("NOTES_EN", "en/")):
+    m = re.search(r"window\." + var + r"=(\{.*?\]\});", read(js), re.S)
+    if not m:
+        err(f"notes.js 里找不到 window.{var}")
+        continue
     try:
         data = json.loads(m.group(1))
-        slugs = [i[1] for part in data["parts"] for i in part["items"]]
-        for s in slugs:
-            if not (ROOT / "notes" / f"{s}.html").exists():
-                err(f"notes 目录里有 {s}，但 notes/{s}.html 不存在")
-        for p in notes_pages:
-            if p.stem != "index" and p.stem not in slugs:
-                err(f"notes/{p.name} 不在 notes.js 的目录里")
     except Exception as e:
-        err(f"notes.js 的 NOTES 不是合法 JSON：{e}")
+        err(f"notes.js 的 {var} 不是合法 JSON：{e}")
+        continue
+    slugs = [i[1] for part in data["parts"] for i in part["items"]]
+    folder = ROOT / "notes" / sub
+    for s in slugs + ["index"]:
+        if not (folder / f"{s}.html").exists():
+            err(f"{var} 目录里有 {s}，但 notes/{sub}{s}.html 不存在")
+    for p in sorted(folder.glob("*.html")):
+        if p.stem != "index" and p.stem not in slugs:
+            err(f"notes/{sub}{p.name} 不在 {var} 目录里")
 try:
     r = subprocess.run(["node", "--check", str(js)], capture_output=True, text=True)
     if r.returncode != 0:

@@ -1,8 +1,6 @@
 name: gate
 on:
   pull_request:
-  push:
-    branches: [main]
 jobs:
   gate:
     runs-on: ubuntu-latest

@@ -1,0 +1,49 @@
+# 发布：main 分支 → 正式站根目录；staging 分支 → /staging/ 测试站。
+# 两个分支都先过 Gate，任何一个不通过就不发布，线上保持上一版。
+# 需要在 Settings → Pages → Source 选 “GitHub Actions”。
+name: deploy
+on:
+  push:
+    branches: [main, staging]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, path: prod }
+      - uses: actions/checkout@v4
+        with: { ref: staging, path: stg }
+        continue-on-error: true
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Gate（正式）
+        run: python3 prod/scripts/gate.py
+      - name: Gate（测试）
+        run: if [ -d stg ]; then python3 stg/scripts/gate.py; fi
+      - name: 组装站点
+        run: |
+          mkdir _site
+          rsync -a --exclude .git --exclude .github --exclude scripts --exclude docs --exclude AGENTS.md prod/ _site/
+          if [ -d stg ]; then
+            mkdir -p _site/staging
+            rsync -a --exclude .git --exclude .github --exclude scripts --exclude docs --exclude AGENTS.md stg/ _site/staging/
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
