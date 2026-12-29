@@ -5,10 +5,10 @@
 
 ## 工作流程（必须）
 
-1. **不要直接推送 `main`。** 每个任务开一个新分支，命名 `codex/<简短描述>`，改完开 Pull Request。
+1. **不要直接推送 `main` 或 `staging`。** 每个任务从 `staging` 开一个新分支，命名 `codex/<简短描述>`，改完开 Pull Request，**目标分支选 `staging`**。
 2. 提交前在本地运行 `python3 scripts/gate.py`，必须显示「Gate 通过 ✓」。PR 上的 `gate` 检查也必须是绿色。
 3. 一次 PR 只做一件事，改动尽量小。PR 描述用中文写清楚：改了哪些文件、为什么、怎么验证的。
-4. 由 Tia 审核并合并。合并到 main 才会上线，不要自己合并。
+4. 由 Tia 审核并合并。合并进 `staging` 后约 1–2 分钟，可以在测试站 https://tiachen-design.github.io/staging/ 看到；确认没问题后，再由 Tia 把 `staging` 合并到 `main`，正式站才更新。不要自己合并。
 5. 目前 Claude 也在同一个仓库里工作。只改任务里点名的文件，不顺手重排、重写或格式化别的文件，避免冲突。
 
 ## 三条线，互不引用（Gate 会检查）
