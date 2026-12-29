@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI × 设计系统笔记</title>
+<title>AI × 设计系统笔记 · Tia</title>
 
 <meta name="description" content="关于设计系统怎么搭、怎么赋能团队，以及 AI 来了之后设计系统会变成什么样。">
 <link rel="stylesheet" href="notes.css">
@@ -12,7 +12,7 @@
  <div class="hero" style="text-align:left;padding:64px 44px 52px">
   <div class="no">AI × DESIGN SYSTEM NOTES</div>
   <div class="slogan">设计系统，是人和 AI<br>共用的<em>设计语言</em></div>
-  <p style="margin:0">AI 时代还需要设计系统吗？Token、组件、规范这些老概念会长出什么？设计系统接下来往哪里走？<span class="draft">草稿</span></p>
+  <p style="margin:0">AI 时代还需要设计系统吗？Token、组件、规范这些老概念会长出什么？设计系统接下来往哪里走？一个做了十来年设计系统的人的探索记录。<span class="draft">草稿</span></p>
  </div>
  <style>
  .au{display:flex;gap:18px;align-items:center;padding:20px 22px;border:1px solid var(--line);border-radius:14px;margin:8px 0 8px}
@@ -24,20 +24,26 @@
  </style>
  <article class="pre">
   <h2>前情提要</h2>
-  <p>这里是我做设计系统这些年的笔记。从银行 App 的中台设计系统，到一个人带着 AI 搭起一套双端组件库，中间踩过的坑、用过的方法，慢慢整理在这里。</p>
-  <p>我一直相信一件事：<strong>以设计系统驱动交付，让团队里每个角色都能产出稳定、专业的设计。</strong>AI 来了以后，这句话里的「每个角色」多了一个 AI。</p>
+  <p>先自我介绍一下：我在银行、手机系统和金融行业做了十来年设计，绕来绕去，做的基本都是设计系统。</p>
+  <p>这两年 AI 跑得太快，焦虑和迷茫谁都有，我也没能幸免。换了几家公司，踩了不少坑，也意外收获了一些验证：变化越快，我反而越清楚哪些东西是确定的。</p>
+  <p>所以决定把自己「蒸馏」一下（对，这个词也是跟 AI 学的），把这些年的方法和判断公开出来。能帮到你最好；帮不到，就当是我给自己做的一次存档。</p>
+  <p>比起焦虑，我更想把时间花在一件事上：探索人和 AI 怎么协作、怎么共处。这份笔记就是探索的记录。</p>
+
   <h3>我的几个观点</h3>
   <ol>
-   <li><span class="ask">待写：AI 时代还需不需要设计系统，你的答案是什么？为什么？</span></li>
-   <li><span class="ask">待写：你觉得设计系统里，哪部分最先被 AI 改变？</span></li>
-   <li><span class="ask">待写：设计师在设计系统里的角色会变成什么？</span></li>
+   <li><strong>设计系统的本质没有变。</strong>变的是谁在用、用得多快。</li>
+   <li><strong>AI 加快了产出，也加快了垃圾的产出。</strong>规范和规则，是让 AI 的产出变成资产的那道过滤器。</li>
+   <li><strong>画板短期还有用，但静态界面不是终态。</strong>能跑起来的 HTML 和代码，更接近真实的产品。</li>
+   <li><strong>基本框架还在。</strong>感知模式和功能模式、从 Token 到组件到模式，这套框架没变，变的是它被使用和生产的方式。</li>
   </ol>
-  <p>笔记分三部分：先回答 AI 时代还需不需要设计系统；再把 Token、色彩、组件、规范、模式、治理这些基础概念逐个拿出来，看它们在 AI 下怎么扩展；最后聊协作、交付和团队的变化，以及设计系统最终会变成什么。每一篇尽量配一个能动手调的小演示，看十遍文字，不如自己拖一下滑块。</p>
+
+  <h3>怎么读</h3>
+  <p>一共四部分：先聊 AI 时代设计系统还站在什么位置；再把 Token、字体与色阶、组件、规范、模式、维护这些基础概念逐个拿出来，看它们在 AI 下怎么扩展；然后聊协作、交付和团队的变化；最后是番外，金融行业的设计和我的书单。每一篇尽量配一个能动手调的小演示，看十遍文字，不如自己拖一下滑块。</p>
 
   <h2>关于作者</h2>
   <div class="au">
    <div class="av" aria-label="头像（待换卡通头像）">T</div>
-   <div><b>陈田华 Tia</b><span>11 年产品设计经验。在平安做了 6 年，从组件做起，到平台设计负责人，搭过中台设计系统和一套设计工具；在 IXDC、UXPA 等大会分享过。现在用 AI 搭组件库、做设计到代码的交付。</span></div>
+   <div><b>Tia</b><span>十余年设计经验，做过银行、手机操作系统和金融科技产品，大部分时间在搭设计系统和设计工具，也带过设计团队，在几个行业设计大会上做过分享。现在的日常是：带着 AI 搭组件库，把设计直接交付成代码。</span></div>
   </div>
   <p style="color:var(--ink3);font-size:14px">示例均为通用演示，不使用任何公司的真实资产和数据。</p>
  </article>

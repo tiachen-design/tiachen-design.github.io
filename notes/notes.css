@@ -82,3 +82,6 @@ input[type=range]{accent-color:var(--blue)}
  .demo{margin:20px 0}
 }
 .side a.it.todo.on{color:var(--ink)}
+.outline h2{font-size:17px;margin:34px 0 8px}
+.outline h2.tbd,.outline li.tbd{color:var(--ink4)}
+.outline ul{margin-left:20px}
