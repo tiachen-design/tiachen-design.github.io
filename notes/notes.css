@@ -139,3 +139,8 @@ input[type=range]{accent-color:var(--ink)}
 .parts a span{display:block;font-size:13.5px;line-height:1.65;color:var(--ink3)}
 /* 正式站上还没写完的目录项更淡 */
 .side a.it.wip{color:var(--ink4)}.side a.it.wip i.ti{color:#D4D5D8}
+
+/* 正式站目录：每组先露几篇，其余收在「···」里 */
+.side a.it.hid{display:none}
+.side .more{display:block;border:0;background:none;font:inherit;font-size:14px;letter-spacing:.2em;color:var(--ink4);padding:2px 8px 4px 36px;cursor:pointer;line-height:1.4}
+.side .more:hover{color:var(--ink)}

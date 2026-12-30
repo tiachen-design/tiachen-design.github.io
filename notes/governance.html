@@ -5,24 +5,70 @@
 <title>走查与维护：设计系统怎么活下去 · Tia 的笔记</title>
 <meta name="description" content="设计系统最常见的死法：做完了，没人管">
 <link rel="stylesheet" href="notes.css">
+<style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
+article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
+article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{font-weight:600;color:var(--ink);font-size:13.5px;background:#FAFAFA}
+article td{color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
+</style>
 </head>
 <body data-page="governance">
 <main><div class="wrap">
  <div class="hero">
-  <div class="no">设计系统的基础概念</div>
+  <div class="no"></div>
   <h1>走查与维护：设计系统怎么活下去</h1>
-  <p>设计系统最常见的死法：做完了，没人管<span class="draft">框架</span></p>
+  <p>设计系统最常见的死法：做完了，没人管</p>
  </div>
- <article class="outline">
-  <h2>原来是什么</h2>
-  <ul><li>很多设计系统做完就死了：没人维护、没人用、和代码脱节</li><li>维护靠机制：需求入口（谁提、往哪提）、变更记录和版本、定期清理废弃组件</li><li>走查靠人：查有没有用组件、有没有用对，颜色字体有没有写死</li></ul>
+ <article>
+  <p>设计系统最常见的死法，不是做得不好，是做完了没人管。没人维护，没人用，和代码越走越远，最后变成一份很漂亮的历史文件。</p>
+  <p>活下去要靠机制，不靠热情。我用下来，最有用的是四样东西。</p>
+
+  <h2>一个入口</h2>
+  <p>所有需求从一个地方进来：开发发现组件缺功能、设计同事要新变体、走查发现不一致，都进同一张表。</p>
+  <p>进表的时候做三件事：查重、合并、建记录。同一个问题三个人提了三遍，合成一条；提得模糊的，补上是哪个组件、哪个端、什么问题。</p>
+
+  <h2>一张表看全状态</h2>
+  <p>每条需求记三个状态，分开写：需求本身到哪了，Figma 这边到哪了，代码这边到哪了。只记一个「进行中」，等于什么都没记。</p>
+  <p>再从两个方向看这张表：</p>
+  <ul>
+   <li><strong>按阶段看：</strong>待评估、未开始、缺 Figma、缺代码、待发版，各堆了多少。哪个阶段堆得多，瓶颈就在哪。</li>
+   <li><strong>按类别看：</strong>导航、数据录入、数据展示、反馈，各有多少没做完。哪类需求多，说明那类组件最不够用。</li>
+  </ul>
+  <p>谁在做、做到哪、卡在哪，打开表就知道，不用在群里追着问（见「表格化思维」）。</p>
+
+  <h2>版本和发版</h2>
+  <p>改动要有记录，发版要有节奏。每次发版写清楚：改了哪些组件、会不会影响已有页面、需不需要使用方跟着改。组件库是很多页面的地基，悄悄改一个默认值，可能就是线上一片页面跟着变。</p>
+
+  <h2>走查：从人眼，到工具，到 AI</h2>
+  <p>走查这件事，这些年换了三种做法：</p>
+  <ul>
+   <li><strong>人眼。</strong>截图、对比、一个个标。累，也容易漏。</li>
+   <li><strong>工具。</strong>以前做过自动视检：上线前检查字体放大后会不会挤、语音标签有没有漏；也做过组件调用走查，自动看页面有没有用组件、有没有用对。规则写死，只认标准情况，但比人眼快多了。</li>
+   <li><strong>AI。</strong>现在 AI 读着规范就能查，还能说清楚哪里不对、为什么不对。规则不用写死，规范本身就是规则。</li>
+  </ul>
+
+  <h2>定期问一问用的人</h2>
+  <p>设计系统是给人用的，好不好用，要问用的人。每隔一段时间做一次调研，问三件事：</p>
+  <ul>
+   <li><strong>易学性：</strong>不教能不能上手？</li>
+   <li><strong>易用性：</strong>用设计系统里的组件、资源和流程，能不能解决手上的问题？</li>
+   <li><strong>满意度：</strong>整体用着舒不舒服，最想改哪里？</li>
+  </ul>
+  <p>答案常常和维护的人想的不一样。觉得最重要的组件没人用，觉得是小事的地方，天天有人骂。</p>
+
   <h2>在 AI 下怎么做</h2>
-  <ul><li>生成完先让 AI 按规范自查一遍，再交给人判断</li><li>颜色、字体写死这类问题交给自动扫描</li><li>AI 之前我们怎么做走查，见后记「那些闪闪发光的日子」</li></ul>
-  <h2 class="tbd">待补</h2>
-  <ul><li class=tbd>待补：你维护组件库时的节奏和那张追踪表</li></ul>
+  <ul>
+   <li>需求进表、查重合并、更新状态，这些都可以交给 AI，人只看结果。</li>
+   <li>交付前让 AI 先按规范自查一遍，写死的颜色、字号交给自动扫描。</li>
+   <li>人的时间留给两件事：拍板方案，验收产物。</li>
+  </ul>
  </article>
  <div class="pager"></div>
 </div></main>
 <script src="notes.js"></script>
+
 </body>
 </html>

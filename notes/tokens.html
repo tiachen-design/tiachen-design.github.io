@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token：设计稿和代码说同一种话 · Tia 的笔记</title>
+<meta name="description" content="颜色、字体、圆角、间距、阴影，五类变量，两边同名">
+<link rel="stylesheet" href="notes.css">
+<style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
+article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
+article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{font-weight:600;color:var(--ink);font-size:13.5px;background:#FAFAFA}
+article td{color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
+.tkd .list{padding:8px 0}
+.tkd .row{display:grid;grid-template-columns:1.3fr .7fr 1fr;align-items:center;gap:12px;padding:10px 22px;border-bottom:1px solid #F2F2F3;font-size:13px}
+.tkd .row:last-child{border-bottom:0}
+.tkd .row code{font-family:"SF Mono",Menlo,monospace;font-size:12.5px;color:var(--ink)}
+.tkd .row .v{color:var(--ink3);font-family:"SF Mono",Menlo,monospace;font-size:12px}
+.tkd .pv{display:flex;align-items:center;gap:8px}
+.tkd .sw{width:22px;height:22px;border-radius:6px}
+.tkd .rd{width:30px;height:30px;background:#F2F2F3;border:1px solid #E4E4E7}
+.tkd .sp{height:10px;background:#1F2328;border-radius:2px}
+.tkd .sh{width:46px;height:26px;border-radius:8px;background:#fff}
+.tkd .hd{display:grid;grid-template-columns:1.3fr .7fr 1fr;gap:12px;padding:12px 22px 4px;font-size:11.5px;color:var(--ink4);letter-spacing:.04em}
+@media(max-width:700px){.tkd .row,.tkd .hd{grid-template-columns:1.4fr .8fr .8fr;padding-left:14px;padding-right:14px}}</style>
+</head>
+<body data-page="tokens">
+<main><div class="wrap">
+ <div class="hero">
+  <div class="no"></div>
+  <h1>Token：设计稿和代码说同一种话</h1>
+  <p>颜色、字体、圆角、间距、阴影，五类变量，两边同名</p>
+ </div>
+ <article>
+  <p>设计系统最难的，不是搭出来，是让每个人都用对。用对的前提，是大家说同一种话。Token 就是这门话里的词。</p>
+  <p>这篇讲词本身：有哪几类、怎么起名、档位定多少。颜色和字体各自还有一篇细讲。</p>
+
+  <h2>Token 是什么</h2>
+  <p>一个有名字的值。设计稿里填的不是一串色号，而是一个名字；代码里写的也是同一个名字。名字一样，改一处，两边一起变。</p>
+  <p>听起来很简单。难的是坚持：设计稿里每一个值，都能在代码里找到同名变量；找不到的，要么是该加一个 Token，要么是这里写错了。</p>
+
+  <h2>五类就够</h2>
+  <p>一开始很容易什么都想变成 Token。实际用下来，日常界面里反复出现的，基本就是这五类：</p>
+  <table>
+   <tr><th>类别</th><th>管什么</th><th>怎么定</th></tr>
+   <tr><td>颜色</td><td>品牌色、文字、背景、边框、状态</td><td>三层：基础色库 → 语义 → 组件（见「色彩」）</td></tr>
+   <tr><td>字体</td><td>字号、字重、行高的组合</td><td>按用途分层级，比如大标题、标题、正文、说明（见「字体」）</td></tr>
+   <tr><td>圆角</td><td>卡片、按钮、输入框的转角</td><td>一组固定档位，再加一个「全圆」</td></tr>
+   <tr><td>间距</td><td>元素之间、容器内边距</td><td>4 的倍数，从小到大五六档</td></tr>
+   <tr><td>阴影</td><td>浮层、卡片的层次</td><td>两三档就够，吸顶、固定列这种特殊场景单独起名</td></tr>
+  </table>
+  <p>切换下面的类别，看同一个名字在设计稿和代码里是怎么对上的（数值是通用示例）：</p>
+ </article>
+ <div class="demo tkd" id="tkDemo">
+  <div class="bar"><span class="seg" id="tkSeg"><button class="on" data-v="color">颜色</button><button data-v="font">字体</button><button data-v="radius">圆角</button><button data-v="spacing">间距</button><button data-v="shadow">阴影</button></span></div>
+  <div><div class="hd"><span>名字（设计稿 = 代码）</span><span>取值</span><span>长什么样</span></div><div class="list" id="tkList"></div></div>
+  <div class="cap" id="tkCap"></div>
+ </div>
+ <article>
+  <h2>命名：两边同名，一个字都不差</h2>
+  <ul>
+   <li><strong>格式固定。</strong>类别、用途、档位，按同一个顺序拼起来，比如「间距-16」「圆角-8」「文字-主要」。看名字就知道是哪一类、干什么用。</li>
+   <li><strong>写用途，不写长相。</strong>叫「品牌-默认」，不叫「绿色」。哪天品牌色换了，名字不用改。</li>
+   <li><strong>设计稿里的变量名和代码里的变量名完全一样。</strong>差一个字，就会有人对不上，有人干脆不用。</li>
+   <li><strong>不现编。</strong>用不到合适的 Token 时，先停下来问「是不是该加一个」，而不是随手写一个新值。</li>
+  </ul>
+
+  <h2>档位要少</h2>
+  <p>档位越多，越难选。八个圆角、二十个间距，最后每个人挑自己顺手的那个，等于没有规范。</p>
+  <p>宁可少一点，缺了再加。加的时候走一遍流程：为什么现有的不够，会用在哪几个地方（见「走查与维护」）。</p>
+
+  <h2>改一个值，谁跟着变</h2>
+  <p>Token 真正值钱的地方在这里：基础色改了，语义跟着变；语义变了，用到它的组件跟着变；组件变了，页面跟着变。</p>
+  <p>这条链只要有一个地方断了，比如某个组件里写死了一个色号，换肤、暗色模式、品牌升级的时候，它就会第一个跳出来。所以组件里只引用语义 Token，不写裸值，是一条硬规矩。</p>
+
+  <h2>在 AI 下怎么做</h2>
+  <p>AI 最怕「差不多」。「稍微大一点的间距」它会认真地给你一个 17px。Token 是它能查到的确定答案：</p>
+  <ul>
+   <li>把变量表当成给 AI 的词典：只许用表里的名字，不许编变量名。</li>
+   <li>写一段扫描，找出写死的颜色、字号、间距，让 AI 交付前先自查一遍。</li>
+   <li>设计稿和代码同名，AI 在 Figma 里画稿、在代码里写组件，用的是同一本词典。</li>
+  </ul>
+
+  <h2>什么时候值得这么做</h2>
+  <p>一两个页面的小项目，不必搞一整套。超过一个产品、要同时做两个端、或者要上暗色模式和多语言，就值得。越早定，后面越省事。</p>
+ </article>
+ <div class="pager"></div>
+</div></main>
+<script src="notes.js"></script>
+<script>
+(function(){
+ const D={color:[['品牌-默认','#2F6FE4','sw','#2F6FE4'],['品牌-悬停','#5C95FF','sw','#5C95FF'],['文字-主要','#1F2328','sw','#1F2328'],['文字-次要','#80858E','sw','#80858E'],['背景-页面','#F4F4F5','sw','#F4F4F5'],['状态-错误','#D6453D','sw','#D6453D']],
+  font:[['大标题-24-粗','24 / 600','t','24px'],['标题-18-中','18 / 500','t','18px'],['正文-14-常规','14 / 400','t','14px'],['说明-12-常规','12 / 400','t','12px']],
+  radius:[['圆角-4','4px','rd','4px'],['圆角-8','8px','rd','8px'],['圆角-12','12px','rd','12px'],['圆角-16','16px','rd','16px'],['圆角-全圆','999px','rd','999px']],
+  spacing:[['间距-4','4px','sp','4'],['间距-8','8px','sp','8'],['间距-12','12px','sp','12'],['间距-16','16px','sp','16'],['间距-24','24px','sp','24'],['间距-32','32px','sp','32']],
+  shadow:[['阴影-1','0 2 8','sh','0 2px 8px rgba(32,33,36,.10)'],['阴影-2','0 8 24','sh','0 8px 24px rgba(32,33,36,.14)'],['阴影-吸顶','0 2 4','sh','0 2px 4px rgba(32,33,36,.08)']]};
+ const CAP={color:'设计稿里填的是「品牌-默认」，代码里写的也是它。改一处，两边一起变。',font:'字号、字重、行高打包成一个名字，按用途起名。',radius:'档位越少越好选，另外留一个「全圆」给胶囊按钮和头像。',spacing:'都是 4 的倍数，挑起来不纠结。',shadow:'两三档就够，特殊场景单独起名。'};
+ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ function pv(r){if(r[2]==='sw')return `<span class="sw" style="background:${r[3]}"></span>`;if(r[2]==='t')return `<span style="font-size:${r[3]};line-height:1.2;color:var(--ink)">字 Aa</span>`;if(r[2]==='rd')return `<span class="rd" style="border-radius:${r[3]}"></span>`;if(r[2]==='sp')return `<span class="sp" style="width:${r[3]*3}px"></span>`;return `<span class="sh" style="box-shadow:${r[3]}"></span>`}
+ function draw(k){document.getElementById('tkList').innerHTML=D[k].map(r=>`<div class="row"><code>${esc(r[0])}</code><span class="v">${esc(r[1])}</span><span class="pv">${pv(r)}</span></div>`).join('');document.getElementById('tkCap').textContent=CAP[k];document.querySelectorAll('#tkSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}
+ document.getElementById('tkSeg').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};draw('color');
+})();
+</script>
+</body>
+</html>

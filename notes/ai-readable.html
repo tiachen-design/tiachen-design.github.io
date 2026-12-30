@@ -5,24 +5,61 @@
 <title>规范文档：写给人，也写给 AI · Tia 的笔记</title>
 <meta name="description" content="人看得懂「适当留白」，AI 看不懂">
 <link rel="stylesheet" href="notes.css">
+<style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
+article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
+article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{font-weight:600;color:var(--ink);font-size:13.5px;background:#FAFAFA}
+article td{color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
+</style>
 </head>
 <body data-page="ai-readable">
 <main><div class="wrap">
  <div class="hero">
-  <div class="no">设计系统的基础概念</div>
+  <div class="no"></div>
   <h1>规范文档：写给人，也写给 AI</h1>
-  <p>人看得懂「适当留白」，AI 看不懂<span class="draft">框架</span></p>
+  <p>人看得懂「适当留白」，AI 看不懂</p>
  </div>
- <article class="outline">
-  <h2>原来是什么</h2>
-  <ul><li>一份写给设计师和开发看的说明：组件怎么用、页面怎么搭、哪些不能做</li><li>人看例子学，靠经验补上没写清的地方</li></ul>
+ <article>
+  <p>人读规范，会脑补。「适当留白」「层级清晰」，有经验的设计师大概知道是什么意思。AI 不会，它照字面理解，然后认真地给你一个看起来哪里都对、又哪里都不对的东西。</p>
+  <p>所以规范要换一种写法：同一份内容，既写给人，也写给 AI。</p>
+
+  <h2>规范分三类</h2>
+  <table>
+   <tr><th>类别</th><th>管什么</th><th>例子</th></tr>
+   <tr><td>页面规范</td><td>整页长什么样</td><td>页面底色、卡片底色、分割线、内容区宽度、页面骨架</td></tr>
+   <tr><td>内容规范</td><td>各种公共状态怎么表达</td><td>加载、报错、空状态、成功反馈、禁用，各用什么组件、写什么文案</td></tr>
+   <tr><td>组件规范</td><td>每个组件怎么用</td><td>就是组件的「使用规范」：类型、尺寸、状态各自什么时候用</td></tr>
+  </table>
+  <p>很多团队只写了第三类。可页面乱，往往乱在前两类：卡片底色到底用哪个灰，报错是弹窗还是提示条，谁都没规定，于是每个人各写各的。</p>
+
+  <h2>写法：四样东西</h2>
+  <ul>
+   <li><strong>精确的值。</strong>不写「留点呼吸感」，写「卡片之间 间距-16」，用 Token 的名字。</li>
+   <li><strong>条件。</strong>什么情况用 A，什么情况用 B。「表单校验不通过：字段下方红字提示；提交失败：页面顶部提示条」。</li>
+   <li><strong>禁止项。</strong>「不要在一个页面放两个主要按钮」。AI 对「不要」很敏感，写清楚比写一堆「建议」有用。</li>
+   <li><strong>正反例。</strong>一个对的、一个错的，放在一起。人一看就懂，AI 也能照着检查。</li>
+  </ul>
+
+  <h2>一份源头，两种读者</h2>
+  <p>不要给人写一套、给 AI 再写一套，两套迟早对不上。规范只写一份：给人看的时候，渲染成文档站；给 AI 用的时候，打包进它的工作手册（见「给 AI 一本员工手册」）。</p>
+
+  <h2>规范是长出来的</h2>
+  <p>规范很难一次写完。比较现实的做法是：每次走查、每张需求单里发现「这里没有规定」，就补一条。追踪表里专门有一类需求叫「设计规范」，和组件需求一样排期、一样验收。</p>
+  <p>写着写着会发现，规范最有价值的部分，不是那些显而易见的原则，而是这些具体的、曾经吵过架的边界。</p>
+
   <h2>在 AI 下怎么做</h2>
-  <ul><li>AI 需要具体的数值和条件，「适当留白」要写成多少像素、什么情况</li><li>把组件、Token、页面框架和常见的坑，整理成 AI 能调用的说明，跟着组件库一起更新</li><li>分三层：页面框架定结构，业务模式定流程，示例给参考</li><li>AI 拼页面的顺序：先选框架，再填组件，最后按规范自查</li><li>结构和关键交互固定；文案和次要排布可以放开</li></ul>
-  <h2 class="tbd">演示设想</h2>
-  <ul><li>同一个需求：没有规范时 AI 画出来的，和有规范时画出来的</li></ul>
+  <ul>
+   <li>写完一条规范，问自己：如果只给 AI 这一段，它能不能照着做对？</li>
+   <li>每条规范尽量能被检查。能检查的，就可以交给 AI 自查；检查不了的，留给人判断。</li>
+   <li>AI 做错了，先看是不是规范没写清楚。很多时候，补一句话比改十次稿有用。</li>
+  </ul>
  </article>
  <div class="pager"></div>
 </div></main>
 <script src="notes.js"></script>
+
 </body>
 </html>

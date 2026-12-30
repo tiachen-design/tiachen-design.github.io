@@ -2,33 +2,71 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>源头没变，变的是什么 · Tia 的笔记</title>
-<meta name="description" content="原则还在，分工变了：哪些交给人，哪些交给 AI">
+<title>先分工：哪些交给 AI，哪些自己留着 · Tia 的笔记</title>
+<meta name="description" content="原则没变，变的是分工">
 <link rel="stylesheet" href="notes.css">
+<style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
+article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
+article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{font-weight:600;color:var(--ink);font-size:13.5px;background:#FAFAFA}
+article td{color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
+</style>
 </head>
 <body data-page="what-changed">
 <main><div class="wrap">
  <div class="hero">
-  <div class="no">AI 设计系统工作流</div>
-  <h1>源头没变，变的是什么</h1>
-  <p>原则还在，分工变了：哪些交给人，哪些交给 AI<span class="draft">框架</span></p>
+  <div class="no"></div>
+  <h1>先分工：哪些交给 AI，哪些自己留着</h1>
+  <p>原则没变，变的是分工</p>
  </div>
- <article class="outline">
+ <article>
+  <p>这一部分，我想用一个比喻串起来：<strong>像带一个新同事一样带 AI。</strong></p>
+  <p>新同事来了，先想清楚哪些活交给他；再给他一本员工手册，让他知道规矩；然后派活、跟进、验收；最后让他直接交付成品。这四步，就是这一部分的四篇。这篇讲第一步：分工。</p>
+
   <h2>源头没变</h2>
-  <ul><li>感知模式和功能模式、设计语言这件事，在 AI 面前一点没变</li><li>设计系统要解决的还是那两件事：一致，和效率</li></ul>
+  <p>设计系统要解决的，还是那两件事：<strong>一致，和效率。</strong>感知模式和功能模式、设计语言、Token 到组件到模式这套框架，在 AI 面前一点没变。</p>
+  <p>变的不是设计系统是什么，是谁来建、谁来用。</p>
+
   <h2>变的是分工</h2>
-  <ul><li>人：定目的、原则和规则，做判断和验收</li><li>AI 和工具：搭 Figma 组件、生成 Storybook、写组件代码、写文档、跑走查</li></ul>
-  <h2>AI 能帮着搭的东西</h2>
-  <ul><li>过去一套 Storybook 要专门有人搭、有人维护，现在可以让 AI 按组件自动生成、自动更新</li><li>Figma 组件库、组件代码、规范文档也一样，都能让 AI 先搭出来，人再来看</li></ul>
-  <h2>在变化里找不变</h2>
-  <ul><li>工具一直在换，今天是这个，明天可能是另一个</li><li>稳定的支点是原则和规则；先把不变的东西想清楚，变的部分交给 AI，心里也不慌</li></ul>
+  <p>以前，设计系统是人来建、人来用：设计师画组件，开发写组件，大家照着规范做页面，再靠人一页页走查。</p>
+  <p>现在可以是 AI 来建、AI 来用：AI 搭 Figma 组件、写组件代码、生成文档，再按设计系统出页面、出 Demo、自查。人退到后面，定规则、拍板、验收。</p>
+
+  <h2>一张分工表</h2>
+  <table>
+   <tr><th>活</th><th>交给 AI</th><th>人留着</th></tr>
+   <tr><td>Token 和组件</td><td>按规则搭 Figma 组件、写组件代码、生成 Storybook</td><td>定档位、定命名、定什么做成组件</td></tr>
+   <tr><td>规范文档</td><td>按模板整理、补例子、同步到文档站</td><td>定原则和边界，判断哪条该写进去</td></tr>
+   <tr><td>页面和 Demo</td><td>按组件库出页面、串流程、做可交互的 Demo</td><td>理解业务，决定方案往哪走</td></tr>
+   <tr><td>需求管理</td><td>录单、查重、派单、更新状态</td><td>排优先级，拍板方案</td></tr>
+   <tr><td>走查</td><td>按规范自查，扫描写死的值</td><td>看整体感觉对不对，最终验收</td></tr>
+  </table>
+
+  <h2>什么样的活，适合交出去</h2>
+  <ul>
+   <li><strong>重复的。</strong>第十七个输入框的禁用状态，不需要人再画一遍。</li>
+   <li><strong>有规则可循的。</strong>规则能写下来，AI 就能照着做。</li>
+   <li><strong>结果能检查的。</strong>做对做错能判断，才敢交出去。</li>
+  </ul>
+  <p>不适合交出去的，是没有标准答案的判断，和需要对结果负责的取舍。这两样，是人的位置。</p>
+
+  <h2>交出去之前，要准备什么</h2>
+  <p>新同事再聪明，第一天也不知道你们的规矩。AI 一样。交出去之前，得先有三样东西：</p>
+  <ul>
+   <li><strong>资产：</strong>Token、Figma 组件库、代码组件库，这是它干活的材料。</li>
+   <li><strong>规矩：</strong>规范写成它读得懂的说明。</li>
+   <li><strong>检查标准：</strong>做完了怎么算对。</li>
+  </ul>
+  <p>后两样合在一起，就是下一篇说的员工手册。</p>
+
   <h2>以后会变成什么（几句判断）</h2>
-  <ul><li>可能的方向：从文件到 AI 能调用的规则集，从静态规范到会自查的系统</li><li>看不清的事不硬写，等看清了再补</li></ul>
-  <h2 class="tbd">待补</h2>
-  <ul><li class=tbd>待补：你现在具体交给 AI 的是哪些，哪些还坚持自己来</li></ul>
+  <p>可能的方向：设计系统从一堆文件，变成 AI 能调用的规则集；从静态的规范，变成会自己检查的系统。看不清的事不硬写，等看清了再补。</p>
  </article>
  <div class="pager"></div>
 </div></main>
 <script src="notes.js"></script>
+
 </body>
 </html>

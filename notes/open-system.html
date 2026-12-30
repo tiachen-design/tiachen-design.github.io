@@ -3,26 +3,61 @@
 <head>
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>拿走就能用：一个人带 AI 维护设计系统的工作包 · Tia 的笔记</title>
-<meta name="description" content="一套从零搭的示例设计系统，加上维护它的整套工作模式（待做）">
+<meta name="description" content="要不要开源一整套组件库，以及我打算开源什么">
 <link rel="stylesheet" href="notes.css">
+<style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
+article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
+article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{font-weight:600;color:var(--ink);font-size:13.5px;background:#FAFAFA}
+article td{color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
+</style>
 </head>
 <body data-page="open-system">
 <main><div class="wrap">
  <div class="hero">
-  <div class="no">附录</div>
+  <div class="no"></div>
   <h1>拿走就能用：一个人带 AI 维护设计系统的工作包</h1>
-  <p>一套从零搭的示例设计系统，加上维护它的整套工作模式（待做）<span class="draft">框架</span></p>
+  <p>要不要开源一整套组件库，以及我打算开源什么</p>
  </div>
- <article class="outline">
-  <h2>为什么不是一篇文章</h2>
-  <ul><li>开源的组件库已经很多，缺的不是组件</li><li>这里给的是一套能交给 AI 维护的示例，和维护它的方法</li></ul>
-  <h2>包里会有什么</h2>
-  <ul><li>一套从零搭的示例设计系统：Token、组件、通用示例，不带任何公司的资产</li><li>两种 skill 的模板：搭设计系统的、用设计系统画界面的</li><li>角色说明：拆成几条对话，每条管什么</li><li>一张追踪表模板：需求、派单、交付</li></ul>
-  <h2>怎么做</h2>
-  <ul><li>前面几篇写完，它就攒出来了</li><li class=tbd>待补</li></ul>
+ <article>
+  <p>写这本笔记的时候，一直想做一件事：把这些年的方法落成一个别人拿去就能用的东西。真要动手，第一个问题就卡住了：要不要开源一整套组件库？</p>
+
+  <h2>为什么犹豫</h2>
+  <ul>
+   <li><strong>工作量很大。</strong>要同时做 Web 和 APP，光核心组件就有几十个，每个都要 Figma 和代码两边，还要文档。</li>
+   <li><strong>开源组件库已经很多。</strong>做得好、维护得好的大厂组件库，一抓一大把。再多一套，意义不大。</li>
+   <li><strong>适配不了别人。</strong>每家的业务、品牌、技术栈都不一样。一整套体系拿过去，能不能用，谁也说不好。大概率是看一看，觉得挺好，然后还是用自己的。</li>
+  </ul>
+
+  <h2>我现在的倾向</h2>
+  <p>不开源一整套组件库。开源「怎么做」，再配一个最小的样例，让别人接到自己的系统上。</p>
+  <p>缺的从来不是组件，是「一个人怎么带着 AI，把一套设计系统搭起来、管起来、用起来」。这件事各家都能用，因为它不依赖哪一套组件。</p>
+  <p class="tbd">这部分还在想，等定下来再改。</p>
+
+  <h2>包里打算放什么</h2>
+  <ul>
+   <li><strong>Token 骨架：</strong>五类 Token 的命名规则和档位建议，一个从品牌色生成色阶的办法。换上自己的品牌色就能跑。</li>
+   <li><strong>最小组件样例：</strong>十个左右最核心的组件，比如按钮、输入框、选择器、单选多选和开关、标签页、表格、弹窗和抽屉、提示、标签、空状态。目的不是让人直接用，是演示一个组件从 Figma 到代码到文档，三部分怎么对上。</li>
+   <li><strong>两类员工手册模板：</strong>一类帮 AI 搭设计系统，一类让 AI 按设计系统出页面、画稿。照着填自己的组件和规则。</li>
+   <li><strong>对话分工说明：</strong>拆成哪几条对话、每条管什么、几条规矩（见「一个人，一支队伍」）。</li>
+   <li><strong>一张追踪表模板：</strong>需求、派单、交付、验收，三个状态分开记。</li>
+  </ul>
+
+  <h2>怎么用</h2>
+  <ol class="steps">
+   <li>用 Token 骨架，换上自己的品牌色和字体，生成一套变量。</li>
+   <li>挑最常用的几个组件，照着样例做出 Figma 和代码两边。</li>
+   <li>把自己的组件和规则填进手册模板，交给 AI。</li>
+   <li>需求进追踪表，按分工说明派给不同的对话，自己只拍板和验收。</li>
+  </ol>
+  <p>样例从零开始，用通用示例，不带任何公司的资产。</p>
  </article>
  <div class="pager"></div>
 </div></main>
 <script src="notes.js"></script>
+
 </body>
 </html>

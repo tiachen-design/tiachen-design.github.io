@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工具：让用规范比不用更省事 · Tia 的笔记</title>
+<meta name="description" content="一个没有产品经理的小队，做了一串内部工具">
+<link rel="stylesheet" href="notes.css">
+<style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
+article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
+article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{font-weight:600;color:var(--ink);font-size:13.5px;background:#FAFAFA}
+article td{color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
+</style>
+</head>
+<body data-page="tools">
+<main><div class="wrap">
+ <div class="hero">
+  <div class="no"></div>
+  <h1>工具：让用规范比不用更省事</h1>
+  <p>一个没有产品经理的小队，做了一串内部工具</p>
+ </div>
+ <article>
+  <p>规范写得再好，推不下去，就是一份很厚的文档。推规范有两种办法：一种是靠管，查到不合规就打回；一种是靠工具，让「按规范做」本身就是最省事的那条路。</p>
+  <p>在银行那几年，我们选了第二种。一个三个人的小队，没有产品经理，也没有项目经理，前后做了七款内部工具。那段日子的热闹，写在后记「那些闪闪发光的日子」里；这篇只讲方法。</p>
+
+  <h2>没有产品经理，工具从哪来</h2>
+  <p>两个方向一起看：</p>
+  <ul>
+   <li><strong>向外看：</strong>行业里的设计工具都在解决什么。大致能分成四类：分析类（调研、数据）、创作类（插件、出图、搭页面）、协同类（评审、交付、走查）、管理类（版本、组件库）。</li>
+   <li><strong>向内看：</strong>我们自己的工作流里，哪一步最痛。当时最痛的是五件事：规范找不到，文件交付卡点多，线上图标不统一，图片压缩达不到标准，肉眼视检又慢又累。</li>
+  </ul>
+  <p>两边一对，就列出了一张工具清单：每个工具解决哪个痛点、核心功能是什么、优先级多高、谁负责。没有人给我们写需求文档，这张表就是需求文档。</p>
+
+  <h2>做了哪些</h2>
+  <table>
+   <tr><th>工具</th><th>解决什么</th></tr>
+   <tr><td>组件库官网</td><td>设计规范、公共组件、设计资产、工具入口，放在一个地方，谁都能查</td></tr>
+   <tr><td>设计云服务</td><td>设计文件统一存放，历史版本可查，在线标注，一键输出资源</td></tr>
+   <tr><td>设计软件插件</td><td>常用组件集合、组件管理、文件和图标上传，一个面板装下</td></tr>
+   <tr><td>设计稿转代码</td><td>设计稿直接转成用组件写的代码，少一轮手工还原</td></tr>
+   <tr><td>图标管理平台</td><td>开发一键调用，后台配置，线上随时更新，单色图标一键换色</td></tr>
+   <tr><td>图片压缩</td><td>按图片面积定标准，一键压到合规大小</td></tr>
+   <tr><td>代码核验</td><td>上线前自动视检，比如字体放大后会不会挤、语音标签有没有漏</td></tr>
+  </table>
+
+  <h2>每个工具，只解决一个具体的痛</h2>
+  <p>回头看，用得好的工具都有一个很清楚的「啊哈」时刻：</p>
+  <ul>
+   <li>新人入职，不知道去哪找资料 → 打开官网，什么都在。</li>
+   <li>开发拿到了组件，不知道用得对不对 → 跑一遍核验，哪里不对标出来。</li>
+   <li>图片压了好几次还是超标 → 拖进去，一键压到规定大小。</li>
+   <li>找不到某个版本的历史文件 → 云服务里按版本翻。</li>
+   <li>线上图标错了，得等运营排期改 → 后台换一下，马上生效。</li>
+   <li>装了一堆插件，用的时候找不到 → 一个面板，常用的都在。</li>
+  </ul>
+  <p>说不出这个时刻的工具，大多做完就没人用了。</p>
+
+  <h2>工具也要有名字和样子</h2>
+  <p>内部工具很容易被叫成「那个上传的系统」。我们给每个工具起了好听、好记、贴切的名字，配了统一的图形和颜色，做成一个工具家族。听起来像是多此一举，但一个有名字的工具，才会被人记住、被人提起、被人推荐给同事。</p>
+
+  <h2>没有项目经理，怎么保证进度</h2>
+  <p>一张排期表：每个工具一行，按季度排出功能和关键里程碑，每周对一次。再画一张版本日历，哪个工具什么时候上线、迭代了几个版本，一眼看得到。工具多了以后，这张表比任何周报都管用。</p>
+
+  <h2>做出来没人用，等于没做</h2>
+  <p>推广分三步走：</p>
+  <ul>
+   <li><strong>首发：</strong>办体验官活动，请各个团队的同学先来用，有奖体验，收集第一批问题。</li>
+   <li><strong>定期：</strong>出宣传物料，用轻松一点的方式讲清楚每个工具能干什么。</li>
+   <li><strong>日常：</strong>每次版本更新发公告，说清楚改了什么、感谢谁提的建议。</li>
+  </ul>
+
+  <h2>串起来，才是一条流程</h2>
+  <p>单个工具省的是一个环节的时间，串起来省的是一整条流程。设计阶段：查规范、切图命名、入库图标、交付需求；开发阶段：看标注、下载资源、转代码、扩展组件；测试阶段：走查验收。每一步都有一个工具接着，人就不用在文件、群消息和邮件之间来回跑。</p>
+
+  <h2>放到今天再看</h2>
+  <p>这些工具现在看大多很粗糙：规则写死，只认标准情况，维护成本也高。今天很多事，AI 读着规范就能做。</p>
+  <p>但方法没变：先找到最痛的那一步，再让按规范做变成最省事的路。工具换了，这句话没换。</p>
+ </article>
+ <div class="pager"></div>
+</div></main>
+<script src="notes.js"></script>
+
+</body>
+</html>

@@ -5,24 +5,74 @@
 <title>图标 · Tia 的笔记</title>
 <meta name="description" content="一个图标库最怕的，是每个人都在往里画新的">
 <link rel="stylesheet" href="notes.css">
+<style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
+article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
+article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{font-weight:600;color:var(--ink);font-size:13.5px;background:#FAFAFA}
+article td{color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
+</style>
 </head>
 <body data-page="icons">
 <main><div class="wrap">
  <div class="hero">
-  <div class="no">设计系统的基础概念</div>
+  <div class="no"></div>
   <h1>图标</h1>
-  <p>一个图标库最怕的，是每个人都在往里画新的<span class="draft">框架</span></p>
+  <p>一个图标库最怕的，是每个人都在往里画新的</p>
  </div>
- <article class="outline">
-  <h2>原来是什么</h2>
-  <ul><li>统一的尺寸网格、线宽、圆角和风格</li><li>命名按含义，不按长相：叫「删除」，不叫「垃圾桶」</li><li>线性和面性分开，用在不同的场合</li></ul>
+ <article>
+  <p>图标看起来是设计系统里最小的东西，管起来却最容易乱。乱的样子大同小异：</p>
+  <ul>
+   <li>同一个意思，库里有三种画法，谁也说不清该用哪个。</li>
+   <li>线上的图标更新不及时，改一个图标要等下一次发版。</li>
+   <li>找不到图标的主人，不知道能不能改、该找谁改。</li>
+   <li>各条业务线的图标风格不一样，放在一个页面里像拼起来的。</li>
+  </ul>
+
+  <h2>先定规矩</h2>
+  <ul>
+   <li><strong>一套网格、线宽、圆角和风格。</strong>画之前先定好，比画完再统一省事得多。</li>
+   <li><strong>按意思命名，不按长相。</strong>叫「删除」，不叫「垃圾桶」。换一个更好的画法，名字不用变，调用的地方也不用改。</li>
+   <li><strong>线性和面性分开。</strong>各有各的场景，比如未选中用线性、选中用面性，规则写清楚。</li>
+   <li><strong>尺寸跟着字号走。</strong>16、20、24 几档，和旁边的文字对齐。</li>
+  </ul>
+
+  <h2>分两个库</h2>
+  <p>图标其实有两种，管法不一样：</p>
+  <table>
+   <tr><th></th><th>通用 UI 图标</th><th>业务图标与资源</th></tr>
+   <tr><td>是什么</td><td>返回、关闭、搜索、设置这类功能性图标</td><td>某条业务专用的图标、插画式的入口图</td></tr>
+   <tr><td>谁在用</td><td>所有页面</td><td>某几个页面、某次活动</td></tr>
+   <tr><td>怎么管</td><td>进组件库，严格管，新增要过评审</td><td>放资源库，按业务分类，规则可以宽一些</td></tr>
+  </table>
+  <p>混在一起，要么通用图标被业务图标冲乱，要么业务同学嫌流程太重，干脆不放进库里。</p>
+
+  <h2>用一个平台管起来</h2>
+  <p>以前做过一个图标管理平台，解决的就是上面那几种乱：</p>
+  <ul>
+   <li>上传、命名、分类在一个地方完成，每个图标有主人。</li>
+   <li>开发一键调用，不用再找设计要切图。</li>
+   <li>后台可以配置，线上图标随时换，不用等发版。</li>
+   <li>单色图标一键换色，跟着品牌色或语义色走。</li>
+  </ul>
+  <p>工具不是重点，重点是「图标从哪来、到哪去」有一条固定的路。</p>
+
+  <h2>图标也是 Token</h2>
+  <p>图标的颜色不写死在图标里，跟着语义色走：正常状态用「图标-主要」，禁用用「图标-禁用」。这样换肤、暗色模式的时候，图标自己就跟着变了，不用一个个改。</p>
+
   <h2>在 AI 下怎么做</h2>
-  <ul><li>图标也是 Token 的一种：按用途名调用，不让 AI 自己画</li><li>图标库整理成 AI 能查的清单，名字、含义、适用场景写清楚</li></ul>
-  <h2 class="tbd">待补</h2>
-  <ul><li class=tbd>待补：你维护图标库时踩过的坑</li></ul>
+  <ul>
+   <li><strong>AI 不画图标，只调用。</strong>给它一份图标清单和名字，让它按名字取。</li>
+   <li><strong>缺了就报出来。</strong>库里没有合适的，让它列出来交给人，而不是自己画一个凑数。</li>
+   <li><strong>导入原文件，不要拼。</strong>在设计工具里让 AI 用几根线、几个圆拼一个图标，十有八九是歪的。直接用图标的 SVG 原文件。</li>
+   <li><strong>名字就是接口。</strong>按意思命名的图标，AI 一读就懂；叫「icon_new_2_final」的，它只能猜。</li>
+  </ul>
  </article>
  <div class="pager"></div>
 </div></main>
 <script src="notes.js"></script>
+
 </body>
 </html>

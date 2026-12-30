@@ -3,34 +3,118 @@
 <head>
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>一个人，一支队伍 · Tia 的笔记</title>
-<meta name="description" content="像带人一样带 AI：流程、分工、管理，是同一套方法">
+<meta name="description" content="派活、跟进、验收，其实就是项目管理">
 <link rel="stylesheet" href="notes.css">
+<style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
+article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
+article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{font-weight:600;color:var(--ink);font-size:13.5px;background:#FAFAFA}
+article td{color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
+.flw{padding:20px 22px 18px}
+.flw .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.flw .chip{border:0;font:inherit;font-size:12.5px;padding:6px 12px;border-radius:999px;background:#F4F4F5;color:var(--ink3);cursor:pointer;transition:all .2s}
+.flw .chip.done{color:var(--ink2)}
+.flw .chip.on{background:var(--ink);color:#fff}
+.flw .chip.me{box-shadow:0 0 0 1.5px var(--ink) inset}
+.flw .info{margin-top:18px;text-align:center;min-height:5.2em}
+.flw .info b{display:block;font-size:16px;margin-bottom:4px}
+.flw .info .who{font-size:12px;color:var(--ink4);margin-bottom:6px}
+.flw .info p{margin:0 auto;font-size:13.5px;color:var(--ink2);max-width:420px;line-height:1.7}
+.flw .nav{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.flw .nav button{border:0;font:inherit;font-size:12.5px;background:none;color:var(--ink3);cursor:pointer;padding:2px 8px}
+.flw .nav button:hover{color:var(--ink)}</style>
 </head>
 <body data-page="agent-team">
 <main><div class="wrap">
  <div class="hero">
-  <div class="no">AI 设计系统工作流</div>
+  <div class="no"></div>
   <h1>一个人，一支队伍</h1>
-  <p>像带人一样带 AI：流程、分工、管理，是同一套方法<span class="draft">框架</span></p>
+  <p>派活、跟进、验收，其实就是项目管理</p>
  </div>
- <article class="outline">
-  <h2>这句话是什么意思</h2>
-  <ul><li>不是一个人把所有活都干了，是一个人把活拆开、派出去、收回来</li><li>「一支队伍」是结果，「像带人一样带 AI」是方法</li></ul>
-  <h2>流程：一件活从进来到交出去</h2>
-  <ul><li>读懂需求 → 出可交互的 HTML Demo → 按组件库搭页面 → 自查走查 → 交付</li><li>每一步都靠同一套设计系统撑着</li></ul>
-  <h2>分工：一条对话搞不定，就拆成几条</h2>
-  <ul><li>上下文太长会遗忘，角色混在一起容易乱</li><li>按角色拆对话：录单、开发、走查、文档，各管一摊，每条有自己的说明和边界</li><li>重复的、有规则可循的交给 AI；判断和取舍留给人</li></ul>
-  <h2>管理：一张表管住需求、派单和交付</h2>
-  <ul><li>每件事从提出到上线的状态都在表里</li><li>谁在做、做到哪、卡在哪，打开表就知道（见「表格化思维」）</li></ul>
+ <article>
+  <p>「一个人就是一支队伍」，不是说一个人把所有活都干了，而是一个人把活拆开、派出去、收回来。「一支队伍」是结果，「像带人一样带 AI」是方法。</p>
+  <p>说穿了，就是项目管理。</p>
+
+  <h2>一条对话，搞不定一套组件库</h2>
+  <p>刚开始用 AI 搭组件库，我也是开一条对话，从头聊到尾。很快就不行了：</p>
+  <ul>
+   <li>上下文太长，前面定好的规则，后面就忘了。</li>
+   <li>一会儿让它写按钮，一会儿让它改文档，一会儿让它查 Token，角色混在一起，谁也做不好。</li>
+   <li>出了问题，翻不到是哪一步做错的。</li>
+  </ul>
+  <p>人也一样。让一个同事同时管十件事，十件都会做得一般。</p>
+
+  <h2>按角色拆对话</h2>
+  <p>后来我把一条对话拆成了十几条，按组件类别分工，每条有自己的说明和边界：</p>
+  <table>
+   <tr><th>组</th><th>管什么</th></tr>
+   <tr><td>总控</td><td>全局项管：跨组件的规则、派单和验收、发版协调</td></tr>
+   <tr><td>工程与文档站</td><td>录单台、构建发布、文档站的外壳和展陈</td></tr>
+   <tr><td>规范</td><td>页面规范、内容规范、组件规范，以及手册的沉淀</td></tr>
+   <tr><td>Token 与图标</td><td>变量库基座、UI 图标、业务资源库</td></tr>
+   <tr><td>基础组件</td><td>页面级、通用、导航、数据录入、数据展示、反馈，各一条</td></tr>
+  </table>
+  <p>这张表本身就是一次结构化：按什么拆、拆几组，和组件库的分类对得上。</p>
+
+  <h2>几条规矩</h2>
+  <ul>
+   <li><strong>派单默认双端都改。</strong>Figma 和代码一起改，不留「回头再补」。</li>
+   <li><strong>跨组件的规则只走总控。</strong>某条对话发现一个影响全局的问题，报给总控，不自己动别人的组件。</li>
+   <li><strong>一个任务一个会话。</strong>做完就收，不在一条对话里越堆越长。</li>
+   <li><strong>AI 的记忆导出来，放进代码仓库。</strong>定过的规则、踩过的坑写成文件，换一条对话也能接上。</li>
+   <li><strong>发版走同一条路。</strong>开分支、合并、发布，谁也不跳步骤。</li>
+  </ul>
+
+  <h2>一张单子，走同一条路</h2>
+  <p>每条需求从进来到发版，都走同一条路。点一下每一步，看谁在做、做什么：</p>
+ </article>
+ <div class="demo" id="flDemo">
+  <div class="flw"><div class="chips" id="flChips"></div><div class="info" id="flInfo"></div><div class="nav"><button type="button" id="flPrev">← 上一步</button><button type="button" id="flNext">下一步 →</button></div></div>
+  <div class="cap">加了黑框的那一步是我。其余都是 AI。</div>
+ </div>
+ <article>
+  <p>表里的状态由 AI 回填：需求到哪了、Figma 到哪了、代码到哪了。我每天打开表，只看两样：有哪些在等我拍板，有哪些在等我验收。一百多条需求，就是这么一条条过完的。</p>
+
+  <h2>我只做一件事：拍板</h2>
+  <p>整条路上，我只站在一个位置：方案出来以后，决定用不用。用，就往下走；不用，打回去重出。</p>
+  <p>这不是偷懒。人的时间最贵，要留给最需要判断的地方。AI 能做的，就让 AI 做；需要负责的取舍，人来。</p>
+
   <h2>这套方法是从带人那里来的</h2>
-  <ul><li>带人：标准从「我做好」变成「大家都做好」，时间从画图变成对齐、评审、排期</li><li>带 AI 像带新人：给规范、给例子、给检查标准，说清楚要什么、不要什么</li><li>评审也一样：先讲目标和约束，反馈要具体；让 AI 先自查，评审时间留给判断</li></ul>
+  <ul>
+   <li><strong>带人：</strong>标准从「我做好」变成「大家都做好」，时间从画图变成对齐、评审、排期。带 AI 也是一样。</li>
+   <li><strong>带 AI 像带新人：</strong>给规范、给例子、给检查标准，说清楚要什么、不要什么，做完先让它自查。</li>
+   <li><strong>派单只写问题，不写方案：</strong>带人的时候就知道，把方案写死了，对方只会照抄；把问题说清楚，对方才会想。</li>
+   <li><strong>验收看产物，不问进度：</strong>「做到哪了」没有意义，打开看一眼才有意义。</li>
+  </ul>
+  <p>一张表管住需求、派单和交付，这件事带人的时候就在做（见「表格化思维」）。区别只是，以前表里填的是人名，现在填的是对话。</p>
+
   <h2>我踩过的坑</h2>
-  <ul><li class=tbd>待补</li></ul>
-  <h2 class="tbd">演示设想</h2>
-  <ul><li>动画演示：需求进表，派给不同的对话，交付、验收</li></ul>
+  <p class="tbd">待补：拆对话之前和之后，最明显的一次差别。</p>
  </article>
  <div class="pager"></div>
 </div></main>
 <script src="notes.js"></script>
+<script>
+(function(){
+ const S=[['需求进来','开发 · 设计同事 · 走查','需求从三个方向来：开发发现组件缺功能，设计同事要新变体，走查发现不一致。'],
+ ['录单进表','AI · 录单台','查重、合并、建记录。同一个问题三个人提了三遍，合成一条。'],
+ ['写派单','AI · 总控','只写问题，不写方案。说清楚哪个组件、哪个端、要解决什么。'],
+ ['出方案','AI · 组件对话','对应的组件对话出方案，并且带一个推荐，不让人在一堆选项里挑。'],
+ ['拍板','我','用，就往下走；不用，打回去重出。整条路上我只站这一个位置。'],
+ ['双端开发','AI · 组件对话','Figma、代码、Storybook 三样一起改，不留「回头再补」。'],
+ ['写回报单','AI · 组件对话','做完了写一张回报单，等我拍板的放在最前面。'],
+ ['总控验收','AI · 总控','看产物，不问进度。对照派单逐条检查。'],
+ ['发版','AI · 工程','走同一条发版流程，表里的状态自动变成「已完成」。']];
+ let i=0;const C=document.getElementById('flChips'),I=document.getElementById('flInfo');
+ C.innerHTML=S.map((s,k)=>`<button type="button" class="chip${k===4?' me':''}" data-i="${k}">${s[0]}</button>`).join('');
+ function draw(){C.querySelectorAll('.chip').forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});I.innerHTML=`<div class="who">第 ${i+1} 步 · ${S[i][1]}</div><b>${S[i][0]}</b><p>${S[i][2]}</p>`}
+ C.onclick=e=>{const b=e.target.closest('.chip');if(b){i=+b.dataset.i;draw()}};
+ document.getElementById('flPrev').onclick=()=>{i=(i+S.length-1)%S.length;draw()};
+ document.getElementById('flNext').onclick=()=>{i=(i+1)%S.length;draw()};draw();
+})();
+</script>
 </body>
 </html>

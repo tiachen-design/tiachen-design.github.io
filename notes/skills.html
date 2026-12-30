@@ -2,33 +2,110 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skill：把设计系统教给 AI · Tia 的笔记</title>
-<meta name="description" content="两种 skill：一种帮你搭设计系统，一种让 AI 按设计系统画界面">
+<title>给 AI 一本员工手册 · Tia 的笔记</title>
+<meta name="description" content="也就是 Skill：把设计系统的规矩，写成 AI 照着干活的说明">
 <link rel="stylesheet" href="notes.css">
+<style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
+article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
+article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{font-weight:600;color:var(--ink);font-size:13.5px;background:#FAFAFA}
+article td{color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
+.skd .cmp{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.skd .col{padding:18px 20px}
+.skd .col+.col{border-left:1px solid #F2F2F3}
+.skd .col h5{margin:0 0 10px;font-size:12px;color:var(--ink4);font-weight:500;letter-spacing:.04em}
+.skd .mock{border-radius:14px;padding:18px;background:#fff;box-shadow:0 0 0 1px #ECECEE inset}
+.skd .mock b{display:block;font-size:15px;margin-bottom:6px}
+.skd .mock p{margin:0 0 12px;font-size:12.5px;color:var(--ink3);line-height:1.6}
+.skd .in{border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ink4);margin-bottom:12px}
+.skd .bt{display:inline-block;font-size:12.5px;padding:7px 16px;color:#fff}
+.skd ul{margin:12px 0 0 18px;padding:0;font-size:12.5px;line-height:1.8;color:var(--ink2)}
+.skd li.x{color:#A8432F}
+@media(max-width:700px){.skd .cmp{grid-template-columns:1fr}.skd .col+.col{border-left:0;border-top:1px solid #F2F2F3}}</style>
 </head>
 <body data-page="skills">
 <main><div class="wrap">
  <div class="hero">
-  <div class="no">AI 设计系统工作流</div>
-  <h1>Skill：把设计系统教给 AI</h1>
-  <p>两种 skill：一种帮你搭设计系统，一种让 AI 按设计系统画界面<span class="draft">框架</span></p>
+  <div class="no"></div>
+  <h1>给 AI 一本员工手册</h1>
+  <p>也就是 Skill：把设计系统的规矩，写成 AI 照着干活的说明</p>
  </div>
- <article class="outline">
-  <h2>skill 是什么</h2>
-  <ul><li>一份 AI 照着干活的说明书：什么时候用、去哪查、怎么做、做完怎么自查</li><li>和「规范文档」那篇的分工：那篇讲设计系统本身怎么写成 AI 能读的样子，这篇讲怎么打包成 AI 能照着干活的说明</li></ul>
-  <h2>第一种：搭设计系统的 skill</h2>
-  <ul><li>让 AI 帮着搭组件、变量和文档：命名规则、变体怎么拆、Token 怎么绑</li><li>搭完顺手生成说明和 Storybook，改动记进追踪表</li></ul>
-  <h2>第二种：用设计系统画界面的 skill</h2>
-  <ul><li>让 AI 按组件库出稿：先查有没有现成组件，再拼页面，不自己画</li><li>写清楚组件和变量怎么查、整页框架怎么用、亮暗两版怎么切</li></ul>
-  <h2>一份好 skill 里有什么</h2>
-  <ul><li>触发描述：什么情况该用它，什么情况不该用</li><li>常用的组件、变量和页面框架</li><li>一段自查扫描：颜色、字体有没有写死，组件有没有用错</li><li>一份踩坑清单：每踩一次坑就补一条</li></ul>
-  <h2>skill 怎么维护</h2>
-  <ul><li>组件库一改，skill 跟着改；两者记在同一张追踪表里</li><li class=tbd>待补：你维护 skill 的节奏</li></ul>
-  <h2 class="tbd">演示设想</h2>
-  <ul><li>同一句需求，有 skill 和没 skill 出来的稿子并排对比</li></ul>
+ <article>
+  <p>新同事很聪明，但第一天不知道你们的规矩：按钮用哪个、颜色叫什么、报错怎么提示。每次都口头交代一遍不现实，所以公司会给新人一本员工手册。</p>
+  <p>给 AI 的员工手册，就是 Skill：一份它照着干活的说明，写清楚什么时候用、去哪查、怎么做、做完怎么自查。</p>
+
+  <h2>手册放在哪一层</h2>
+  <p>把整件事分三层看，会清楚很多：</p>
+  <ul>
+   <li><strong>底座是资产：</strong>Token、Figma 组件库、代码组件库。这是材料。</li>
+   <li><strong>中间是手册：</strong>告诉 AI 这些材料在哪、怎么取、怎么用、用错了怎么发现。</li>
+   <li><strong>上层是产出：</strong>可交互的 HTML Demo、Figma 设计稿、组件代码。</li>
+  </ul>
+  <p>没有底座，手册是空话；没有手册，资产放在那里，AI 也不会用。</p>
+
+  <h2>同一个需求，有手册和没手册</h2>
+  <p>比如说一句「做一个登录弹窗」：</p>
+ </article>
+ <div class="demo skd" id="skDemo">
+  <div class="bar"><span class="seg" id="skSeg"><button class="on" data-v="both">对比看</button><button data-v="no">没有手册</button><button data-v="yes">有手册</button></span></div>
+  <div class="cmp" id="skCmp">
+   <div class="col" data-k="no"><h5>没有手册</h5>
+    <div class="mock" style="border-radius:6px"><b>欢迎回来</b><p>请输入账号密码登录</p><div class="in" style="background:#F7F7F7;border:1px solid #DDD">邮箱</div><span class="bt" style="background:#22B35E;border-radius:4px">立即登录</span></div>
+    <ul><li class="x">颜色写死，是它觉得好看的一个绿</li><li class="x">按钮、输入框是自己画的，长得像但不是组件</li><li class="x">圆角、间距随手给，和别的页面对不上</li><li class="x">没有报错和加载状态</li></ul></div>
+   <div class="col" data-k="yes"><h5>有手册</h5>
+    <div class="mock"><b>欢迎回来</b><p>请输入账号密码登录</p><div class="in" style="background:#F4F4F5">邮箱</div><span class="bt" style="background:#1F2328;border-radius:999px">登录</span></div>
+    <ul><li>按钮、输入框调用组件库，属性按规范填</li><li>颜色、圆角、间距只用 Token</li><li>弹窗用页面模板里的标准弹窗</li><li>交付前自查：报错、加载、禁用状态都在</li></ul></div>
+  </div>
+  <div class="cap">差别不在 AI 聪不聪明，在它知不知道规矩。</div>
+ </div>
+ <article>
+  <h2>两种手册</h2>
+  <ul>
+   <li><strong>搭设计系统的手册。</strong>帮着搭组件、变量和文档：命名规则怎么定，变体怎么拆，Token 怎么绑。搭完顺手生成 Storybook，改动记进追踪表。</li>
+   <li><strong>用设计系统干活的手册。</strong>按组件库出东西，又可以分两本：一本出 HTML 页面和 Demo，一本在 Figma 里画稿。产出不一样，规矩和检查方式也不一样。</li>
+  </ul>
+  <p>同一家公司如果有两个品牌、两套组件库，就是两本手册，各管各的，不要混在一本里。</p>
+
+  <h2>一本手册里写什么</h2>
+  <p>以出页面的那本为例，大概是这几块：</p>
+  <table>
+   <tr><th>部分</th><th>写什么</th></tr>
+   <tr><td>资产清单</td><td>有哪些组件、变量、图标，各自叫什么</td></tr>
+   <tr><td>怎么取</td><td>组件从哪取，用脚本还是查表</td></tr>
+   <tr><td>样式怎么写</td><td>只用 Token，不写裸值</td></tr>
+   <tr><td>先选骨架</td><td>先挑一个页面模板，再往里放组件</td></tr>
+   <tr><td>交付前自查</td><td>一份检查清单：状态齐不齐、有没有写死的值</td></tr>
+   <tr><td>原则</td><td>不编变量名，不编组件名，找不到就报出来</td></tr>
+  </table>
+  <p>在 Figma 里画稿的那本，顺序更像一份操作步骤：</p>
+  <ol class="steps">
+   <li>底线：能用组件的地方都用组件，能用变量的地方都用变量。</li>
+   <li>动手前确认条件：哪个文件、哪个组件库、亮色还是暗色。</li>
+   <li>先搭整页骨架，再逐个放组件。</li>
+   <li>调整样式和状态。</li>
+   <li>摆好画布，做一遍自查。</li>
+   <li>组件库更新时，手册跟着更新。</li>
+  </ol>
+
+  <h2>触发描述：什么时候该翻这本手册</h2>
+  <p>手册开头要有一句话，说清楚什么情况下用它、什么情况下不用。比如「画这个品牌的页面时用；另一个品牌的页面不用，用另一本」。这句话写不清楚，AI 要么该用的时候没用，要么不该用的时候硬用。</p>
+
+  <h2>手册怎么维护</h2>
+  <ul>
+   <li><strong>版本跟着组件库走。</strong>组件库升了版本，手册里的组件清单和用法跟着改。</li>
+   <li><strong>每踩一次坑，补一条。</strong>手册最后有一份「已知的坑」，AI 犯过的错、组件库里的怪脾气，都记在这里。</li>
+   <li><strong>和组件需求记在同一张表。</strong>手册要改，也是一条需求。</li>
+  </ul>
+  <p class="tbd">待补：你写手册时最常补的是哪类坑。</p>
  </article>
  <div class="pager"></div>
 </div></main>
 <script src="notes.js"></script>
+<script>
+(function(){const seg=document.getElementById('skSeg');seg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#skCmp .col').forEach(c=>c.style.display=(v==='both'||c.dataset.k===v)?'':'none');document.getElementById('skCmp').style.gridTemplateColumns=v==='both'?'':'1fr'}})();
+</script>
 </body>
 </html>

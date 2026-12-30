@@ -3,32 +3,88 @@
 <head>
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>从设计到代码 · Tia 的笔记</title>
-<meta name="description" content="前端组件库原来是前端做的，现在设计也能做">
+<meta name="description" content="设计和代码同源，组件库可以由设计来做">
 <link rel="stylesheet" href="notes.css">
+<style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
+article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
+article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{font-weight:600;color:var(--ink);font-size:13.5px;background:#FAFAFA}
+article td{color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
+.mp .grid{display:grid;grid-template-columns:1fr 1fr}
+.mp .pn{padding:18px 20px}
+.mp .pn+.pn{border-left:1px solid #F2F2F3}
+.mp h5{margin:0 0 10px;font-size:12px;color:var(--ink4);font-weight:500;letter-spacing:.04em}
+.mp .prev{display:flex;justify-content:center;align-items:center;height:70px;margin-bottom:12px;background:#FAFAFA;border-radius:12px}
+.mp .btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;border-radius:999px;padding:8px 18px;transition:all .2s}
+.mp .kv{font-size:12.5px;line-height:2;color:var(--ink2)}
+.mp .kv code{font-family:"SF Mono",Menlo,monospace;font-size:12px;color:var(--ink)}
+.mp pre{margin:0;font-family:"SF Mono",Menlo,monospace;font-size:12px;line-height:1.8;color:var(--ink);background:#FAFAFA;border-radius:12px;padding:12px 14px;white-space:pre-wrap}
+@media(max-width:700px){.mp .grid{grid-template-columns:1fr}.mp .pn+.pn{border-left:0;border-top:1px solid #F2F2F3}}</style>
 </head>
 <body data-page="design-to-code">
 <main><div class="wrap">
  <div class="hero">
-  <div class="no">AI 设计系统工作流</div>
+  <div class="no"></div>
   <h1>从设计到代码</h1>
-  <p>前端组件库原来是前端做的，现在设计也能做<span class="draft">框架</span></p>
+  <p>设计和代码同源，组件库可以由设计来做</p>
  </div>
- <article class="outline">
+ <article>
+  <p>带新同事的最后一步，是让他直接交付成品。对设计系统来说，成品就是代码。</p>
+
   <h2>原来的分工</h2>
-  <ul><li>设计出稿和规范，前端照着写组件库，中间隔着一轮还原和走查</li><li>设计稿和代码总有出入，常常两边各一套</li></ul>
-  <h2>现在设计可以直接做组件库</h2>
-  <ul><li>设计按同一套 Token 和组件，借助 AI 写出组件代码</li><li>Storybook 跟着组件生成，开发直接拿去用</li></ul>
-  <h2>设计稿、Demo、代码三者的关系</h2>
-  <ul><li>设计稿看样子，Demo 看流程，组件代码直接上线</li></ul>
-  <h2>多了什么责任</h2>
-  <ul><li>少了一轮还原，多了一份对代码质量的责任：命名、属性、边界情况</li><li class=tbd>待补：你写组件代码时最在意的几件事</li></ul>
+  <p>以前的链路是这样的：设计出稿和规范，前端照着写组件库，中间隔着一轮还原，再隔着一轮走查。设计稿和代码总有出入，常常一个组件两边各一套，改了这边忘了那边。</p>
+  <p>那堵墙不是谁不负责，是两边说的不是一种话。</p>
+
+  <h2>同源：一套 Token，两边同名</h2>
+  <p>墙变薄的第一步，是两边用同一本词典：设计稿里的颜色、字体、圆角、间距、阴影，都能在代码里找到同名变量（见「Token」）。名字一样，才谈得上同步。</p>
+
+  <h2>组件库，可以由设计来做</h2>
+  <p>前端组件库，以前一定是前端的活。现在，设计按同一套 Token 和组件规则，借助 AI 写出组件代码，再让 Storybook 跟着组件自动生成文档。开发拿到的不是一张设计稿，而是一个可以直接装进项目的组件库。</p>
+  <p>Figma 里改了一个变体，代码里同一个组件跟着改，Storybook 里马上能看到。三样东西是同一件事的三个样子。</p>
+
+  <h2>Figma 变体和代码属性，一一对上</h2>
+  <p>选一个按钮，看它在 Figma 里的变体和代码里的属性怎么对应：</p>
+ </article>
+ <div class="demo mp" id="mpDemo">
+  <div class="bar"><span class="seg" id="mpType"><button class="on" data-v="primary">主要</button><button data-v="secondary">次要</button><button data-v="text">文字</button><button data-v="danger">危险</button></span><span class="seg" id="mpState"><button class="on" data-v="default">默认</button><button data-v="disabled">禁用</button><button data-v="loading">加载</button></span></div>
+  <div class="grid"><div class="pn"><h5>Figma 里的变体</h5><div class="prev"><span class="btn" id="mpBtn">提交</span></div><div class="kv" id="mpKv"></div></div><div class="pn"><h5>代码里的属性</h5><pre id="mpCode"></pre></div></div>
+  <div class="cap">Figma 里叫「类型」，代码里就是 type；Figma 里有「加载」，代码里就有 loading。</div>
+ </div>
+ <article>
+  <h2>设计稿、Demo、代码</h2>
+  <table>
+   <tr><th></th><th>适合做什么</th></tr>
+   <tr><td>设计稿</td><td>探索方案、平铺所有页面和状态、存档</td></tr>
+   <tr><td>HTML Demo</td><td>把流程串起来、切换不同角色、直接交付给产品和开发看</td></tr>
+   <tr><td>组件代码</td><td>直接上线</td></tr>
+  </table>
+  <p>三样东西用的是同一套组件，所以可以随时互相转：先用 Demo 把流程跑通，再在 Figma 里平铺存档；或者反过来。</p>
+
+  <h2>多了一份责任</h2>
+  <p>设计直接交付组件代码，少了一轮还原，也多了一份对代码质量的责任：属性怎么命名，默认值是什么，边界情况怎么处理，长文案会不会把布局撑坏。以前这些是前端操心的，现在设计也要操心。</p>
+  <p class="tbd">待补：你写组件代码时最在意的几件事。</p>
+
   <h2>往回看</h2>
-  <ul><li>早几年做过设计稿转码，当时的思路和今天有什么不同，见后记「那些闪闪发光的日子」</li></ul>
-  <h2 class="tbd">演示设想</h2>
-  <ul><li>一个按钮：从 Figma 变体到代码属性，一一对上</li></ul>
+  <p>早几年也做过设计稿转代码：设计稿直接转成用组件写的代码。放在当时效果算不错，但规则是写死的，只认标准情况，稍微特殊一点就转不对。</p>
+  <p>现在的思路反过来了：不是从设计稿去猜代码，而是设计稿和代码本来就是同一套组件拼出来的，AI 照着组件库直接写。当年拼了命想拆的墙，现在是从地基开始就没砌（那几年的事，见后记「那些闪闪发光的日子」）。</p>
  </article>
  <div class="pager"></div>
 </div></main>
 <script src="notes.js"></script>
+<script>
+(function(){
+ const T={primary:['主要','#1F2328','#fff'],secondary:['次要','#F2F2F3','#1F2328'],text:['文字','transparent','#1F2328'],danger:['危险','#D6453D','#fff']};
+ const ST={default:'默认',disabled:'禁用',loading:'加载'};let t='primary',s='default';
+ function draw(){const b=document.getElementById('mpBtn'),c=T[t];b.style.background=c[1];b.style.color=c[2];b.style.opacity=s==='disabled'?.4:1;b.innerHTML=(s==='loading'?'<span style="display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent"></span>':'')+'提交';
+  document.getElementById('mpKv').innerHTML=`类型 = <code>${c[0]}</code><br>尺寸 = <code>中</code><br>状态 = <code>${ST[s]}</code>`;
+  document.getElementById('mpCode').textContent=`<Button\n  type="${t}"\n  size="medium"${s==='disabled'?'\n  disabled':''}${s==='loading'?'\n  loading':''}\n>\n  提交\n</Button>`;
+  document.querySelectorAll('#mpType button').forEach(x=>x.classList.toggle('on',x.dataset.v===t));document.querySelectorAll('#mpState button').forEach(x=>x.classList.toggle('on',x.dataset.v===s))}
+ document.getElementById('mpType').onclick=e=>{const b=e.target.closest('button');if(b){t=b.dataset.v;draw()}};
+ document.getElementById('mpState').onclick=e=>{const b=e.target.closest('button');if(b){s=b.dataset.v;draw()}};draw();
+})();
+</script>
 </body>
 </html>

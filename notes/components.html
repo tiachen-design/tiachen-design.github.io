@@ -5,24 +5,75 @@
 <title>组件与变体 · Tia 的笔记</title>
 <meta name="description" content="变体做多了会爆炸，做少了不够用，中间那条线很窄">
 <link rel="stylesheet" href="notes.css">
+<style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
+article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
+article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{font-weight:600;color:var(--ink);font-size:13.5px;background:#FAFAFA}
+article td{color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
+</style>
 </head>
 <body data-page="components">
 <main><div class="wrap">
  <div class="hero">
-  <div class="no">设计系统的基础概念</div>
+  <div class="no"></div>
   <h1>组件与变体</h1>
-  <p>变体做多了会爆炸，做少了不够用，中间那条线很窄<span class="draft">框架</span></p>
+  <p>变体做多了会爆炸，做少了不够用，中间那条线很窄</p>
  </div>
- <article class="outline">
-  <h2>原来是什么</h2>
-  <ul><li>变体的几个维度：类型、尺寸、状态，怎么组合而不越做越多</li><li>哪些做成变体，哪些做成属性</li><li>什么时候新增组件，什么时候用现有组件拼</li></ul>
+ <article>
+  <p>组件是可以反复使用的一块界面，加上它的规则。只有样子没有规则，就是一页好看的图；只有规则没有样子，就是一份没人看的文档。</p>
+
+  <h2>Figma 里：每个组件三部分</h2>
+  <p>以按钮为例，一个组件在 Figma 里拆成三块，各给各的人看：</p>
+  <table>
+   <tr><th>部分</th><th>给谁</th><th>放什么</th></tr>
+   <tr><td>拿来就用</td><td>画页面的设计师</td><td>最常见的几种用法，比如单个按钮、底部按钮组，直接拖进稿子</td></tr>
+   <tr><td>使用规范</td><td>所有人，包括 AI</td><td>类型、尺寸、状态、图标、宽度，各自什么时候用</td></tr>
+   <tr><td>全部变体</td><td>维护组件的人</td><td>所有组合列全，检查有没有漏、有没有不一致</td></tr>
+  </table>
+  <p>以前常见的做法是只放「全部变体」，一大片铺开，画稿的人每次都要从里面挑。拆开之后，用的人只看第一块，查的人看第二块，改的人看第三块。</p>
+
+  <h2>变体：维度要拆对</h2>
+  <ul>
+   <li><strong>先列维度。</strong>按钮大概是类型（主要、次要、文字、危险）、尺寸（大中小）、状态（默认、悬停、按下、禁用、加载）。维度之间是相乘的，所以每多一个维度都要想清楚。</li>
+   <li><strong>什么做变体，什么做属性。</strong>文字内容、要不要图标，这种开关做成属性，不做成变体。否则「带图标的大号主要禁用按钮」这样的组合会无穷无尽。</li>
+   <li><strong>状态只列真会出现的。</strong>移动端没有悬停，就不要画悬停。</li>
+  </ul>
+
+  <h2>分类：按用途分</h2>
+  <p>组件多了以后，怎么分类本身就是一件事。按用途分最不容易打架：</p>
+  <ul>
+   <li>通用：按钮、图标、标签、分割线</li>
+   <li>导航：顶部导航、侧边菜单、标签页、步骤条、分页</li>
+   <li>数据录入：输入框、选择器、单选多选、开关、上传</li>
+   <li>数据展示：表格、卡片、列表、描述列表、空状态</li>
+   <li>反馈：弹窗、抽屉、提示条、轻提示、加载</li>
+   <li>页面级：整页框架、页面模板</li>
+  </ul>
+  <p>检查分类好不好，就用「结构化思维」里那两个问题：有没有一个组件能放进两类？有没有一个组件哪类都放不进？</p>
+
+  <h2>页面框架：先有骨架，再放零件</h2>
+  <p>只有零件还不够。顶部导航、侧边菜单、内容区怎么摆，日常管理页和长流程页分别长什么样，这些也要做成框架。拼页面的时候先拼骨架，再往里放组件，页面和页面之间才长得像一家人。</p>
+
+  <h2>代码里：同一套组件</h2>
+  <ul>
+   <li>代码组件的属性，和 Figma 里的变体一一对应：Figma 里叫「类型」，代码里就是 type；Figma 里有「加载」状态，代码里就有 loading。</li>
+   <li>Storybook 是代码这一侧的文档，可以切明暗主题、切语言，直接看真实组件的样子。</li>
+   <li>两边任何一边改了，另一边要跟着改，记在同一张追踪表里（见「走查与维护」）。</li>
+  </ul>
+
   <h2>在 AI 下怎么做</h2>
-  <ul><li>组件属性就是一份 API：名字写清楚，设计、开发和 AI 都能直接用</li><li>设计组件和代码组件一一对应，同一个名字、同一套属性，交接时不用翻译</li><li>默认值和边界情况写明，AI 才不会自己发挥</li></ul>
-  <h2 class="tbd">演示设想</h2>
-  <ul><li>一个变体开关矩阵：切换类型、尺寸、状态，看组件怎么变</li></ul>
+  <ul>
+   <li><strong>属性名就是接口。</strong>AI 调组件的时候，读的是属性名和取值。起得清楚，它就用得对。</li>
+   <li><strong>使用规范写成它能读的样子。</strong>「主要按钮一个页面只放一个」比「主要按钮要克制」好用得多。</li>
+   <li><strong>拼页面先查有没有现成的。</strong>让 AI 先在组件库里找，找不到再报出来，不要自己画一个长得像的。</li>
+  </ul>
  </article>
  <div class="pager"></div>
 </div></main>
 <script src="notes.js"></script>
+
 </body>
 </html>
