@@ -5,32 +5,92 @@
 <title>会议纪要这件小事 · Tia 的笔记</title>
 <meta name="description" content="AI 记得全，人要抓得准">
 <link rel="stylesheet" href="notes.css">
+<style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
+article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
+article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{font-weight:600;color:var(--ink);font-size:13.5px;background:#FAFAFA}
+article td{color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
+.mnd .pane{padding:18px 22px;font-size:13.5px;line-height:1.85;color:var(--ink2);min-height:230px}
+.mnd .pane h6{margin:12px 0 4px;font-size:12.5px;color:var(--ink);font-weight:600}
+.mnd .pane h6:first-child{margin-top:0}
+.mnd .pane table{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0}
+.mnd .pane td,.mnd .pane th{text-align:left;padding:5px 8px;border-bottom:1px solid #F2F2F3}
+.mnd .pane th{color:var(--ink4);font-weight:500;font-size:11.5px}
+.mnd .raw{color:var(--ink3)}
+.mnd .raw em{font-style:normal;color:var(--ink4)}
+.prompt{background:#F4F4F5;border-radius:14px;padding:16px 18px;font-size:13.5px;line-height:1.85;color:var(--ink2);white-space:pre-wrap;font-family:inherit;margin:12px 0 24px}</style>
 </head>
 <body data-page="meeting-notes">
 <main><div class="wrap">
  <div class="hero">
-  <div class="no">番外：身边的小事</div>
+  <div class="no"></div>
   <h1>会议纪要这件小事</h1>
   <p>AI 记得全，人要抓得准</p>
  </div>
- <article class="outline">
-  <h2>起因</h2>
-  <ul><li>第一份工作写纪要，第一版太粗，第二版连「嗯」「啊」都写了进去</li><li>这个脚趾扣地的故事，见后记「那些脚趾扣地的时刻」</li></ul>
+ <article>
+  <p>会议纪要是一件很小的事。小到很少有人专门教，大家都是写着写着，自己摸出来的。</p>
+  <p>我第一份工作写纪要，第一版太粗，第二版连「嗯」「啊」都写了进去。这个脚趾扣地的故事，放在后记「那些脚趾扣地的时刻」里。这篇讲后来摸出来的写法。</p>
+
   <h2>纪要是写给谁的</h2>
-  <ul><li>不是会议录音，是写给没来的人，和三天后的自己</li><li>读的人只关心三件事：定了什么、谁去做、什么时候做完</li></ul>
-  <h2>三种思维怎么用在纪要上</h2>
-  <ul><li>结构化：结论先行，先写决定，再写理由和讨论</li><li>不重不漏：议题分组，讨论过但没结论的单独列出来</li><li>表格化：待办写成「事项、负责人、截止时间」三列</li><li>可视化：讨论很绕的时候，画一张关系图或流程图，比十段文字清楚</li></ul>
+  <p>纪要不是会议录音。它写给两种人：没来开会的人，和三天后的自己。</p>
+  <p>这两种人只关心三件事：<strong>定了什么、谁去做、什么时候做完。</strong>其他的，都是为这三件事服务的。</p>
+
+  <h2>同一个会，三种纪要</h2>
+  <p>比如一个十五分钟的小会，讨论组件库下个月先做什么。切换看三种写法：</p>
+ </article>
+ <div class="demo mnd" id="mnDemo">
+  <div class="bar"><span class="seg" id="mnSeg"><button data-v="raw">逐字稿</button><button data-v="rough">太粗</button><button class="on" data-v="good">按骨架写</button></span></div>
+  <div class="pane" id="mnPane"></div>
+  <div class="cap" id="mnCap"></div>
+ </div>
+ <article>
+  <h2>三种思维，用在纪要上</h2>
+  <ul>
+   <li><strong>结构化：</strong>结论先行。先写决定，再写理由和讨论。读的人看第一段就知道这个会定了什么。</li>
+   <li><strong>不重不漏：</strong>议题分组。讨论过但没有结论的，单独列出来，不要混在结论里，也不要悄悄丢掉。</li>
+   <li><strong>表格化：</strong>待办写成「事项、负责人、截止时间」三列。没有负责人的待办，等于没有待办。</li>
+   <li><strong>可视化：</strong>讨论很绕的时候，画一张关系图或流程图，比十段文字清楚。</li>
+  </ul>
+
   <h2>一份纪要的骨架</h2>
-  <ul><li>会议目的：一句话</li><li>结论：编号列出</li><li class=tbd>待办：一张表</li><li class=tbd>待定：还没结论的事</li><li>附：关键讨论（可选）</li></ul>
+  <ol class="steps">
+   <li>会议目的：一句话。</li>
+   <li>结论：编号列出，每条一句话。</li>
+   <li>待办：一张表，事项、负责人、截止时间。</li>
+   <li>待定：还没有结论的事，下次谁来推。</li>
+   <li>附：关键讨论（可选）。只记影响决定的那几句。</li>
+  </ol>
+
   <h2>AI 记得全，人要抓得准</h2>
-  <ul><li>AI 能把每句话都记下来，也能总结，但它不知道这个会真正要定的是什么</li><li>不告诉它重点，它的总结往往面面俱到，又很啰嗦</li><li>人的价值在边听边判断：哪句是决定，哪句是情绪，哪件事没人认领</li><li>顺手的做法：AI 先出全文和初稿，人按骨架改成三分钟能读完的版本</li></ul>
+  <p>现在开会，AI 能把每句话都记下来，也能总结。但它不知道这个会真正要定的是什么。不告诉它重点，它的总结往往面面俱到，又很啰嗦，读起来像一份更整齐的逐字稿。</p>
+  <p>人的价值在边听边判断：哪句是决定，哪句只是情绪，哪件事说完了却没人认领。</p>
+  <p>顺手的做法是分工：AI 先出全文和初稿，人按骨架改成三分钟能读完的版本。</p>
+
   <h2>拿走就能用</h2>
-  <ul><li>一份纪要模板、一段给 AI 的纪要提示词（待做）</li></ul>
-  <h2 class="tbd">待补</h2>
-  <ul><li class=tbd>待补：后来写得最满意的一份纪要长什么样</li></ul>
+  <p>一段给 AI 的纪要提示词，开完会把逐字稿一起贴给它：</p>
+  <div class="prompt">下面是一次会议的逐字稿。请按这个结构整理成纪要，三分钟能读完：
+1. 会议目的：一句话
+2. 结论：编号列出，每条一句话，只写已经定下来的
+3. 待办：表格，三列「事项 / 负责人 / 截止时间」，没说负责人的标「待认领」
+4. 待定：讨论过但没有结论的事
+5. 关键讨论：只保留影响决定的发言，每条不超过两句
+不要写寒暄、口头禅和重复的话。不确定的地方标出来，不要自己补。</div>
+  <p class="tbd">待补：后来写得最满意的一份纪要长什么样。</p>
  </article>
  <div class="pager"></div>
 </div></main>
 <script src="notes.js"></script>
+<script>
+(function(){
+ const V={raw:['<div class="raw">A：嗯，那个，我们今天主要是想聊一下，就是下个月组件库先做什么，嗯。<br>B：我觉得表格吧，<em>（停顿）</em>反馈最多的就是表格，固定列那个。<br>A：啊对，表格确实。那暗色模式呢？<br>C：暗色我觉得可以再等等，嗯，现在页面还在写死颜色，先上扫描比较好……<br>B：对对对，那扫描谁来弄？<br>A：嗯……这个我们再看吧。<br><em>（之后十分钟略）</em></div>','什么都记下了，但读的人要自己从里面找结论。'],
+  rough:['<div>讨论了下个月组件库的计划，大家觉得表格比较重要，暗色模式再看看，还聊了扫描的事。</div>','太粗：定了没有？谁去做？什么时候？都不知道。'],
+  good:['<h6>会议目的</h6><div>定下个月组件库先做什么。</div><h6>结论</h6><div>1. 下个月先做表格固定列。<br>2. 暗色模式往后放，先上写死颜色的扫描。</div><h6>待办</h6><table><tr><th>事项</th><th>负责人</th><th>截止</th></tr><tr><td>表格固定列方案</td><td>B</td><td>下周三</td></tr><tr><td>颜色扫描脚本</td><td>待认领</td><td>下周五</td></tr></table><h6>待定</h6><div>暗色模式什么时候启动，下次会再定。</div>','按骨架写：定了什么、谁去做、什么时候，一眼看完。']};
+ function draw(v){document.getElementById('mnPane').innerHTML=V[v][0];document.getElementById('mnCap').textContent=V[v][1];document.querySelectorAll('#mnSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+ document.getElementById('mnSeg').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};draw('good');
+})();
+</script>
 </body>
 </html>
