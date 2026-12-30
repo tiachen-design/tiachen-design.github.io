@@ -11,15 +11,27 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
  if(!document.getElementById('ti-css')){const l=document.createElement('link');l.id='ti-css';l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css';document.head.appendChild(l)}
  const flat=[];N.parts.forEach(p=>p.items.forEach(i=>flat.push([...i,p])));
  const cur=flat.find(i=>i[1]===here);
+ // 正式站只公开这几页，其余显示「还在写」；测试版和本地预览照常显示草稿
+ const PUB=['','prologue','structured-thinking'];
+ const DRAFT=/\/staging\//.test(location.pathname)||/^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
+ const isPub=s=>PUB.includes(s);
+ // 统计：填上 GoatCounter 的站点代码后生效（只在正式站计数）
+ const GC='';
+ const count=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(e){}};
+ if(GC&&!DRAFT){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;document.body.appendChild(g)}
  const hero=document.querySelector('.hero');if(hero&&!hero.querySelector('.mesh')){const m=document.createElement('div');m.className='mesh';m.setAttribute('aria-hidden','true');m.innerHTML=[1,2,3,4,5,6,7].map(n=>`<div class="blob b${n}"></div>`).join('');hero.prepend(m)}
  const sw=`<a class="lang" href="${other}" title="${L.swT}" lang="${EN?'zh':'en'}">${L.sw}</a>`;
  const side=document.createElement('nav');side.className='side';
  let h=`<div class="top"><a class="home" href="./"><b class="mk" aria-hidden="true"></b>${L.name}</a>${sw}</div>`;
  N.parts.forEach(p=>{const c=C[p.k]||C['序'];const solo=p.items.length===1&&(p.items[0][2]===p.t||p.items[0][5]===p.t);
   h+=`<div class="grp">${solo?'':`<div class="gl">${p.t}</div>`}`;
-  p.items.forEach(i=>{h+=`<a class="it${i[1]===here?' on':''}${i[4]?' ok':''}" href="${i[1]}.html"><i class="ti ti-${IC[i[1]]||'file'}" aria-hidden="true"></i><span>${i[5]||i[2]}</span></a>`});
+  p.items.forEach(i=>{h+=`<a class="it${i[1]===here?' on':''}${(DRAFT?i[4]:isPub(i[1]))?' ok':''}" href="${i[1]}.html"><i class="ti ti-${IC[i[1]]||'file'}" aria-hidden="true"></i><span>${i[5]||i[2]}</span></a>`});
   h+='</div>'});
  side.innerHTML=h;document.body.prepend(side);
+ // 点侧栏跳页后，侧栏停在原来的位置，不跳回顶部
+ try{const y=sessionStorage.getItem('notes-side-y');if(y!==null)side.scrollTop=+y;
+  const on=side.querySelector('a.it.on');if(on){const r=on.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top||r.bottom>sr.bottom)on.scrollIntoView({block:'center'})}}catch(e){}
+ side.addEventListener('click',e=>{if(e.target.closest('a'))try{sessionStorage.setItem('notes-side-y',side.scrollTop)}catch(e){}});
  const mb=document.createElement('div');mb.className='mbar';mb.innerHTML=`<a class="home" href="./">${L.name}</a><span class="r">${sw}<button type="button">${L.toc}</button></span>`;
  document.querySelector('main').before(mb);
  mb.querySelector('button').onclick=()=>document.body.classList.toggle('open');
@@ -27,5 +39,20 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
  const idx=flat.findIndex(i=>i[1]===here), pg=document.querySelector('.pager');
  if(pg&&idx>-1){const pv=flat[idx-1],nx=flat[idx+1];
   pg.innerHTML=(pv?`<a href="${pv[1]}.html">${L.prev}<b>${pv[2]}</b></a>`:`<a href="./">${L.start}<b>Hello</b></a>`)+(nx?`<a href="${nx[1]}.html" style="text-align:right">${L.next}<b>${nx[2]}</b></a>`:'<span></span>')}
+ const wrap=document.querySelector('main .wrap');
+ if(wrap&&here&&!isPub(here)){
+  if(!DRAFT){
+   [...wrap.children].forEach(el=>{if(!el.classList.contains('hero')&&!el.classList.contains('pager'))el.style.display='none'});
+   const key='notes-cg-'+here; let done=false;try{done=!!localStorage.getItem(key)}catch(e){}
+   const T=EN?{h:'Still writing this one',p:'The outline is there and I’m filling it in. Want to read it sooner? Give me a nudge and I’ll move it up.',b:'Nudge me',ok:'Nudged. Thanks!'}:{h:'这篇还在写',p:'框架搭好了，正在慢慢填。想先看这篇的话，催一下，我会优先写。',b:'催更',ok:'收到，谢谢催更'};
+   const em=document.createElement('div');em.className='empty';
+   em.innerHTML=`<i class="ti ti-pencil" aria-hidden="true"></i><b>${T.h}</b><p>${T.p}</p><button type="button"${done?' disabled':''}>${done?T.ok:T.b}</button>`;
+   wrap.querySelector('.hero').after(em);
+   em.querySelector('button').onclick=function(){count('cuigeng/'+here,(EN?'Nudge: ':'催更：')+(cur?cur[2]:here));try{localStorage.setItem(key,'1')}catch(e){}this.textContent=T.ok;this.disabled=true};
+   const d=document.querySelector('.hero .draft');if(d)d.remove();
+  }else{const b=document.createElement('div');b.className='draftnote';b.textContent=EN?'Draft · the live site shows “still writing” here':'草稿 · 正式站上这篇显示「还在写」';wrap.prepend(b)}
+ }
+ // 读到页尾记一次「读完」
+ if(GC&&!DRAFT&&pg&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){count('read-done/'+(here||'home'),(EN?'Read to end: ':'读完：')+(cur?cur[2]:'home'));io.disconnect()}});io.observe(pg)}
  const hn=document.querySelector('.hero .no');if(hn&&cur)hn.textContent=cur.at(-1).t;
 })();

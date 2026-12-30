@@ -118,3 +118,13 @@ input[type=range]{accent-color:var(--ink)}
 .side .home:hover .mk{transform:rotate(-10deg) scale(1.08);animation:mk 3s ease-in-out infinite alternate}
 @keyframes mk{to{background-position:100% 100%}}
 @media (prefers-reduced-motion:reduce){.side a.it i.ti,.side a.it span,.side .home .mk{transition:none;animation:none!important;transform:none!important}}
+
+/* 还在写的空状态（正式站） */
+.empty{max-width:440px;margin:24px auto 0;padding:40px 28px 36px;border-radius:24px;background:#F4F4F5;text-align:center}
+.empty i.ti{display:block;font-size:26px;color:var(--ink3);margin-bottom:10px}
+.empty b{display:block;font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.empty p{margin:0 auto 20px;font-size:14px;line-height:1.75;color:var(--ink2);max-width:320px}
+.empty button{border:0;font:inherit;font-size:13.5px;font-weight:500;color:#fff;background:var(--ink);border-radius:999px;padding:7px 20px;cursor:pointer;transition:opacity .2s,transform .2s}
+.empty button:hover{transform:translateY(-1px)}
+.empty button:disabled{background:#fff;color:var(--ink3);box-shadow:0 1px 1px rgba(32,33,36,.03),0 2px 6px rgba(32,33,36,.05);cursor:default;transform:none}
+.draftnote{font-size:12px;color:var(--ink3);text-align:center;margin:0 0 14px}
