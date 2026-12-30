@@ -72,6 +72,100 @@
 .rules .rl p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.65}
 @media(max-width:900px){.mc{grid-template-columns:1fr}.mc .opts{border-right:0;border-bottom:1px solid var(--line)}.ways,.rules{margin:18px 0 8px}.rules{grid-template-columns:1fr 1fr}.mem .t{width:26px;height:38px;font-size:18px}.mem .tiles{gap:6px 10px}.exseg{margin-left:0}}
 @media(max-width:700px){.demo .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.demo .seg button{white-space:nowrap;padding:4px 10px}.tree .lv{gap:6px;flex-wrap:nowrap;width:100%}.tree .col{min-width:0;flex:1}.tree .nd{padding:8px 6px;font-size:12px}.tree .nd.top{font-size:13px}}
+/* 金字塔 */
+.pyr{display:grid;grid-template-columns:1.1fr 1fr;align-items:center}
+.pyr .dg{padding:26px 18px;display:flex;flex-direction:column;align-items:center;gap:14px;border-right:1px solid var(--line)}
+.pyr .row{display:flex;gap:8px;justify-content:center;position:relative;transition:all .3s;border-radius:12px;padding:4px}
+.pyr .b{border:1px solid var(--line);background:#fff;border-radius:8px;font-size:12px;padding:7px 10px;transition:all .3s;text-align:center;min-width:64px}
+.pyr .r0 .b{background:var(--ink);color:#fff;border-color:var(--ink);padding:9px 18px;font-size:13px}
+.pyr .r1 .b{background:#EAF1FF;border-color:#D3E1FF;color:#1D4FBF}
+.pyr .r2 .b{font-size:11px;color:var(--ink3);min-width:40px;padding:5px 7px}
+.pyr .r2{gap:5px}
+.pyr .num{display:none;position:absolute;top:-8px;right:-8px;width:16px;height:16px;border-radius:50%;background:#2F6FE4;color:#fff;font-size:10px;line-height:16px;text-align:center}
+.pyr .ls{padding:14px}
+.pyr .rl{display:block;width:100%;text-align:left;border:0;background:transparent;font:inherit;padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .2s}
+.pyr .rl b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}
+.pyr .rl span{font-size:12.5px;color:var(--ink3);line-height:1.6}
+.pyr .rl.on{background:#F3F6FB}
+.pyr .rl.on b{color:#1D4FBF}
+.pyr[data-h="1"] .r0 .b{box-shadow:0 0 0 4px rgba(47,111,228,.25)}
+.pyr[data-h="1"] .r1,.pyr[data-h="1"] .r2{opacity:.35}
+.pyr[data-h="2"] .r0 .b,.pyr[data-h="2"] .r1 .b{box-shadow:0 0 0 3px rgba(47,111,228,.2)}
+.pyr[data-h="2"] .r2{opacity:.35}
+.pyr[data-h="3"] .r1{background:#F3F7FF;outline:1.5px dashed #9DBBF5}
+.pyr[data-h="3"] .r0,.pyr[data-h="3"] .r2{opacity:.35}
+.pyr[data-h="4"] .r1 .num{display:block}
+.pyr[data-h="4"] .r0,.pyr[data-h="4"] .r2{opacity:.35}
+.pyr .b{position:relative}
+/* SCQA */
+.scqa{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:18px}
+.scqa .s{padding:12px 14px;border-radius:10px;position:relative;margin-right:14px;background:#F6F8FB}
+.scqa .s:last-child{margin-right:0;background:var(--ink);color:#fff}
+.scqa .s:not(:last-child)::after{content:"";position:absolute;right:-11px;top:50%;margin-top:-5px;border:5px solid transparent;border-left-color:#C9CED6}
+.scqa .s em{font-style:normal;display:block;font-size:11px;font-weight:600;letter-spacing:.04em;color:#2F6FE4;margin-bottom:4px}
+.scqa .s:last-child em{color:#9FC0FF}
+.scqa .s p{margin:0;font-size:12.5px;line-height:1.6}
+/* MECE 矩阵 */
+.mc2 .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px 18px 0}
+.mc2 .opt{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;cursor:pointer;text-align:left;transition:all .2s;line-height:1.45}
+.mc2 .opt small{display:block;font-size:11px;color:var(--ink3);margin-bottom:2px}
+.mc2 .opt.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.mc2 .sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 18px 6px}
+.mc2 .vd{font-size:15px;font-weight:600;margin-right:6px}
+.mc2 .vd.ok{color:#14935F}.mc2 .vd.no{color:#C2410C}
+.mc2 .pill{font-size:12px;padding:3px 10px;border-radius:999px;background:#F0F2F5;color:var(--ink3)}
+.mc2 .pill.dup.has{background:#FFF1E6;color:#B4480C}
+.mc2 .pill.miss.has{background:#FDECEC;color:#B42318}
+.mc2 .ex{font-size:13px;color:var(--ink2);line-height:1.7;margin:0;padding:0 18px 12px}
+.mc2 table{border-collapse:separate;border-spacing:0;width:calc(100% - 36px);margin:0 18px 18px;font-size:12.5px;table-layout:fixed}
+.mc2 th{font-weight:600;font-size:12px;color:var(--ink2);padding:8px 4px;border-bottom:1px solid var(--line);text-align:center;word-break:keep-all}
+.mc2 th:first-child,.mc2 td:first-child{text-align:left;padding-left:10px;width:34%}
+.mc2 td{padding:7px 4px;border-bottom:1px solid #F1F2F4;text-align:center;transition:background .3s}
+.mc2 tr.dup td{background:#FFF7F0}
+.mc2 tr.miss td{background:#FFF4F4}
+.mc2 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#1D2129;animation:pop .35s ease}
+.mc2 tr.dup .dot{background:#E8711F}
+.mc2 .tag{display:inline-block;margin-left:6px;font-size:10.5px;padding:1px 6px;border-radius:4px}
+.mc2 tr.dup .tag{background:#FFE4CF;color:#B4480C}
+.mc2 tr.miss .tag{background:#FAD4D4;color:#B42318}
+.mc2 tr.ok .tag{display:none}
+/* 拆法 */
+.wy .head{padding:16px 20px 4px}
+.wy .head h4{margin:0 0 4px;font-size:16px}
+.wy .head p{margin:0;font-size:13px;color:var(--ink2);line-height:1.7}
+.wy .head .fit{color:var(--ink3);font-size:12.5px;margin-top:2px}
+.wy .figs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 20px 20px}
+.wy .fig{border:1px solid var(--line);border-radius:12px;padding:14px;background:#FCFCFD;min-height:170px;display:flex;flex-direction:column}
+.wy .fig .lb{font-size:11.5px;color:var(--ink3);margin-bottom:10px}
+.wy .fig .lb b{color:var(--ink);font-weight:600;margin-left:4px}
+.wy .cv{flex:1;display:flex;flex-direction:column;justify-content:center;animation:fadeup .4s ease}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wy .whole{align-self:center;font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:8px;background:var(--ink);color:#fff;margin-bottom:10px}
+.wy .split{display:flex;border-radius:10px;overflow:hidden;height:56px}
+.wy .split div{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-direction:column}
+.wy .split div small{font-size:11px;font-weight:400;opacity:.75}
+.wy .split .a{background:#EAF1FF;color:#1D4FBF}.wy .split .b{background:#EEF8E8;color:#2E7D1E}
+.wy .steps{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.wy .st{position:relative;background:#EAF1FF;color:#1D4FBF;font-size:12px;padding:9px 12px 9px 16px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%,8px 50%)}
+.wy .st:first-child{clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%);padding-left:12px;border-radius:6px 0 0 6px}
+.wy .st i{font-style:normal;font-size:10px;opacity:.6;margin-right:4px}
+.wy .el{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto auto;gap:6px;align-items:center;justify-items:center}
+.wy .el .c{grid-column:2;grid-row:2;background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;font-size:12.5px;font-weight:600}
+.wy .el .p{font-size:12px;padding:6px 10px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.wy .el .p small{display:block;font-size:10.5px;color:var(--ink3)}
+.wy .el .p1{grid-column:2;grid-row:1}.wy .el .p2{grid-column:3;grid-row:2}.wy .el .p3{grid-column:2;grid-row:3}.wy .el .p4{grid-column:1;grid-row:2}
+.wy .fm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center}
+.wy .fm .t{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px}
+.wy .fm .t.r{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+.wy .fm .o{font-size:16px;color:var(--ink3);font-weight:600}
+.wy .fm + .nt2{margin-top:10px;text-align:center;font-size:11.5px;color:var(--ink3)}
+.wy .mx{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr auto;gap:5px}
+.wy .mx .q{border-radius:8px;padding:9px;font-size:12px;font-weight:500;min-height:44px}
+.wy .mx .q small{display:block;font-weight:400;font-size:10.5px;opacity:.7;margin-top:2px}
+.wy .mx .q1{background:#FDECEC;color:#B42318}.wy .mx .q2{background:#EAF1FF;color:#1D4FBF}.wy .mx .q3{background:#FFF5E2;color:#9A6200}.wy .mx .q4{background:#F0F2F5;color:var(--ink3)}
+.wy .mx .ay{grid-column:1/3;grid-row:1;font-size:10.5px;color:var(--ink3)}
+.wy .mx .ax{grid-column:1/3;grid-row:4;font-size:10.5px;color:var(--ink3);text-align:center}
+@media(max-width:900px){.pyr{grid-template-columns:1fr}.pyr .dg{border-right:0;border-bottom:1px solid var(--line)}.scqa{grid-template-columns:1fr;gap:14px}.scqa .s{margin-right:0}.scqa .s:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-12px;margin:0 0 0 -5px;border-left-color:transparent;border-top-color:#C9CED6}.mc2 .opts{grid-template-columns:1fr}.wy .figs{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.bd .nt,.tree .nd,.mc .ch{transition:none;animation:none}}
 </style>
 </head>
@@ -102,7 +196,7 @@
   <h2>What a good structure looks like</h2>
   <p>The most systematic account of structured thinking is Barbara Minto’s Pyramid Principle. A good structure is like a pyramid, with four traits:</p>
  </article>
- <div class="rules"><div class="rl"><b>Conclusion first</b><p>Say the conclusion, then why. The listener knows what you want from the first sentence.</p></div><div class="rl"><b>Top summarises bottom</b><p>Each level summarises the one below and is supported by it.</p></div><div class="rl"><b>Group by kind</b><p>Things on one level belong together and are sorted by one rule.</p></div><div class="rl"><b>Logical order</b><p>Within a group, order by time, structure or importance.</p></div></div>
+ <div class="demo pyr" id="pyrDemo" data-h="1"><div class="dg" id="pyrDg"></div><div class="ls" id="pyrLs"></div></div>
  <article>
   <p>Levels relate as question and answer: a point above makes the reader ask “why?” or “how?”, and the level below answers. Items on one level are either parallel reasons or a chain of reasoning.</p>
 
@@ -117,6 +211,9 @@
  </div>
  <article>
   <p>To open a report, there’s a small pattern called SCQA: <strong>Situation</strong> (what everyone agrees on), <strong>Complication</strong> (what went wrong), <strong>Question</strong> (what we need to answer), then the <strong>Answer</strong>, which is the top of the pyramid.</p>
+ </article>
+ <div class="demo" id="scqaDemo"><div class="bar"><span>Four steps to open a report</span><span class="seg exseg" id="scqaEx"><button class="on" data-v="life">Everyday</button><button data-v="ds">Component library</button></span></div><div class="scqa" id="scqa"></div></div>
+ <article>
 
   <h3>Bottom up: write everything, then group</h3>
   <p>When you don’t know the framework, go from the bottom up, in four steps:</p>
@@ -139,17 +236,18 @@
   <p>Again, start with everyday life: sorting a wardrobe.</p>
  </article>
  <div class="demo" id="mcDemo">
-  <div class="bar"><span>Pick a grouping and see where things land</span><span class="seg exseg" id="mcEx"><button class="on" data-v="life">Everyday</button><button data-v="ds">Component library</button></span></div>
-  <div class="mc"><div class="opts" id="mcOpts"></div><div class="viz"><p class="vd" id="mcVd"></p><p class="ex" id="mcExp"></p><div class="boxes" id="mcBoxes"></div></div></div>
+  <div class="bar"><span>Pick a grouping and see where each item lands</span><span class="seg exseg" id="mcEx"><button class="on" data-v="life">Everyday</button><button data-v="ds">Component library</button></span></div>
+  <div class="mc2"><div class="opts" id="mcOpts"></div><div class="sum"><span class="vd" id="mcVd"></span><span class="pill dup" id="mcDup"></span><span class="pill miss" id="mcMiss"></span></div><p class="ex" id="mcExp"></p><table id="mcTbl"></table></div>
+  <div class="cap">One row per item: two dots means overlap, none means a gap. Exactly one dot per row is MECE.</div>
  </div>
  <article>
   <p>See the pattern? Overlaps almost always come from <strong>mixing rules</strong>; gaps almost always come from <strong>not thinking it through</strong>. So when checking a grouping, first ask “am I using one rule?”, then “is anything left without a box?”.</p>
   <p>Perfect MECE is hard. When you can’t get there, at least make sure nothing is left out; overlapping parts can be merged into one group with a more accurate name.</p>
 
   <h3>Five common ways to split</h3>
-  <p>When you can’t think how to group things, try one of these five; they tend to come out MECE naturally:</p>
+  <p>When you can’t think how to group things, try one of these five; they tend to come out MECE naturally. Each has an everyday example and a design-system example:</p>
  </article>
- <div class="ways"><div class="w"><b>Binary split</b><p>Cut into two: yes and no, inside and outside, known and unknown.</p><p class="eg">e.g. new users and returning users</p></div><div class="w"><b>By process</b><p>Split by the order things happen.</p><p class="eg">e.g. browse, add to cart, pay, receive</p></div><div class="w"><b>By component</b><p>Split into its parts.</p><p class="eg">e.g. a component: structure, style, states, copy</p></div><div class="w"><b>By formula</b><p>Split with an equation.</p><p class="eg">e.g. revenue = users × conversion × order value</p></div><div class="w"><b>By matrix</b><p>Cross two dimensions into four boxes.</p><p class="eg">e.g. requests by importance and urgency</p></div></div>
+ <div class="demo wy" id="wyDemo"><div class="bar"><span class="seg" id="wySeg"></span></div><div class="head" id="wyHead"></div><div class="figs" id="wyFigs"></div></div>
  <article>
   <h2>What this has to do with design systems</h2>
   <p>Sooner or later you notice that a design system is itself a product of structured thinking:</p>
@@ -168,7 +266,7 @@
 </div></main>
 <script>
 (function(){
- const D={"bd": {"life": {"notes": [["Passport", 0], ["T-shirt", 1], ["Power bank", 2], ["Toothbrush", 2], ["ID card", 0], ["Jacket", 1], ["Slippers", 1], ["Face wash", 2]], "add": [["Added: bank card", 0], ["Added: charging cable", 2]], "heads": [["Documents & money", "lose these and you’re stuck"], ["To wear", "pack by days"], ["To use", "toiletries and electronics"]]}, "ds": {"notes": [["Hard to find components", 0], ["Some components lack dark mode", 1], ["Too few examples in the docs", 0], ["Missing a date range picker", 1], ["No one announces updates", 2], ["Table can’t pin columns", 1], ["Design and code don’t match", 2], ["Unsure which button to use", 0]], "add": [["Added: no changelog, can’t tell what changed", 2]], "heads": [["Easy to use?", "find, understand, use right"], ["Complete?", "components and states covered"], ["Kept in sync?", "updates, sync, match"]]}}, "caps": {"life": ["Step one: before a trip, write down whatever comes to mind; don’t sort yet.", "Step two: put things of the same kind together.", "Step three: name each group. All three use one rule (what the thing is for), with no overlaps or gaps.", "Step four: ask what each group is missing: a bank card under documents and money, a charging cable under things to use."], "ds": ["Step one: a month after launch, write down all the feedback; don’t sort yet.", "Step two: put together the ones about the same matter.", "Step three: name each group. All three answer the same question: where the library falls short.", "Step four: see what each group is missing, such as a changelog under “kept in sync”."]}, "mc": {"life": {"items": ["White T-shirt", "Red sweater", "Jeans", "Red skirt", "Trench coat", "Sneakers"], "opts": [{"name": "Tops, trousers, red clothes", "ok": false, "v": "Overlaps, and gaps", "ex": "“Red” sorts by colour, the other two by type. The red sweater fits two groups, while the skirt, coat and shoes fit none.", "groups": ["Tops", "Trousers", "Red clothes"], "map": [[0], [0, 2], [1], [2], [], []]}, {"name": "Tops, trousers", "ok": false, "v": "Gaps: not collectively exhaustive", "ex": "One rule now and no overlaps, but where do the skirt, coat and shoes go? Nowhere, so something is missing.", "groups": ["Tops", "Trousers"], "map": [[0], [0], [1], [], [], []]}, {"name": "Tops, bottoms, outerwear, footwear", "ok": true, "v": "No overlaps, no gaps", "ex": "One rule (where it’s worn); every item fits into exactly one group. That’s MECE.", "groups": ["Tops", "Bottoms", "Outerwear", "Footwear"], "map": [[0], [0], [1], [1], [2], [3]]}]}, "ds": {"items": ["Danger button (red)", "Input", "Table", "Alert", "Nav bar", "Tabs"], "opts": [{"name": "Buttons, form components, red components", "ok": false, "v": "Overlaps, and gaps", "ex": "“Red” sorts by colour, the other two by purpose. The danger button fits two groups; table, alert and navigation fit none.", "groups": ["Buttons", "Form components", "Red components"], "map": [[0, 2], [1], [], [], [], []]}, {"name": "Input, display, feedback", "ok": false, "v": "Gaps: not collectively exhaustive", "ex": "One rule (purpose) now, but where do the nav bar and tabs go? Nowhere, so a group is missing.", "groups": ["Input", "Display", "Feedback"], "map": [[0], [0], [1], [2], [], []]}, {"name": "Input, display, feedback, navigation", "ok": true, "v": "No overlaps, no gaps", "ex": "One rule (purpose); every component fits into exactly one group.", "groups": ["Input", "Display", "Feedback", "Navigation"], "map": [[0], [0], [1], [2], [3], [3]]}]}}, "trees": {"life": ["Go hiking this weekend", [["Good weather", "Sat sunny, 22°C"], ["I need it", "No exercise for a month"], ["Company", "A friend is free"]]], "ds": ["Fix dark mode first this quarter", [["Users want it", "Top of the feedback"], ["Cost is contained", "Only the semantic layer"], ["Delay compounds", "New pages keep coming"]]]}, "miss": "Nowhere to go", "done": "Time’s up. How many do you remember?", "memcap": {"a": "Set one: 15 digits, shuffled.", "b": "Set two: the same 15 digits, just arranged in a pattern."}};const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const D={"scqa": {"life": [["Situation", "I take the metro to work, 40 minutes a day."], ["Complication", "Next month the line closes for works; one more transfer."], ["Question", "How do I avoid being late?"], ["Answer", "Leave 15 minutes earlier, or cycle."]], "ds": [["Situation", "The library launched six months ago and covers most pages."], ["Complication", "New pages still hard-code colours; dark mode breaks."], ["Question", "How do we get people to actually use it?"], ["Answer", "Finish dark mode first, then add a scanning tool."]]}, "pyr": {"rows": [["Conclusion"], ["Reason 1", "Reason 2", "Reason 3"], ["Evidence", "Evidence", "Evidence", "Evidence", "Evidence", "Evidence"]], "rules": [["Conclusion first", "Say the conclusion, then why. The first sentence tells them what you want."], ["Top summarises bottom", "Each level summarises the one below; the level below answers “why?”."], ["Group by kind", "Items on one level belong together and follow one rule."], ["Logical order", "Order within a group: by time, structure or importance."]]}, "ways": [{"name": "Binary split", "def": "Cut into two: yes and no, inside and outside, known and unknown.", "fit": "Good for: a quick first cut before going deeper", "ex": [{"k": "binary", "lab": "Sorting a wardrobe", "d": {"whole": "All clothes", "a": ["Worn often", "Keep"], "b": ["Not worn in 6 months", "Give away"]}}, {"k": "binary", "lab": "Auditing components", "d": {"whole": "All components", "a": ["Base components", "Shared everywhere"], "b": ["Business components", "Used by one product"]}}]}, {"name": "By process", "def": "Split by the order things happen, step by step.", "fit": "Good for: flows, retrospectives, finding which step broke", "ex": [{"k": "steps", "lab": "Cooking a meal", "d": ["Shop", "Prep", "Cook", "Plate"]}, {"k": "steps", "lab": "Shipping a component", "d": ["Intake", "Design", "Build", "Review", "Release"]}]}, {"name": "By component", "def": "Split into parts: what is this thing made of?", "fit": "Good for: breaking down an object, writing specs, checklists", "ex": [{"k": "el", "lab": "A cup of milk tea", "d": {"c": "Milk tea", "p": [["Tea", "black / green"], ["Milk", "fresh / foam"], ["Sweetness", "full to none"], ["Toppings", "pearls / jelly"]]}}, {"k": "el", "lab": "A button", "d": {"c": "Button", "p": [["Structure", "icon + label"], ["Style", "primary / secondary"], ["States", "hover / disabled"], ["Copy", "start with a verb"]]}}]}, {"name": "By formula", "def": "Split with an equation; each term can be worked on alone.", "fit": "Good for: breaking down a metric to find levers", "ex": [{"k": "fm", "lab": "A month of coffee", "d": {"r": "Coffee spend", "t": ["Cups a week", "×", "4 weeks", "×", "Price"], "n": "Spend less by drinking fewer, or cheaper"}}, {"k": "fm", "lab": "Is the library used?", "d": {"r": "Coverage", "t": ["Screens using components", "÷", "All screens"], "n": "Grow the top with components; find the bottom by scanning"}}]}, {"name": "By matrix", "def": "Cross two dimensions to get four boxes.", "fit": "Good for: prioritising and trade-offs", "ex": [{"k": "mx", "lab": "Today’s to-dos", "d": {"y": "↑ more important", "x": "more urgent →", "q": [["Schedule", "important, not urgent"], ["Do now", "important and urgent"], ["Drop", "neither"], ["Delegate", "urgent, not important"]]}}, {"k": "mx", "lab": "Planning requests", "d": {"cl": [1, 2, 3, 4], "y": "↑ more value", "x": "more cost →", "q": [["Do first", "high value, low cost"], ["Split, then do", "high value, high cost"], ["Do if convenient", "low value, low cost"], ["Drop", "low value, high cost"]]}}]}], "life_lab": "Everyday", "ds_lab": "Design system", "dupL": "Overlap", "missL": "Gap", "piece": "", "optL": ["Option 1", "Option 2", "Option 3"], "itemL": "Item", "bd": {"life": {"notes": [["Passport", 0], ["T-shirt", 1], ["Power bank", 2], ["Toothbrush", 2], ["ID card", 0], ["Jacket", 1], ["Slippers", 1], ["Face wash", 2]], "add": [["Added: bank card", 0], ["Added: charging cable", 2]], "heads": [["Documents & money", "lose these and you’re stuck"], ["To wear", "pack by days"], ["To use", "toiletries and electronics"]]}, "ds": {"notes": [["Hard to find components", 0], ["Some components lack dark mode", 1], ["Too few examples in the docs", 0], ["Missing a date range picker", 1], ["No one announces updates", 2], ["Table can’t pin columns", 1], ["Design and code don’t match", 2], ["Unsure which button to use", 0]], "add": [["Added: no changelog, can’t tell what changed", 2]], "heads": [["Easy to use?", "find, understand, use right"], ["Complete?", "components and states covered"], ["Kept in sync?", "updates, sync, match"]]}}, "caps": {"life": ["Step one: before a trip, write down whatever comes to mind; don’t sort yet.", "Step two: put things of the same kind together.", "Step three: name each group. All three use one rule (what the thing is for), with no overlaps or gaps.", "Step four: ask what each group is missing: a bank card under documents and money, a charging cable under things to use."], "ds": ["Step one: a month after launch, write down all the feedback; don’t sort yet.", "Step two: put together the ones about the same matter.", "Step three: name each group. All three answer the same question: where the library falls short.", "Step four: see what each group is missing, such as a changelog under “kept in sync”."]}, "mc": {"life": {"items": ["White T-shirt", "Red sweater", "Jeans", "Red skirt", "Trench coat", "Sneakers"], "opts": [{"name": "Tops, trousers, red clothes", "ok": false, "v": "Overlaps, and gaps", "ex": "“Red” sorts by colour, the other two by type. The red sweater fits two groups, while the skirt, coat and shoes fit none.", "groups": ["Tops", "Trousers", "Red clothes"], "map": [[0], [0, 2], [1], [2], [], []]}, {"name": "Tops, trousers", "ok": false, "v": "Gaps: not collectively exhaustive", "ex": "One rule now and no overlaps, but where do the skirt, coat and shoes go? Nowhere, so something is missing.", "groups": ["Tops", "Trousers"], "map": [[0], [0], [1], [], [], []]}, {"name": "Tops, bottoms, outerwear, footwear", "ok": true, "v": "No overlaps, no gaps", "ex": "One rule (where it’s worn); every item fits into exactly one group. That’s MECE.", "groups": ["Tops", "Bottoms", "Outerwear", "Footwear"], "map": [[0], [0], [1], [1], [2], [3]]}]}, "ds": {"items": ["Danger button (red)", "Input", "Table", "Alert", "Nav bar", "Tabs"], "opts": [{"name": "Buttons, form components, red components", "ok": false, "v": "Overlaps, and gaps", "ex": "“Red” sorts by colour, the other two by purpose. The danger button fits two groups; table, alert and navigation fit none.", "groups": ["Buttons", "Form components", "Red components"], "map": [[0, 2], [1], [], [], [], []]}, {"name": "Input, display, feedback", "ok": false, "v": "Gaps: not collectively exhaustive", "ex": "One rule (purpose) now, but where do the nav bar and tabs go? Nowhere, so a group is missing.", "groups": ["Input", "Display", "Feedback"], "map": [[0], [0], [1], [2], [], []]}, {"name": "Input, display, feedback, navigation", "ok": true, "v": "No overlaps, no gaps", "ex": "One rule (purpose); every component fits into exactly one group.", "groups": ["Input", "Display", "Feedback", "Navigation"], "map": [[0], [0], [1], [2], [3], [3]]}]}}, "trees": {"life": ["Go hiking this weekend", [["Good weather", "Sat sunny, 22°C"], ["I need it", "No exercise for a month"], ["Company", "A friend is free"]]], "ds": ["Fix dark mode first this quarter", [["Users want it", "Top of the feedback"], ["Cost is contained", "Only the semantic layer"], ["Delay compounds", "New pages keep coming"]]]}, "miss": "Nowhere to go", "done": "Time’s up. How many do you remember?", "memcap": {"a": "Set one: 15 digits, shuffled.", "b": "Set two: the same 15 digits, just arranged in a pattern."}};const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
  const segOn=(id,v)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v==String(v)));
  // 记数字
@@ -206,13 +304,36 @@
  $('bdSeg').onclick=e=>{const b=e.target.closest('button');if(b){st=+b.dataset.v;lay()}};
  $('bdEx').onclick=e=>{const b=e.target.closest('button');if(b){bex=b.dataset.v;st=0;build();lay()}};
  build();lay();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(lay,120)});
- // MECE
+ // MECE 矩阵
  let mex='life',mi=0;
- function mc(){const d=D.mc[mex],o=d.opts[mi];$('mcOpts').innerHTML=d.opts.map((x,i)=>`<button class="opt${i===mi?' on':''}" data-i="${i}">${esc(x.name)}</button>`).join('');
-  const v=$('mcVd');v.textContent=(o.ok?'✓ ':'✗ ')+o.v;v.className='vd '+(o.ok?'ok':'no');$('mcExp').textContent=o.ex;
-  const bx=o.groups.map(()=>[]),miss=[];o.map.forEach((gs,i)=>{if(!gs.length)miss.push(i);gs.forEach(g=>bx[g].push([i,gs.length>1]))});
-  $('mcBoxes').innerHTML=o.groups.map((g,k)=>`<div class="bx"><h6>${esc(g)}</h6>`+bx[k].map(([i,dup])=>`<span class="ch${dup?' dup':''}">${dup?'⚠ ':''}${esc(d.items[i])}</span>`).join('')+'</div>').join('')+(miss.length?`<div class="bx miss"><h6>${esc(D.miss)}</h6>`+miss.map(i=>`<span class="ch">${esc(d.items[i])}</span>`).join('')+'</div>':'');segOn('mcEx',mex)}
+ function mc(){const d=D.mc[mex],o=d.opts[mi];
+  $('mcOpts').innerHTML=d.opts.map((x,i)=>`<button class="opt${i===mi?' on':''}" data-i="${i}"><small>${D.optL[i]}</small>${esc(x.name)}</button>`).join('');
+  const dup=o.map.filter(g=>g.length>1).length,miss=o.map.filter(g=>!g.length).length;
+  const v=$('mcVd');v.textContent=(o.ok?'✓ ':'✗ ')+o.v;v.className='vd '+(o.ok?'ok':'no');
+  $('mcDup').textContent=D.dupL+' '+dup+' '+D.piece;$('mcDup').classList.toggle('has',dup>0);
+  $('mcMiss').textContent=D.missL+' '+miss+' '+D.piece;$('mcMiss').classList.toggle('has',miss>0);
+  $('mcExp').textContent=o.ex;
+  $('mcTbl').innerHTML='<tr><th>'+D.itemL+'</th>'+o.groups.map(g=>`<th>${esc(g)}</th>`).join('')+'</tr>'+d.items.map((it,i)=>{const gs=o.map[i],st=gs.length>1?'dup':gs.length?'ok':'miss';
+   return `<tr class="${st}"><td>${esc(it)}<span class="tag">${st==='dup'?D.dupL:D.missL}</span></td>`+o.groups.map((g,k)=>`<td>${gs.includes(k)?'<span class="dot"></span>':''}</td>`).join('')+'</tr>'}).join('');segOn('mcEx',mex)}
  $('mcOpts').onclick=e=>{const b=e.target.closest('.opt');if(b){mi=+b.dataset.i;mc()}};$('mcEx').onclick=e=>{const b=e.target.closest('button');if(b){mex=b.dataset.v;mi=0;mc()}};mc();
+ // 金字塔
+ const P=D.pyr,pd=$('pyrDemo');
+ $('pyrDg').innerHTML=P.rows.map((r,i)=>`<div class="row r${i}">`+r.map((b,k)=>`<div class="b">${esc(b)}${i===1?`<span class="num">${k+1}</span>`:''}</div>`).join('')+'</div>').join('');
+ $('pyrLs').innerHTML=P.rules.map((r,i)=>`<button class="rl${i===0?' on':''}" data-h="${i+1}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></button>`).join('');
+ $('pyrLs').onclick=e=>{const b=e.target.closest('.rl');if(!b)return;pd.dataset.h=b.dataset.h;$('pyrLs').querySelectorAll('.rl').forEach(x=>x.classList.toggle('on',x===b))};
+ // SCQA
+ let sex='life';function scqa(){$('scqa').innerHTML=D.scqa[sex].map(x=>`<div class="s"><em>${esc(x[0])}</em><p>${esc(x[1])}</p></div>`).join('');segOn('scqaEx',sex)}
+ $('scqaEx').onclick=e=>{const b=e.target.closest('button');if(b){sex=b.dataset.v;scqa()}};scqa();
+ // 五种拆法
+ const R={binary:d=>`<div class="whole">${esc(d.whole)}</div><div class="split"><div class="a">${esc(d.a[0])}<small>${esc(d.a[1])}</small></div><div class="b">${esc(d.b[0])}<small>${esc(d.b[1])}</small></div></div>`,
+  steps:d=>`<div class="steps">`+d.map((x,i)=>`<div class="st"><i>${i+1}</i>${esc(x)}</div>`).join('')+'</div>',
+  el:d=>`<div class="el"><div class="c">${esc(d.c)}</div>`+d.p.map((p,i)=>`<div class="p p${i+1}">${esc(p[0])}<small>${esc(p[1])}</small></div>`).join('')+'</div>',
+  fm:d=>`<div class="fm"><span class="t r">${esc(d.r)}</span><span class="o">=</span>`+d.t.map(x=>['+','÷','×','−'].includes(x)?`<span class="o">${x}</span>`:`<span class="t">${esc(x)}</span>`).join('')+`</div><div class="nt2">${esc(d.n)}</div>`,
+  mx:d=>`<div class="mx"><div class="ay">${esc(d.y)}</div>`+d.q.map((q,i)=>`<div class="q q${(d.cl||[2,1,4,3])[i]}">${esc(q[0])}<small>${esc(q[1])}</small></div>`).join('')+`<div class="ax">${esc(d.x)}</div></div>`};
+ let wi=0;$('wySeg').innerHTML=D.ways.map((w,i)=>`<button data-v="${i}">${esc(w.name)}</button>`).join('');
+ function wy(){const w=D.ways[wi];$('wyHead').innerHTML=`<h4>${esc(w.name)}</h4><p>${esc(w.def)}</p><p class="fit">${esc(w.fit)}</p>`;
+  $('wyFigs').innerHTML=w.ex.map((x,i)=>`<div class="fig"><div class="lb">${i?D.ds_lab:D.life_lab}<b>${esc(x.lab)}</b></div><div class="cv">${R[x.k](x.d)}</div></div>`).join('');segOn('wySeg',wi)}
+ $('wySeg').onclick=e=>{const b=e.target.closest('button');if(b){wi=+b.dataset.v;wy()}};wy();
 })();
 </script>
 <script src="../notes.js"></script>
