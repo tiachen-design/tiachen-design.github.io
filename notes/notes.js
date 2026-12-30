@@ -17,7 +17,7 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
  const DRAFT=/\/staging\//.test(location.pathname)||/^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
  const isPub=s=>PUB.includes(s);
  // 统计：百度统计（BD 填站点代码，hm.js? 后面那串），只在正式站计数
- const BD='';
+ const BD='10054f580907fb6ebd8fbbef86bea088';
  window._hmt=window._hmt||[];
  const count=(cat,label)=>{try{window._hmt.push(['_trackEvent',cat,label,here||'home'])}catch(e){}};
  if(BD&&!DRAFT){const g=document.createElement('script');g.async=true;g.src='https://hm.baidu.com/hm.js?'+BD;document.head.appendChild(g)}
