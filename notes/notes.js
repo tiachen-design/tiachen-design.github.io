@@ -16,10 +16,11 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
  const PUB=['','prologue','still-needed','structured-thinking','resources'];
  const DRAFT=/\/staging\//.test(location.pathname)||/^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
  const isPub=s=>PUB.includes(s);
- // 统计：填上 GoatCounter 的站点代码后生效（只在正式站计数）
- const GC='tia-notes';
- const count=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(e){}};
- if(GC&&!DRAFT){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;document.body.appendChild(g)}
+ // 统计：百度统计（BD 填站点代码，hm.js? 后面那串），只在正式站计数
+ const BD='';
+ window._hmt=window._hmt||[];
+ const count=(cat,label)=>{try{window._hmt.push(['_trackEvent',cat,label,here||'home'])}catch(e){}};
+ if(BD&&!DRAFT){const g=document.createElement('script');g.async=true;g.src='https://hm.baidu.com/hm.js?'+BD;document.head.appendChild(g)}
  const hero=document.querySelector('.hero');if(hero&&!hero.querySelector('.mesh')){const m=document.createElement('div');m.className='mesh';m.setAttribute('aria-hidden','true');m.innerHTML=[1,2,3,4,5,6,7].map(n=>`<div class="blob b${n}"></div>`).join('');hero.prepend(m)}
  const sw=`<a class="lang" href="${other}" title="${L.swT}" lang="${EN?'zh':'en'}">${L.sw}</a>`;
  const side=document.createElement('nav');side.className='side';
@@ -52,11 +53,11 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
    const em=document.createElement('div');em.className='soon';
    em.innerHTML=(heads.length?`<p class="lbl">${T.l}</p><ol>${heads.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>`:'')+`<div class="empty"><span>${T.s}</span><span class="dot">·</span><button type="button"${done?' disabled':''}>${done?T.ok:T.b}</button></div>`;
    wrap.querySelector('.hero').after(em);
-   em.querySelector('button').onclick=function(){count('cuigeng/'+here,(EN?'Nudge: ':'催更：')+(cur?cur[2]:here));try{localStorage.setItem(key,'1')}catch(e){}this.textContent=T.ok;this.disabled=true};
+   em.querySelector('button').onclick=function(){count(EN?'nudge':'催更',cur?cur[2]:here);try{localStorage.setItem(key,'1')}catch(e){}this.textContent=T.ok;this.disabled=true};
    const d=document.querySelector('.hero .draft');if(d)d.remove();
   }else{const b=document.createElement('div');b.className='draftnote';b.textContent=EN?'Draft · the live site shows “still writing” here':'草稿 · 正式站上这篇显示「还在写」';wrap.prepend(b)}
  }
  // 读到页尾记一次「读完」
- if(GC&&!DRAFT&&pg&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){count('read-done/'+(here||'home'),(EN?'Read to end: ':'读完：')+(cur?cur[2]:'home'));io.disconnect()}});io.observe(pg)}
+ if(BD&&!DRAFT&&pg&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){count(EN?'read-to-end':'读完',cur?cur[2]:'首页');io.disconnect()}});io.observe(pg)}
  const hn=document.querySelector('.hero .no');if(hn&&cur)hn.textContent=cur.at(-1).t;
 })();
