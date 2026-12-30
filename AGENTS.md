@@ -1,15 +1,15 @@
 # AGENTS.md：给接手这个仓库的 AI（Codex 等）
 
-这是陈田华（Tia）的个人网站，纯静态 HTML，用 GitHub Pages 从 `main` 发布，推到 main 后 1–2 分钟上线。
+这是陈田华（Tia）的个人网站，纯静态 HTML，用 GitHub Pages 发布（`main` 是正式站，`staging` 是测试站 `/staging/`），推到 main 后 1–2 分钟上线。
 先读 `README.md` 了解文件结构和每个页面的规矩。本文件只写**必须遵守的底线和工作流程**。
 
 ## 工作流程（必须）
 
-1. **不要直接推送 `main` 或 `staging`。** 每个任务从 `staging` 开一个新分支，命名 `codex/<简短描述>`，改完开 Pull Request，**目标分支选 `staging`**。
-2. 提交前在本地运行 `python3 scripts/gate.py`，必须显示「Gate 通过 ✓」。PR 上的 `gate` 检查也必须是绿色。
-3. 一次 PR 只做一件事，改动尽量小。PR 描述用中文写清楚：改了哪些文件、为什么、怎么验证的。
-4. 由 Tia 审核并合并。合并进 `staging` 后约 1–2 分钟，可以在测试站 https://tiachen-design.github.io/staging/ 看到；确认没问题后，再由 Tia 把 `staging` 合并到 `main`，正式站才更新。不要自己合并。
-5. 目前 Claude 也在同一个仓库里工作。只改任务里点名的文件，不顺手重排、重写或格式化别的文件，避免冲突。
+1. **不要直接推送 `main`。** 改动先进 `staging`：可以从 `staging` 开分支（命名 `codex/<简短描述>`）提 PR 再自己合并，也可以直接推到 `staging`。
+2. 提交前在本地运行 `python3 scripts/gate.py`，必须显示「Gate 通过 ✓」。PR 上的 `gate` 检查也必须通过。
+3. 一次只做一件事，改动尽量小。PR 或提交说明用中文写清楚：改了哪些文件、为什么。
+4. 合并进 `staging` 后约 1–2 分钟，在测试站 https://tiachen-design.github.io/staging/ 查看，并告诉 Tia 去看。**发正式（`staging` 快进到 `main`）必须先得到 Tia 明确确认。**
+5. 目前 Claude 也在同一个仓库里工作。只改任务里点名的文件，不顺手重排、重写或格式化；推送被拒时先 rebase。每次改动在 `docs/changelog.md` 顶部加一行。
 
 ## 三条线，互不引用（Gate 会检查）
 
@@ -31,7 +31,8 @@
 ## notes 的写法
 
 - 章节目录在 `notes/notes.js` 顶部的 `window.NOTES`，侧栏和上下篇自动生成。新页面要加进目录，并带 noindex。
-- 已写完正文的页面（目录里第 5 个字段为 true，如 `color.html` `typography.html` `structured-thinking.html` `prologue.html` `still-needed.html` `those-years.html`）不要整页重写。
+- 已写完正文的页面（目录里第 5 个字段为 true，如 `color.html` `typography.html` `structured-thinking.html` `prologue.html` `still-needed.html` `those-years.html` `resources.html`）不要整页重写。
+- 正式站公开哪些页面看 `notes.js` 里的 `PUB`，改它要先问 Tia。英文只给已公开、已定稿的页面同步。
 - 文风：冷淡、专业、朴实，带一点自嘲式的幽默，不浮夸、不喊口号。观点只写 Tia 说过的，没说过的留灰色「待补」（`class="tbd"`）。
 - 不用 01、02 这类序号。
 

@@ -119,12 +119,17 @@ input[type=range]{accent-color:var(--ink)}
 @keyframes mk{to{background-position:100% 100%}}
 @media (prefers-reduced-motion:reduce){.side a.it i.ti,.side a.it span,.side .home .mk{transition:none;animation:none!important;transform:none!important}}
 
-/* 还在写（正式站）：一行轻提示 */
-.empty{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin:8px auto 0;padding:14px 0 0;font-size:13.5px;color:var(--ink3);text-align:center}
-.empty i.ti{font-size:15px;color:var(--ink4)}
-.empty button{border:0;background:none;font:inherit;font-size:13px;color:var(--ink2);padding:2px 10px;border-radius:999px;box-shadow:0 0 0 1px #E4E4E7 inset;cursor:pointer;transition:color .15s,box-shadow .15s}
-.empty button:hover{color:var(--ink);box-shadow:0 0 0 1px #C9CACE inset}
-.empty button:disabled{box-shadow:none;color:var(--ink4);cursor:default}
+/* 还在写（正式站）：小标题预告 + 一行轻提示 */
+.wip .hero{padding:52px 32px 44px;margin-bottom:36px}
+.wip .hero h1{font-size:24px}
+.soon{max-width:520px;margin:0 auto}
+.soon .lbl{font-size:12px;color:var(--ink4);letter-spacing:.06em;margin:0 0 8px}
+.soon ol{margin:0 0 6px 20px;padding:0;color:var(--ink2);font-size:15px;line-height:1.9}
+.empty{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;color:var(--ink4)}
+.empty .dot{color:#D4D5D8}
+.empty button{border:0;background:none;font:inherit;font-size:13px;color:var(--ink3);padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#D4D5D8}
+.empty button:hover{color:var(--ink)}
+.empty button:disabled{text-decoration:none;color:var(--ink4);cursor:default}
 .draftnote{font-size:12px;color:var(--ink3);text-align:center;margin:0 0 14px}
 /* 「开始之前」的部分导航 */
 .parts{display:grid;gap:4px;margin:14px 0 22px}

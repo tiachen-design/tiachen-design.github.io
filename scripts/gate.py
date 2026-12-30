@@ -106,6 +106,18 @@ for var, sub in (("NOTES", ""), ("NOTES_EN", "en/")):
     for p in sorted(folder.glob("*.html")):
         if p.stem != "index" and p.stem not in slugs:
             err(f"notes/{sub}{p.name} 不在 {var} 目录里")
+# 6b. 正式站公开的页面（PUB）必须已写完
+mp = re.search(r"const PUB=\[([^\]]*)\]", read(js))
+if not mp:
+    err("notes.js 里找不到 PUB 公开名单")
+else:
+    pub = re.findall(r"'([^']*)'", mp.group(1))
+    m = re.search(r"window\.NOTES=(\{.*?\]\});", read(js), re.S)
+    if m:
+        done = {i[1]: i[4] for part in json.loads(m.group(1))["parts"] for i in part["items"]}
+        for s_ in pub:
+            if s_ and not done.get(s_):
+                err(f"PUB 里的 {s_} 在目录里没有标为写完（第 5 个字段不是 true）")
 try:
     r = subprocess.run(["node", "--check", str(js)], capture_output=True, text=True)
     if r.returncode != 0:
