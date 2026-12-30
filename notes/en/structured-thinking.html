@@ -7,31 +7,72 @@
 <link rel="stylesheet" href="../notes.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>article h2{margin-top:40px} .tbd{font-size:14.5px} .aside{color:var(--ink3);font-size:13.5px}
-.mem{padding:22px 20px;text-align:center}
-.mem .dg{font-family:'Inter',ui-monospace,monospace;font-size:28px;letter-spacing:.18em;min-height:44px;font-variant-numeric:tabular-nums;transition:opacity .3s}
-.mem .dg.hid{opacity:.08;filter:blur(6px)}
-.mem .tm{font-size:12.5px;color:var(--ink3);margin-top:8px}
-.bd{position:relative;height:330px;margin:0;overflow:hidden}
-.bd .nt{position:absolute;width:150px;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.45;background:#FFF6CC;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),background .5s}
-.bd .gh{position:absolute;top:10px;width:170px;text-align:center;font-size:13px;font-weight:600;opacity:0;transition:opacity .5s}
-.bd .gh small{display:block;font-weight:400;font-size:11.5px;color:var(--ink3)}
-.bd .gh.on{opacity:1}
-.bd .nt.add{outline:1.5px dashed #2F6FE4;background:#EAF1FF}
-.bd .nt.g0{background:#EAF1FF}.bd .nt.g1{background:#E8F6E0}.bd .nt.g2{background:#FFF1D6}
-.mc{display:grid;grid-template-columns:1fr 1fr}
-.mc > div{padding:18px 20px}
-.mc > div + div{border-left:1px solid var(--line);background:#FCFCFD}
-.mc .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:0 0 8px;font:inherit;font-size:13.5px;cursor:pointer}
-.mc .opt.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.mc .vd{font-size:15px;font-weight:600;margin:0 0 8px}
-.mc .vd.ok{color:#14935F}.mc .vd.no{color:#C2410C}
-.mc .ex{font-size:13.5px;color:var(--ink2);line-height:1.75;margin:0}
-.tree{padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px}
-.tree .lv{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.tree .nd{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;background:#fff;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.demo .bar{row-gap:10px}
+.exseg{margin-left:auto}
+/* 记数字 */
+.mem{padding:26px 20px 22px;text-align:center}
+.mem .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;min-height:56px;transition:filter .35s,opacity .35s}
+.mem .tiles.hid{filter:blur(8px);opacity:.25}
+.mem .grp{display:flex;gap:4px}
+.mem .t{width:34px;height:46px;border-radius:9px;background:#F4F6F9;display:flex;align-items:center;justify-content:center;font:600 22px/1 Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.mem .tiles.pat .t{background:#EAF1FF;color:#1D4FBF}
+.mem .bar2{height:4px;border-radius:2px;background:#EEF0F3;margin:18px auto 8px;max-width:260px;overflow:hidden}
+.mem .bar2 i{display:block;height:100%;width:0;background:var(--ink);transition:width 3s linear}
+.mem .tm{font-size:12.5px;color:var(--ink3)}
+/* 树 */
+.tree{padding:24px 16px 26px;display:flex;flex-direction:column;align-items:center}
+.tree .lv{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;padding-top:22px}
+.tree .lv:first-child{padding-top:0}
+.tree .lv:not(:first-child)::before{content:"";position:absolute;top:0;left:50%;width:1px;height:12px;background:#CDD2DA}
+.tree .lv:not(:first-child)::after{content:"";position:absolute;top:12px;left:16%;right:16%;height:1px;background:#CDD2DA}
+.tree .col{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:120px}
+.tree .nd{border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:13px;background:#fff;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s;text-align:center;box-shadow:0 1px 2px rgba(20,30,60,.04)}
 .tree .nd.on{opacity:1;transform:none}
-.tree .nd.top{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:500}
-@media(max-width:900px){.mc{grid-template-columns:1fr}.mc>div+div{border-left:0;border-top:1px solid var(--line)}.bd{height:520px}}
+.tree .nd.top{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:500;font-size:14px}
+.tree .nd.r{background:#EAF1FF;border-color:#D3E1FF;color:#1D4FBF;font-weight:500}
+.tree .nd small{display:block;font-size:11px;color:var(--ink3);margin-top:2px}
+/* 便签板 */
+.bd{position:relative;margin:0;overflow:hidden;transition:height .5s;background:radial-gradient(circle,#E9ECF1 1px,transparent 1.2px) 0 0/16px 16px}
+.bd .col{position:absolute;top:10px;border-radius:14px;border:1.5px dashed transparent;transition:all .5s;opacity:0}
+.bd .col.on{opacity:1}
+.bd .col.c0.on{background:#EEF4FF;border-color:#D3E1FF}.bd .col.c1.on{background:#EEF8E8;border-color:#CFE8C2}.bd .col.c2.on{background:#FFF5E2;border-color:#F3DDAE}
+.bd .gh{position:absolute;text-align:center;font-size:13.5px;font-weight:600;opacity:0;transition:opacity .5s}
+.bd .gh small{display:block;font-weight:400;font-size:11.5px;color:var(--ink3);margin-top:2px}
+.bd .gh.on{opacity:1}
+.bd .nt{position:absolute;width:150px;padding:9px 11px;border-radius:9px;font-size:12.5px;line-height:1.45;background:#fff;border:1px solid #ECEEF2;box-shadow:0 2px 6px rgba(20,30,60,.07);transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),transform .7s,opacity .4s}
+.bd .nt.add{border:1.5px dashed #2F6FE4;color:#1D4FBF;background:#F5F8FF}
+@media(max-width:700px){.bd .nt{width:calc(100% - 44px)}}
+/* MECE */
+.mc{display:grid;grid-template-columns:240px 1fr}
+.mc .opts{padding:16px;border-right:1px solid var(--line)}
+.mc .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:0 0 8px;font:inherit;font-size:13.5px;cursor:pointer;transition:all .2s}
+.mc .opt:hover{border-color:#C9CED6}
+.mc .opt.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.mc .viz{padding:16px 18px}
+.mc .vd{font-size:15px;font-weight:600;margin:0 0 4px}
+.mc .vd.ok{color:#14935F}.mc .vd.no{color:#C2410C}
+.mc .ex{font-size:13px;color:var(--ink2);line-height:1.7;margin:0 0 12px}
+.mc .boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.mc .bx{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:74px;background:#FCFCFD}
+.mc .bx h6{margin:0 0 6px;font-size:12px;font-weight:600;color:var(--ink2)}
+.mc .bx.miss{border:1.5px dashed #F0A37C;background:#FFF7F2}
+.mc .bx.miss h6{color:#C2410C}
+.mc .ch{display:inline-block;font-size:12px;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid #E3E6EB;margin:0 4px 4px 0;animation:pop .35s ease}
+.mc .ch.dup{background:#FFF1E6;border-color:#F5C29E;color:#B4480C}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+/* 拆法卡片 */
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px -60px 8px}
+.ways .w{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.ways .w b{display:block;font-size:14px;margin-bottom:4px}
+.ways .w p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.65}
+.ways .w .eg{margin-top:8px;font-size:12px;color:var(--ink3)}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px -60px 8px}
+.rules .rl{border-radius:12px;padding:14px;background:#F6F8FB}
+.rules .rl b{display:block;font-size:14px;margin-bottom:4px}
+.rules .rl p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.65}
+@media(max-width:900px){.mc{grid-template-columns:1fr}.mc .opts{border-right:0;border-bottom:1px solid var(--line)}.ways,.rules{margin:18px 0 8px}.rules{grid-template-columns:1fr 1fr}.mem .t{width:26px;height:38px;font-size:18px}.mem .tiles{gap:6px 10px}.exseg{margin-left:0}}
+@media(max-width:700px){.demo .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.demo .seg button{white-space:nowrap;padding:4px 10px}.tree .lv{gap:6px;flex-wrap:nowrap;width:100%}.tree .col{min-width:0;flex:1}.tree .nd{padding:8px 6px;font-size:12px}.tree .nd.top{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.bd .nt,.tree .nd,.mc .ch{transition:none;animation:none}}
 </style>
 </head>
 <body data-page="structured-thinking">
@@ -43,97 +84,135 @@
  </div>
  <article>
   <p>This one is a bit of a detour, but it helped me a lot. Years ago I took a small class on structured thinking. Later, building design systems, leading teams and writing proposals, I found I was using it everywhere.</p>
-  <p>It isn’t new, and AI won’t make it obsolete. If anything, the more AI produces, the more people need a way to sort it out.</p>
+  <p>It isn’t new, and AI won’t make it obsolete. The more AI produces, the more people need a way to sort it out.</p>
 
   <h2>Why your head gets messy</h2>
   <p>A quick experiment:</p>
  </article>
  <div class="demo" id="memDemo">
-  <div class="bar"><span>Look at each for 3 seconds, then try to write it down</span><span class="seg" id="memSeg"><button data-v="a">Set one</button><button data-v="b">Set two</button></span></div>
-  <div class="mem"><div class="dg hid" id="memDg">··· ··· ··· ··· ···</div><div class="tm" id="memTm">Press a button above to start</div></div>
-  <div class="cap" id="memCap">Both sets are the same 15 digits; the second is just arranged in a pattern.</div>
+  <div class="bar"><span>Look at each for 3 seconds, then try to recall it</span><span class="seg" id="memSeg"><button data-v="a">Show set one</button><button data-v="b">Show set two</button></span></div>
+  <div class="mem"><div class="tiles hid" id="memTiles"></div><div class="bar2"><i id="memBar"></i></div><div class="tm" id="memTm">Press a button above to start</div></div>
+  <div class="cap" id="memCap">Both sets are the same 15 digits.</div>
  </div>
  <article>
-  <p>The second set is much easier. Not fewer digits, just a pattern. The brain has two habits with information: <strong>it can’t take too much at once, and it likes patterns.</strong></p>
+  <p>The second set is much easier. Same digits, just a pattern. The brain has two habits with information: <strong>it can’t take too much at once, and it likes patterns.</strong></p>
   <p>Work is the same. Requests, feedback and opinions arrive together and your head gets messy. Not because you’re slow, but because nothing has been put into a structure yet. Find the structure, drop the pieces in, and it gets lighter.</p>
   <p>I’ve come to believe this: very few people think clearly and still speak unclearly. If you can’t say it clearly, you probably haven’t thought it through.</p>
 
+  <h2>What a good structure looks like</h2>
+  <p>The most systematic account of structured thinking is Barbara Minto’s Pyramid Principle. A good structure is like a pyramid, with four traits:</p>
+ </article>
+ <div class="rules"><div class="rl"><b>Conclusion first</b><p>Say the conclusion, then why. The listener knows what you want from the first sentence.</p></div><div class="rl"><b>Top summarises bottom</b><p>Each level summarises the one below and is supported by it.</p></div><div class="rl"><b>Group by kind</b><p>Things on one level belong together and are sorted by one rule.</p></div><div class="rl"><b>Logical order</b><p>Within a group, order by time, structure or importance.</p></div></div>
+ <article>
+  <p>Levels relate as question and answer: a point above makes the reader ask “why?” or “how?”, and the level below answers. Items on one level are either parallel reasons or a chain of reasoning.</p>
+
   <h2>Two ways to find a structure</h2>
   <h3>Top down: framework first, then fill it</h3>
-  <p>When you know the framework, start with the conclusion, then the reasons, then the evidence. Proposals and reports mostly follow this order.</p>
+  <p>When you already have a conclusion, give it first, then the reasons, then the evidence. Proposals and reports mostly follow this order.</p>
  </article>
  <div class="demo" id="treeDemo">
-  <div class="bar"><span>Top down: conclusion first, then break it down</span><span class="seg" id="treeSeg"><button class="on" data-v="1">Conclusion</button><button data-v="2">Reasons</button><button data-v="3">Evidence</button></span></div>
-  <div class="tree">
-   <div class="lv"><div class="nd top on" data-l="1">Fix dark mode first this quarter</div></div>
-   <div class="lv"><div class="nd" data-l="2">Users want it</div><div class="nd" data-l="2">Cost is contained</div><div class="nd" data-l="2">Delay compounds</div></div>
-   <div class="lv"><div class="nd" data-l="3">Top of the feedback</div><div class="nd" data-l="3">Only the semantic layer</div><div class="nd" data-l="3">New pages keep coming</div></div>
-  </div>
+  <div class="bar"><span class="seg" id="treeSeg"><button class="on" data-v="1">① Conclusion</button><button data-v="2">② Reasons</button><button data-v="3">③ Evidence</button></span><span class="seg exseg" id="treeEx"><button class="on" data-v="life">Everyday</button><button data-v="ds">Component library</button></span></div>
+  <div class="tree" id="tree"></div>
+  <div class="cap">Each level summarises the one below; each level below answers “why?” for the one above.</div>
  </div>
  <article>
+  <p>To open a report, there’s a small pattern called SCQA: <strong>Situation</strong> (what everyone agrees on), <strong>Complication</strong> (what went wrong), <strong>Question</strong> (what we need to answer), then the <strong>Answer</strong>, which is the top of the pyramid.</p>
+
   <h3>Bottom up: write everything, then group</h3>
   <p>When you don’t know the framework, go from the bottom up, in four steps:</p>
   <ol>
    <li><strong>Write it all down.</strong> Everything you can think of, no judging yet.</li>
-   <li><strong>Group.</strong> Connect the things that are about the same matter.</li>
-   <li><strong>Name the structure.</strong> Give each group a name; check for overlaps and gaps and adjust.</li>
+   <li><strong>Group.</strong> Put together the things about the same matter.</li>
+   <li><strong>Name.</strong> Name each group; check for overlaps and gaps and adjust.</li>
    <li><strong>Fill gaps.</strong> With the structure set, see what each group is missing.</li>
   </ol>
+  <p>Try it first with something everyone has done: packing for a trip. Then switch to the component library and you’ll see it’s the same routine.</p>
  </article>
  <div class="demo" id="bdDemo">
-  <div class="bar"><span>A month after launch, a pile of feedback</span><span class="seg" id="bdSeg"><button class="on" data-v="0">① Write it all down</button><button data-v="1">② Group</button><button data-v="2">③ Name the structure</button><button data-v="3">④ Fill gaps</button></span></div>
-  <div class="bd" id="bd"><div class="gh" data-i="0">Easy to use?<small>find, understand, use right</small></div><div class="gh" data-i="1">Complete?<small>components and states covered</small></div><div class="gh" data-i="2">Kept in sync?<small>updates, sync, match</small></div><div class="nt" data-g="0">Hard to find components</div><div class="nt" data-g="1">Some components lack dark mode</div><div class="nt" data-g="0">Too few examples in the docs</div><div class="nt" data-g="1">Missing a date range picker</div><div class="nt" data-g="2">No one announces updates</div><div class="nt" data-g="1">Table can’t pin columns</div><div class="nt" data-g="2">Design and code don’t match</div><div class="nt" data-g="0">Unsure which button to use</div><div class="nt add" data-g="2" style="opacity:0">Added: no changelog, can’t tell what changed</div></div>
+  <div class="bar"><span class="seg" id="bdSeg"><button class="on" data-v="0">① Write it down</button><button data-v="1">② Group</button><button data-v="2">③ Name</button><button data-v="3">④ Fill gaps</button></span><span class="seg exseg" id="bdEx"><button class="on" data-v="life">Everyday</button><button data-v="ds">Component library</button></span></div>
+  <div class="bd" id="bd"></div>
   <div class="cap" id="bdCap"></div>
  </div>
  <article>
   <h2>MECE: no overlaps, no gaps</h2>
-  <p>There’s a test for whether a grouping is good: MECE, <strong>mutually exclusive, collectively exhaustive</strong>. In plain words, nothing overlaps and nothing is left out.</p>
+  <p>There’s a test for whether a grouping is good: MECE, <strong>mutually exclusive, collectively exhaustive</strong>. In plain words: each thing fits in only one box (no overlaps), and every thing has a box (no gaps).</p>
+  <p>Again, start with everyday life: sorting a wardrobe.</p>
  </article>
  <div class="demo" id="mcDemo">
-  <div class="bar"><span>How would you group components? Pick one</span></div>
-  <div class="mc"><div><button class="opt on" data-i="0">Buttons, form components, red components</button><button class="opt" data-i="1">Input, display, feedback</button><button class="opt" data-i="2">Input, display, feedback, navigation</button></div><div><p class="vd" id="mcVd"></p><p class="ex" id="mcEx"></p></div></div>
+  <div class="bar"><span>Pick a grouping and see where things land</span><span class="seg exseg" id="mcEx"><button class="on" data-v="life">Everyday</button><button data-v="ds">Component library</button></span></div>
+  <div class="mc"><div class="opts" id="mcOpts"></div><div class="viz"><p class="vd" id="mcVd"></p><p class="ex" id="mcExp"></p><div class="boxes" id="mcBoxes"></div></div></div>
  </div>
  <article>
+  <p>See the pattern? Overlaps almost always come from <strong>mixing rules</strong>; gaps almost always come from <strong>not thinking it through</strong>. So when checking a grouping, first ask “am I using one rule?”, then “is anything left without a box?”.</p>
   <p>Perfect MECE is hard. When you can’t get there, at least make sure nothing is left out; overlapping parts can be merged into one group with a more accurate name.</p>
 
+  <h3>Five common ways to split</h3>
+  <p>When you can’t think how to group things, try one of these five; they tend to come out MECE naturally:</p>
+ </article>
+ <div class="ways"><div class="w"><b>Binary split</b><p>Cut into two: yes and no, inside and outside, known and unknown.</p><p class="eg">e.g. new users and returning users</p></div><div class="w"><b>By process</b><p>Split by the order things happen.</p><p class="eg">e.g. browse, add to cart, pay, receive</p></div><div class="w"><b>By component</b><p>Split into its parts.</p><p class="eg">e.g. a component: structure, style, states, copy</p></div><div class="w"><b>By formula</b><p>Split with an equation.</p><p class="eg">e.g. revenue = users × conversion × order value</p></div><div class="w"><b>By matrix</b><p>Cross two dimensions into four boxes.</p><p class="eg">e.g. requests by importance and urgency</p></div></div>
+ <article>
   <h2>What this has to do with design systems</h2>
   <p>Sooner or later you notice that a design system is itself a product of structured thinking:</p>
   <ul>
-   <li>Perceptual and functional patterns split everything into “how it feels” and “what it does”.</li>
-   <li>Token layers (base, semantic, component) are a top-down breakdown.</li>
-   <li>Grouping components by purpose and naming them in one format is a search for a structure with no overlaps and no gaps.</li>
+   <li>Perceptual and functional patterns are a binary split: “how it feels” and “what it does”.</li>
+   <li>Token layers (base, semantic, component) are a top-down breakdown, each level summarising the one below.</li>
+   <li>Grouping components by purpose and naming them category_purpose_state is a search for a structure with no overlaps and no gaps.</li>
   </ul>
   <p>Writing guidelines for AI is the same. A well-structured guideline is easy for AI to read and search; a messy one is hard even for people, let alone AI.</p>
 
   <h2>How to practise</h2>
-  <p>Understanding isn’t the same as using. Pick something on your desk, such as a brief, a pile of feedback or a retrospective, and sort it top down or bottom up. With practice, it becomes a habit.</p>
+  <p>Understanding isn’t the same as using. Pick something on your desk, such as a brief, a pile of feedback or a retrospective, sort it top down or bottom up, then check it with MECE. With practice, it becomes a habit.</p>
   <p class="tbd">TBD: something you once untangled with structured thinking.</p>
  </article>
  <div class="pager"></div>
 </div></main>
 <script>
 (function(){
- const A=[3,9,1,7,4,0,8,2,6,5,1,9,3,7,2],B=[1,2,3,4,5,6,7,8,9,0,1,2,3,4,5];
- const dg=document.getElementById('memDg'),tm=document.getElementById('memTm');let t=null;
- document.getElementById('memSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearInterval(t);const arr=b.dataset.v==='a'?A:B;
-  dg.textContent=arr.join('').replace(/(.{3})/g,'$1 ').trim();dg.classList.remove('hid');let n=3;tm.textContent=n+' s';
-  t=setInterval(()=>{n--;if(n>0){tm.textContent=n+' s'}else{clearInterval(t);dg.classList.add('hid');tm.textContent='Time’s up. How many do you remember?'}},1000)};
- const OP=[["Overlapping: not mutually exclusive", "no", "“Red” sorts by colour while the other two sort by purpose. A red button fits in two groups at once."], ["Gaps: not collectively exhaustive", "no", "One rule now, but where do navigation, tabs and pagination go? Nowhere, so a group is missing."], ["No overlaps, no gaps", "ok", "One rule (purpose); every component fits into exactly one group. That’s MECE."]];
- function mc(i){document.querySelectorAll('#mcDemo .opt').forEach(o=>o.classList.toggle('on',+o.dataset.i===i));const v=document.getElementById('mcVd');v.textContent=(OP[i][1]==='ok'?'✓ ':'✗ ')+OP[i][0];v.className='vd '+OP[i][1];document.getElementById('mcEx').textContent=OP[i][2]}
- document.querySelector('#mcDemo .mc > div').onclick=e=>{const b=e.target.closest('.opt');if(b)mc(+b.dataset.i)};mc(0);
- const CAPS=["Step one: write down whatever comes to mind; don’t sort yet.", "Step two: put together the ones about the same matter.", "Step three: name each group. All three use one rule, with no overlaps or gaps.", "Step four: see what each group is missing, such as a changelog under “kept in sync”."];
- const box=document.getElementById('bd'),N=[...box.querySelectorAll('.nt')],H=[...box.querySelectorAll('.gh')];
- const scat=[[3,8],[52,4],[28,30],[70,28],[8,58],[46,56],[74,62],[30,80]];
- function lay(s){const W=box.clientWidth,Hh=box.clientHeight,col=W<700;
-  N.forEach((n,i)=>{const add=n.classList.contains('add');n.classList.remove('g0','g1','g2');
-   if(s===0||(add&&s<3)){if(add){n.style.opacity=0;n.style.left='40%';n.style.top='88%';return}const p=scat[i];n.style.left=p[0]/100*(W-160)+'px';n.style.top=p[1]/100*(Hh-50)+'px';n.style.opacity=1;return}
-   const g=+n.dataset.g;const idx=N.filter(x=>+x.dataset.g===g&&(x.style.opacity!=='0'||x===n)).indexOf(n);
-   const cw=W/3;n.style.left=(col?8:g*cw+(cw-150)/2)+'px';n.style.top=(col?g*170+(s>=2?28:6)+idx*40:(s>=2?58:24)+idx*52)+'px';n.style.opacity=1;if(s>=1)n.classList.add('g'+g)});
-  H.forEach(h=>{h.classList.toggle('on',s>=2);const i=+h.dataset.i,cw=W/3;h.style.left=(col?8:i*cw+(cw-170)/2)+'px';if(col)h.style.top=i*170+'px'});
-  document.getElementById('bdCap').textContent=CAPS[s];document.querySelectorAll('#bdSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===s))}
- let cur=0;document.getElementById('bdSeg').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.v;lay(cur)}};lay(0);addEventListener('resize',()=>lay(cur));
- function tree(l){document.querySelectorAll('#treeDemo .nd').forEach(n=>n.classList.toggle('on',+n.dataset.l<=l));document.querySelectorAll('#treeSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===l))}
- document.getElementById('treeSeg').onclick=e=>{const b=e.target.closest('button');if(b)tree(+b.dataset.v)};tree(1);
+ const D={"bd": {"life": {"notes": [["Passport", 0], ["T-shirt", 1], ["Power bank", 2], ["Toothbrush", 2], ["ID card", 0], ["Jacket", 1], ["Slippers", 1], ["Face wash", 2]], "add": [["Added: bank card", 0], ["Added: charging cable", 2]], "heads": [["Documents & money", "lose these and you’re stuck"], ["To wear", "pack by days"], ["To use", "toiletries and electronics"]]}, "ds": {"notes": [["Hard to find components", 0], ["Some components lack dark mode", 1], ["Too few examples in the docs", 0], ["Missing a date range picker", 1], ["No one announces updates", 2], ["Table can’t pin columns", 1], ["Design and code don’t match", 2], ["Unsure which button to use", 0]], "add": [["Added: no changelog, can’t tell what changed", 2]], "heads": [["Easy to use?", "find, understand, use right"], ["Complete?", "components and states covered"], ["Kept in sync?", "updates, sync, match"]]}}, "caps": {"life": ["Step one: before a trip, write down whatever comes to mind; don’t sort yet.", "Step two: put things of the same kind together.", "Step three: name each group. All three use one rule (what the thing is for), with no overlaps or gaps.", "Step four: ask what each group is missing: a bank card under documents and money, a charging cable under things to use."], "ds": ["Step one: a month after launch, write down all the feedback; don’t sort yet.", "Step two: put together the ones about the same matter.", "Step three: name each group. All three answer the same question: where the library falls short.", "Step four: see what each group is missing, such as a changelog under “kept in sync”."]}, "mc": {"life": {"items": ["White T-shirt", "Red sweater", "Jeans", "Red skirt", "Trench coat", "Sneakers"], "opts": [{"name": "Tops, trousers, red clothes", "ok": false, "v": "Overlaps, and gaps", "ex": "“Red” sorts by colour, the other two by type. The red sweater fits two groups, while the skirt, coat and shoes fit none.", "groups": ["Tops", "Trousers", "Red clothes"], "map": [[0], [0, 2], [1], [2], [], []]}, {"name": "Tops, trousers", "ok": false, "v": "Gaps: not collectively exhaustive", "ex": "One rule now and no overlaps, but where do the skirt, coat and shoes go? Nowhere, so something is missing.", "groups": ["Tops", "Trousers"], "map": [[0], [0], [1], [], [], []]}, {"name": "Tops, bottoms, outerwear, footwear", "ok": true, "v": "No overlaps, no gaps", "ex": "One rule (where it’s worn); every item fits into exactly one group. That’s MECE.", "groups": ["Tops", "Bottoms", "Outerwear", "Footwear"], "map": [[0], [0], [1], [1], [2], [3]]}]}, "ds": {"items": ["Danger button (red)", "Input", "Table", "Alert", "Nav bar", "Tabs"], "opts": [{"name": "Buttons, form components, red components", "ok": false, "v": "Overlaps, and gaps", "ex": "“Red” sorts by colour, the other two by purpose. The danger button fits two groups; table, alert and navigation fit none.", "groups": ["Buttons", "Form components", "Red components"], "map": [[0, 2], [1], [], [], [], []]}, {"name": "Input, display, feedback", "ok": false, "v": "Gaps: not collectively exhaustive", "ex": "One rule (purpose) now, but where do the nav bar and tabs go? Nowhere, so a group is missing.", "groups": ["Input", "Display", "Feedback"], "map": [[0], [0], [1], [2], [], []]}, {"name": "Input, display, feedback, navigation", "ok": true, "v": "No overlaps, no gaps", "ex": "One rule (purpose); every component fits into exactly one group.", "groups": ["Input", "Display", "Feedback", "Navigation"], "map": [[0], [0], [1], [2], [3], [3]]}]}}, "trees": {"life": ["Go hiking this weekend", [["Good weather", "Sat sunny, 22°C"], ["I need it", "No exercise for a month"], ["Company", "A friend is free"]]], "ds": ["Fix dark mode first this quarter", [["Users want it", "Top of the feedback"], ["Cost is contained", "Only the semantic layer"], ["Delay compounds", "New pages keep coming"]]]}, "miss": "Nowhere to go", "done": "Time’s up. How many do you remember?", "memcap": {"a": "Set one: 15 digits, shuffled.", "b": "Set two: the same 15 digits, just arranged in a pattern."}};const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ const segOn=(id,v)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v==String(v)));
+ // 记数字
+ const SETS={a:[[3,9,1,7,4],[0,8,2,6,5],[1,9,3,7,2]],b:[[1,2,3],[4,5,6],[7,8,9],[0,1,2],[3,4,5]]};let mt=null;
+ $('memSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(mt);const k=b.dataset.v,tl=$('memTiles'),bar=$('memBar');segOn('memSeg',k);
+  tl.className='tiles'+(k==='b'?' pat':'');tl.innerHTML=SETS[k].map(g=>'<div class="grp">'+g.map(n=>`<div class="t">${n}</div>`).join('')+'</div>').join('');
+  $('memCap').textContent=D.memcap[k];bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;bar.style.transition='width 3s linear';bar.style.width='100%';$('memTm').textContent='3 s';
+  mt=setTimeout(()=>{tl.classList.add('hid');$('memTm').textContent=D.done},3000)};
+ $('memTiles').innerHTML=SETS.a.map(g=>'<div class="grp">'+g.map(()=>'<div class="t">·</div>').join('')+'</div>').join('');
+ // 树
+ let tl=1,tex='life';
+ function tree(){const t=D.trees[tex];$('tree').innerHTML=`<div class="lv"><div class="nd top ${tl>=1?'on':''}">${esc(t[0])}</div></div><div class="lv">`+t[1].map(r=>`<div class="col"><div class="nd r ${tl>=2?'on':''}">${esc(r[0])}</div><div class="nd ${tl>=3?'on':''}"><small>${esc(r[1])}</small></div></div>`).join('')+'</div>';segOn('treeSeg',tl);segOn('treeEx',tex)}
+ $('treeSeg').onclick=e=>{const b=e.target.closest('button');if(b){tl=+b.dataset.v;tree()}};$('treeEx').onclick=e=>{const b=e.target.closest('button');if(b){tex=b.dataset.v;tree()}};tree();
+ // 便签板
+ const box=$('bd');let st=0,bex='life',N=[],C=[],H=[];
+ function build(){const d=D.bd[bex];box.innerHTML='';C=[0,1,2].map(i=>{const c=document.createElement('div');c.className='col c'+i;box.appendChild(c);return c});
+  H=d.heads.map(h=>{const g=document.createElement('div');g.className='gh';g.innerHTML=esc(h[0])+'<small>'+esc(h[1])+'</small>';box.appendChild(g);return g});
+  N=d.notes.map(n=>({t:n[0],g:n[1],add:false})).concat(d.add.map(n=>({t:n[0],g:n[1],add:true}))).map(o=>{const el=document.createElement('div');el.className='nt'+(o.add?' add':'');el.textContent=o.t;box.appendChild(el);o.el=el;return o});segOn('bdEx',bex)}
+ function lay(){const W=box.clientWidth,mob=W<700,cnt=N.filter(o=>!o.add).length;let Hh;
+  if(st===0){const cols=mob?2:4,rows=Math.ceil(cnt/cols);Hh=rows*(mob?64:70)+40;let k=0;
+   N.forEach((o,i)=>{if(o.add){o.el.style.opacity=0;o.el.style.left=(W/2-75)+'px';o.el.style.top=(Hh-40)+'px';return}const c=k%cols,r=Math.floor(k/cols);k++;const cw=W/cols,w=mob?cw-20:150;o.el.style.width=w+'px';
+    const jx=((i*37)%23)-11,jy=((i*53)%19)-9;o.el.style.left=(c*cw+(cw-w)/2+jx)+'px';o.el.style.top=(22+r*(mob?64:70)+jy)+'px';o.el.style.transform=`rotate(${((i*7)%7)-3}deg)`;o.el.style.opacity=1});
+   C.forEach(c=>c.classList.remove('on'));H.forEach(h=>h.classList.remove('on'))}
+  else{const top0=st>=2?78:20,gap=mob?8:12,rowH=mob?46:52;const show=o=>!o.add||st>=3;
+   const per=[0,1,2].map(g=>N.filter(o=>o.g===g&&show(o)));
+   if(!mob){const cw=(W-40)/3;Hh=top0+Math.max(...per.map(a=>a.length))*rowH+30;
+    C.forEach((c,g)=>{Object.assign(c.style,{left:(20+g*cw+6)+'px',width:(cw-12)+'px',top:'10px',height:(Hh-20)+'px'});c.classList.toggle('on',st>=1)});
+    H.forEach((h,g)=>{Object.assign(h.style,{left:(20+g*cw)+'px',width:cw+'px',top:'20px'});h.classList.toggle('on',st>=2)});
+    N.forEach(o=>{const w=cw-40;o.el.style.width=w+'px';o.el.style.transform='none';if(!show(o)){o.el.style.opacity=0;return}const i=per[o.g].indexOf(o);o.el.style.left=(20+o.g*cw+(cw-w)/2)+'px';o.el.style.top=(top0+i*rowH)+'px';o.el.style.opacity=1})}
+   else{let y=10;const pos={};[0,1,2].forEach(g=>{const hh=(st>=2?64:16)+per[g].length*rowH+8;pos[g]=y;
+     Object.assign(C[g].style,{left:'10px',width:(W-20)+'px',top:y+'px',height:hh+'px'});C[g].classList.toggle('on',true);
+     Object.assign(H[g].style,{left:'10px',width:(W-20)+'px',top:(y+10)+'px'});H[g].classList.toggle('on',st>=2);y+=hh+gap});Hh=y+4;
+    N.forEach(o=>{const w=W-44;o.el.style.width=w+'px';o.el.style.transform='none';if(!show(o)){o.el.style.opacity=0;return}const i=per[o.g].indexOf(o);o.el.style.left='22px';o.el.style.top=(pos[o.g]+(st>=2?62:12)+i*rowH)+'px';o.el.style.opacity=1})}}
+  box.style.height=Hh+'px';$('bdCap').textContent=D.caps[bex][st];segOn('bdSeg',st)}
+ $('bdSeg').onclick=e=>{const b=e.target.closest('button');if(b){st=+b.dataset.v;lay()}};
+ $('bdEx').onclick=e=>{const b=e.target.closest('button');if(b){bex=b.dataset.v;st=0;build();lay()}};
+ build();lay();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(lay,120)});
+ // MECE
+ let mex='life',mi=0;
+ function mc(){const d=D.mc[mex],o=d.opts[mi];$('mcOpts').innerHTML=d.opts.map((x,i)=>`<button class="opt${i===mi?' on':''}" data-i="${i}">${esc(x.name)}</button>`).join('');
+  const v=$('mcVd');v.textContent=(o.ok?'✓ ':'✗ ')+o.v;v.className='vd '+(o.ok?'ok':'no');$('mcExp').textContent=o.ex;
+  const bx=o.groups.map(()=>[]),miss=[];o.map.forEach((gs,i)=>{if(!gs.length)miss.push(i);gs.forEach(g=>bx[g].push([i,gs.length>1]))});
+  $('mcBoxes').innerHTML=o.groups.map((g,k)=>`<div class="bx"><h6>${esc(g)}</h6>`+bx[k].map(([i,dup])=>`<span class="ch${dup?' dup':''}">${dup?'⚠ ':''}${esc(d.items[i])}</span>`).join('')+'</div>').join('')+(miss.length?`<div class="bx miss"><h6>${esc(D.miss)}</h6>`+miss.map(i=>`<span class="ch">${esc(d.items[i])}</span>`).join('')+'</div>':'');segOn('mcEx',mex)}
+ $('mcOpts').onclick=e=>{const b=e.target.closest('.opt');if(b){mi=+b.dataset.i;mc()}};$('mcEx').onclick=e=>{const b=e.target.closest('button');if(b){mex=b.dataset.v;mi=0;mc()}};mc();
 })();
 </script>
 <script src="../notes.js"></script>

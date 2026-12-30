@@ -7,31 +7,72 @@
 <link rel="stylesheet" href="notes.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>article h2{margin-top:40px} .tbd{font-size:14.5px} .aside{color:var(--ink3);font-size:13.5px}
-.mem{padding:22px 20px;text-align:center}
-.mem .dg{font-family:'Inter',ui-monospace,monospace;font-size:28px;letter-spacing:.18em;min-height:44px;font-variant-numeric:tabular-nums;transition:opacity .3s}
-.mem .dg.hid{opacity:.08;filter:blur(6px)}
-.mem .tm{font-size:12.5px;color:var(--ink3);margin-top:8px}
-.bd{position:relative;height:330px;margin:0;overflow:hidden}
-.bd .nt{position:absolute;width:150px;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.45;background:#FFF6CC;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),background .5s}
-.bd .gh{position:absolute;top:10px;width:170px;text-align:center;font-size:13px;font-weight:600;opacity:0;transition:opacity .5s}
-.bd .gh small{display:block;font-weight:400;font-size:11.5px;color:var(--ink3)}
-.bd .gh.on{opacity:1}
-.bd .nt.add{outline:1.5px dashed #2F6FE4;background:#EAF1FF}
-.bd .nt.g0{background:#EAF1FF}.bd .nt.g1{background:#E8F6E0}.bd .nt.g2{background:#FFF1D6}
-.mc{display:grid;grid-template-columns:1fr 1fr}
-.mc > div{padding:18px 20px}
-.mc > div + div{border-left:1px solid var(--line);background:#FCFCFD}
-.mc .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:0 0 8px;font:inherit;font-size:13.5px;cursor:pointer}
-.mc .opt.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.mc .vd{font-size:15px;font-weight:600;margin:0 0 8px}
-.mc .vd.ok{color:#14935F}.mc .vd.no{color:#C2410C}
-.mc .ex{font-size:13.5px;color:var(--ink2);line-height:1.75;margin:0}
-.tree{padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px}
-.tree .lv{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.tree .nd{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;background:#fff;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.demo .bar{row-gap:10px}
+.exseg{margin-left:auto}
+/* 记数字 */
+.mem{padding:26px 20px 22px;text-align:center}
+.mem .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;min-height:56px;transition:filter .35s,opacity .35s}
+.mem .tiles.hid{filter:blur(8px);opacity:.25}
+.mem .grp{display:flex;gap:4px}
+.mem .t{width:34px;height:46px;border-radius:9px;background:#F4F6F9;display:flex;align-items:center;justify-content:center;font:600 22px/1 Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.mem .tiles.pat .t{background:#EAF1FF;color:#1D4FBF}
+.mem .bar2{height:4px;border-radius:2px;background:#EEF0F3;margin:18px auto 8px;max-width:260px;overflow:hidden}
+.mem .bar2 i{display:block;height:100%;width:0;background:var(--ink);transition:width 3s linear}
+.mem .tm{font-size:12.5px;color:var(--ink3)}
+/* 树 */
+.tree{padding:24px 16px 26px;display:flex;flex-direction:column;align-items:center}
+.tree .lv{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;padding-top:22px}
+.tree .lv:first-child{padding-top:0}
+.tree .lv:not(:first-child)::before{content:"";position:absolute;top:0;left:50%;width:1px;height:12px;background:#CDD2DA}
+.tree .lv:not(:first-child)::after{content:"";position:absolute;top:12px;left:16%;right:16%;height:1px;background:#CDD2DA}
+.tree .col{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:120px}
+.tree .nd{border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:13px;background:#fff;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s;text-align:center;box-shadow:0 1px 2px rgba(20,30,60,.04)}
 .tree .nd.on{opacity:1;transform:none}
-.tree .nd.top{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:500}
-@media(max-width:900px){.mc{grid-template-columns:1fr}.mc>div+div{border-left:0;border-top:1px solid var(--line)}.bd{height:520px}}
+.tree .nd.top{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:500;font-size:14px}
+.tree .nd.r{background:#EAF1FF;border-color:#D3E1FF;color:#1D4FBF;font-weight:500}
+.tree .nd small{display:block;font-size:11px;color:var(--ink3);margin-top:2px}
+/* 便签板 */
+.bd{position:relative;margin:0;overflow:hidden;transition:height .5s;background:radial-gradient(circle,#E9ECF1 1px,transparent 1.2px) 0 0/16px 16px}
+.bd .col{position:absolute;top:10px;border-radius:14px;border:1.5px dashed transparent;transition:all .5s;opacity:0}
+.bd .col.on{opacity:1}
+.bd .col.c0.on{background:#EEF4FF;border-color:#D3E1FF}.bd .col.c1.on{background:#EEF8E8;border-color:#CFE8C2}.bd .col.c2.on{background:#FFF5E2;border-color:#F3DDAE}
+.bd .gh{position:absolute;text-align:center;font-size:13.5px;font-weight:600;opacity:0;transition:opacity .5s}
+.bd .gh small{display:block;font-weight:400;font-size:11.5px;color:var(--ink3);margin-top:2px}
+.bd .gh.on{opacity:1}
+.bd .nt{position:absolute;width:150px;padding:9px 11px;border-radius:9px;font-size:12.5px;line-height:1.45;background:#fff;border:1px solid #ECEEF2;box-shadow:0 2px 6px rgba(20,30,60,.07);transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),transform .7s,opacity .4s}
+.bd .nt.add{border:1.5px dashed #2F6FE4;color:#1D4FBF;background:#F5F8FF}
+@media(max-width:700px){.bd .nt{width:calc(100% - 44px)}}
+/* MECE */
+.mc{display:grid;grid-template-columns:240px 1fr}
+.mc .opts{padding:16px;border-right:1px solid var(--line)}
+.mc .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:0 0 8px;font:inherit;font-size:13.5px;cursor:pointer;transition:all .2s}
+.mc .opt:hover{border-color:#C9CED6}
+.mc .opt.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.mc .viz{padding:16px 18px}
+.mc .vd{font-size:15px;font-weight:600;margin:0 0 4px}
+.mc .vd.ok{color:#14935F}.mc .vd.no{color:#C2410C}
+.mc .ex{font-size:13px;color:var(--ink2);line-height:1.7;margin:0 0 12px}
+.mc .boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.mc .bx{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:74px;background:#FCFCFD}
+.mc .bx h6{margin:0 0 6px;font-size:12px;font-weight:600;color:var(--ink2)}
+.mc .bx.miss{border:1.5px dashed #F0A37C;background:#FFF7F2}
+.mc .bx.miss h6{color:#C2410C}
+.mc .ch{display:inline-block;font-size:12px;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid #E3E6EB;margin:0 4px 4px 0;animation:pop .35s ease}
+.mc .ch.dup{background:#FFF1E6;border-color:#F5C29E;color:#B4480C}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+/* 拆法卡片 */
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px -60px 8px}
+.ways .w{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.ways .w b{display:block;font-size:14px;margin-bottom:4px}
+.ways .w p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.65}
+.ways .w .eg{margin-top:8px;font-size:12px;color:var(--ink3)}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px -60px 8px}
+.rules .rl{border-radius:12px;padding:14px;background:#F6F8FB}
+.rules .rl b{display:block;font-size:14px;margin-bottom:4px}
+.rules .rl p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.65}
+@media(max-width:900px){.mc{grid-template-columns:1fr}.mc .opts{border-right:0;border-bottom:1px solid var(--line)}.ways,.rules{margin:18px 0 8px}.rules{grid-template-columns:1fr 1fr}.mem .t{width:26px;height:38px;font-size:18px}.mem .tiles{gap:6px 10px}.exseg{margin-left:0}}
+@media(max-width:700px){.demo .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.demo .seg button{white-space:nowrap;padding:4px 10px}.tree .lv{gap:6px;flex-wrap:nowrap;width:100%}.tree .col{min-width:0;flex:1}.tree .nd{padding:8px 6px;font-size:12px}.tree .nd.top{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.bd .nt,.tree .nd,.mc .ch{transition:none;animation:none}}
 </style>
 </head>
 <body data-page="structured-thinking">
@@ -43,97 +84,135 @@
  </div>
  <article>
   <p>这篇有点跑题，但对我帮助很大。很多年前我上过一个小班课，讲结构化思维。后来做设计系统、带团队、写方案，发现用的全是它。</p>
-  <p>它不是什么新东西，也不会因为 AI 来了就过时。反而是 AI 产出越多，人越需要一个把东西理清楚的办法。</p>
+  <p>它不是新东西，也不会因为 AI 来了就过时。AI 产出越多，人越需要一个把东西理清楚的办法。</p>
 
   <h2>为什么脑子会一团乱</h2>
   <p>先做个小实验：</p>
  </article>
  <div class="demo" id="memDemo">
-  <div class="bar"><span>各看 3 秒，然后试着默写</span><span class="seg" id="memSeg"><button data-v="a">第一组</button><button data-v="b">第二组</button></span></div>
-  <div class="mem"><div class="dg hid" id="memDg">··· ··· ··· ··· ···</div><div class="tm" id="memTm">点上面的按钮开始</div></div>
-  <div class="cap" id="memCap">两组其实是同样的 15 个数字，只是第二组排得有规律。</div>
+  <div class="bar"><span>各看 3 秒，再闭眼默念一遍</span><span class="seg" id="memSeg"><button data-v="a">看第一组</button><button data-v="b">看第二组</button></span></div>
+  <div class="mem"><div class="tiles hid" id="memTiles"></div><div class="bar2"><i id="memBar"></i></div><div class="tm" id="memTm">点上面的按钮开始</div></div>
+  <div class="cap" id="memCap">两组其实是同样的 15 个数字。</div>
  </div>
  <article>
-  <p>第二组好记得多。不是数字变少了，是它有规律了。大脑处理信息有两个习惯：<strong>一次不能塞太多，喜欢有规律的东西。</strong></p>
+  <p>第二组好记得多。数字没变少，只是有了规律。大脑处理信息有两个习惯：<strong>一次不能塞太多，喜欢有规律的东西。</strong></p>
   <p>工作里也一样。需求、反馈、意见一起涌过来，脑子就乱。乱不是因为笨，是因为东西还没放进一个结构里。找到结构，把碎片放进去，脑子就轻松了。</p>
   <p>我越来越相信一句话：很少有人想清楚了却说不清楚。说不清楚，往往是还没想清楚。</p>
 
+  <h2>一个好结构长什么样</h2>
+  <p>把结构化思维讲得最系统的，是芭芭拉·明托的金字塔原理。它说一个好结构像一座金字塔，有四个特点：</p>
+ </article>
+ <div class="rules"><div class="rl"><b>结论先行</b><p>先说结论，再说为什么。听的人第一句话就知道你要什么。</p></div><div class="rl"><b>以上统下</b><p>上一层是下一层的总结，下一层是上一层的支撑。</p></div><div class="rl"><b>归类分组</b><p>同一层的东西属于同一类，用同一个标准分。</p></div><div class="rl"><b>逻辑递进</b><p>同一组里按顺序排：时间、结构，或者重要程度。</p></div></div>
+ <article>
+  <p>上下之间是一问一答的关系：上面抛出一个观点，读的人自然会问「为什么」或「怎么做」，下面一层就回答它。同一层之间要么是并列的几个理由，要么是一环扣一环的推理。</p>
+
   <h2>找结构的两种办法</h2>
   <h3>自上而下：先有框架，再往里放</h3>
-  <p>知道该用什么框架的时候，先给结论，再拆理由，再给证据。写方案、做汇报，基本都是这个顺序。</p>
+  <p>心里已经有结论的时候，先给结论，再拆理由，再给证据。写方案、做汇报，基本都是这个顺序。</p>
  </article>
  <div class="demo" id="treeDemo">
-  <div class="bar"><span>自上而下：先有结论，再往下拆</span><span class="seg" id="treeSeg"><button class="on" data-v="1">结论</button><button data-v="2">理由</button><button data-v="3">证据</button></span></div>
-  <div class="tree">
-   <div class="lv"><div class="nd top on" data-l="1">这个季度先补齐暗色模式</div></div>
-   <div class="lv"><div class="nd" data-l="2">用户要</div><div class="nd" data-l="2">成本可控</div><div class="nd" data-l="2">不做会越欠越多</div></div>
-   <div class="lv"><div class="nd" data-l="3">反馈里排第一</div><div class="nd" data-l="3">只改语义层</div><div class="nd" data-l="3">新页面还在不断加</div></div>
-  </div>
+  <div class="bar"><span class="seg" id="treeSeg"><button class="on" data-v="1">① 结论</button><button data-v="2">② 理由</button><button data-v="3">③ 证据</button></span><span class="seg exseg" id="treeEx"><button class="on" data-v="life">生活例子</button><button data-v="ds">组件库例子</button></span></div>
+  <div class="tree" id="tree"></div>
+  <div class="cap">上面一层是下面的总结，下面一层回答上面的「为什么」。</div>
  </div>
  <article>
+  <p>汇报的开头，还可以用一个小套路，叫 SCQA：先讲<strong>背景</strong>（大家都认同的现状），再讲<strong>冲突</strong>（出了什么问题），引出<strong>问题</strong>（所以我们要回答什么），最后给<strong>答案</strong>。答案就是金字塔的塔尖。</p>
+
   <h3>自下而上：先全写下来，再归纳</h3>
   <p>不知道该用什么框架的时候，就从下往上走，一共四步：</p>
   <ol>
    <li><strong>全写下来。</strong>想到什么写什么，先不评判。</li>
-   <li><strong>连线分组。</strong>把说的是同一件事的连起来。</li>
-   <li><strong>提炼结构。</strong>给每组起个名字，看分组是不是不重不漏，不行就调整。</li>
-   <li><strong>补充遗漏。</strong>结构定了，再看每组下面还缺什么。</li>
+   <li><strong>分组。</strong>把说的是同一件事的放在一起。</li>
+   <li><strong>起名。</strong>给每组起个名字，检查分组是不是不重不漏，不行就调整。</li>
+   <li><strong>补漏。</strong>结构定了，再看每组下面还缺什么。</li>
   </ol>
+  <p>先拿一件人人都做过的事试试：出门旅行收拾行李。再切到组件库的例子，会发现是同一个套路。</p>
  </article>
  <div class="demo" id="bdDemo">
-  <div class="bar"><span>组件库上线一个月，收集到一堆反馈</span><span class="seg" id="bdSeg"><button class="on" data-v="0">① 全写下来</button><button data-v="1">② 连线分组</button><button data-v="2">③ 提炼结构</button><button data-v="3">④ 补充遗漏</button></span></div>
-  <div class="bd" id="bd"><div class="gh" data-i="0">好不好用<small>找得到、看得懂、用得对</small></div><div class="gh" data-i="1">够不够全<small>该有的组件和状态都有</small></div><div class="gh" data-i="2">跟不跟得上<small>更新、同步、对得上</small></div><div class="nt" data-g="0">找组件要翻好几层</div><div class="nt" data-g="1">暗色模式有几个组件没适配</div><div class="nt" data-g="0">文档例子太少</div><div class="nt" data-g="1">缺一个日期范围选择器</div><div class="nt" data-g="2">组件更新了没人通知</div><div class="nt" data-g="1">表格组件不支持固定列</div><div class="nt" data-g="2">设计稿和代码对不上</div><div class="nt" data-g="0">不知道该用哪个按钮</div><div class="nt add" data-g="2" style="opacity:0">补：没有版本记录，不知道改了什么</div></div>
+  <div class="bar"><span class="seg" id="bdSeg"><button class="on" data-v="0">① 全写下来</button><button data-v="1">② 分组</button><button data-v="2">③ 起名</button><button data-v="3">④ 补漏</button></span><span class="seg exseg" id="bdEx"><button class="on" data-v="life">生活例子</button><button data-v="ds">组件库例子</button></span></div>
+  <div class="bd" id="bd"></div>
   <div class="cap" id="bdCap"></div>
  </div>
  <article>
   <h2>MECE：不重不漏</h2>
-  <p>分组好不好，有一个检验标准，叫 MECE：<strong>相互独立、完全穷尽</strong>。说人话就是不重叠、不遗漏。</p>
+  <p>分组好不好，有一个检验标准，叫 MECE：<strong>相互独立、完全穷尽</strong>。说人话就是两条：每样东西只能放进一格（不重），每样东西都有格可放（不漏）。</p>
+  <p>还是先从生活说起：整理衣柜。</p>
  </article>
  <div class="demo" id="mcDemo">
-  <div class="bar"><span>怎么给组件分类？选一个方案看看</span></div>
-  <div class="mc"><div><button class="opt on" data-i="0">按钮、表单组件、红色的组件</button><button class="opt" data-i="1">输入、展示、反馈</button><button class="opt" data-i="2">输入、展示、反馈、导航</button></div><div><p class="vd" id="mcVd"></p><p class="ex" id="mcEx"></p></div></div>
+  <div class="bar"><span>选一个分类方案，看东西放不放得下</span><span class="seg exseg" id="mcEx"><button class="on" data-v="life">生活例子</button><button data-v="ds">组件库例子</button></span></div>
+  <div class="mc"><div class="opts" id="mcOpts"></div><div class="viz"><p class="vd" id="mcVd"></p><p class="ex" id="mcExp"></p><div class="boxes" id="mcBoxes"></div></div></div>
  </div>
  <article>
-  <p>做到完全 MECE 很难。做不到的时候，至少先保证不遗漏；重叠的部分，可以合并成一组，再换个更准确的名字。</p>
+  <p>看出规律了吗？重叠，几乎都是因为<strong>分类标准混在一起</strong>；遗漏，几乎都是因为<strong>没想全</strong>。所以检查一个分类，先问「我用的是不是同一个标准」，再问「有没有东西没地方放」。</p>
+  <p>完全做到 MECE 很难。做不到的时候，至少先保证不遗漏；重叠的部分，可以合并成一组，再换个更准确的名字。</p>
 
+  <h3>五种常用的拆法</h3>
+  <p>想不出怎么分的时候，可以从这五种里挑一种试试，它们天然比较容易做到不重不漏：</p>
+ </article>
+ <div class="ways"><div class="w"><b>二分法</b><p>一刀切成两半：是和否、内和外、已知和未知。</p><p class="eg">例：用户分成新用户和老用户</p></div><div class="w"><b>过程法</b><p>按事情发生的先后拆。</p><p class="eg">例：下单分成浏览、加购、支付、收货</p></div><div class="w"><b>要素法</b><p>按组成部分拆。</p><p class="eg">例：一个组件拆成结构、样式、状态、文案</p></div><div class="w"><b>公式法</b><p>用一个等式拆。</p><p class="eg">例：收入 = 用户数 × 转化率 × 客单价</p></div><div class="w"><b>矩阵法</b><p>两个维度交叉，得到四格。</p><p class="eg">例：按重要、紧急把需求排进四格</p></div></div>
+ <article>
   <h2>和设计系统有什么关系</h2>
   <p>做着做着就会发现，设计系统本身就是结构化思维的产物：</p>
   <ul>
-   <li>感知模式和功能模式，是把设计系统里的东西分成「给人什么感觉」和「是做什么的」两组。</li>
-   <li>Token 的基础层、语义层、组件层，是自上而下的拆解。</li>
-   <li>组件按用途分类、命名统一格式，都是在找一个不重不漏的结构。</li>
+   <li>感知模式和功能模式，是用二分法把设计系统里的东西分成「给人什么感觉」和「是做什么的」。</li>
+   <li>Token 的基础层、语义层、组件层，是自上而下的拆解，以上统下。</li>
+   <li>组件按用途分类、命名统一成「类目_用途_状态」，都是在找一个不重不漏的结构。</li>
   </ul>
   <p>给 AI 写规范也一样。结构清楚的规范，AI 读得懂、找得到；一锅粥的规范，人都看不下去，别说 AI。</p>
 
   <h2>怎么练</h2>
-  <p>听懂不等于会用。找一件手头的事，比如一份需求、一堆反馈、一次复盘，试着用自上而下或自下而上的方法理一遍。练多了，就成了习惯。</p>
+  <p>听懂不等于会用。找一件手头的事，比如一份需求、一堆反馈、一次复盘，试着用自上而下或自下而上理一遍，再用 MECE 检查一下。练多了，就成了习惯。</p>
   <p class="tbd">待补：你自己用结构化思维理清过的一件事。</p>
  </article>
  <div class="pager"></div>
 </div></main>
 <script>
 (function(){
- const A=[3,9,1,7,4,0,8,2,6,5,1,9,3,7,2],B=[1,2,3,4,5,6,7,8,9,0,1,2,3,4,5];
- const dg=document.getElementById('memDg'),tm=document.getElementById('memTm');let t=null;
- document.getElementById('memSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearInterval(t);const arr=b.dataset.v==='a'?A:B;
-  dg.textContent=arr.join('').replace(/(.{3})/g,'$1 ').trim();dg.classList.remove('hid');let n=3;tm.textContent=n+' s';
-  t=setInterval(()=>{n--;if(n>0){tm.textContent=n+' s'}else{clearInterval(t);dg.classList.add('hid');tm.textContent='时间到。还记得几个？'}},1000)};
- const OP=[["有重叠，不相互独立", "no", "「红色的」是按颜色分，前两个是按用途分，标准混在一起。一个红色按钮该放哪一组？两边都能放。"], ["有遗漏，不完全穷尽", "no", "标准统一了，但导航、标签页、分页放哪？没地方放，说明漏了一类。"], ["不重不漏", "ok", "同一个标准（用途），每个组件都能放进且只能放进一组。这就是 MECE。"]];
- function mc(i){document.querySelectorAll('#mcDemo .opt').forEach(o=>o.classList.toggle('on',+o.dataset.i===i));const v=document.getElementById('mcVd');v.textContent=(OP[i][1]==='ok'?'✓ ':'✗ ')+OP[i][0];v.className='vd '+OP[i][1];document.getElementById('mcEx').textContent=OP[i][2]}
- document.querySelector('#mcDemo .mc > div').onclick=e=>{const b=e.target.closest('.opt');if(b)mc(+b.dataset.i)};mc(0);
- const CAPS=["第一步：想到什么写什么，先别分类。", "第二步：说的是同一件事的，放到一起。", "第三步：给每组起名字。三组用的是同一个标准，不重不漏。", "第四步：看每组还缺什么，比如「跟不跟得上」里漏了版本记录。"];
- const box=document.getElementById('bd'),N=[...box.querySelectorAll('.nt')],H=[...box.querySelectorAll('.gh')];
- const scat=[[3,8],[52,4],[28,30],[70,28],[8,58],[46,56],[74,62],[30,80]];
- function lay(s){const W=box.clientWidth,Hh=box.clientHeight,col=W<700;
-  N.forEach((n,i)=>{const add=n.classList.contains('add');n.classList.remove('g0','g1','g2');
-   if(s===0||(add&&s<3)){if(add){n.style.opacity=0;n.style.left='40%';n.style.top='88%';return}const p=scat[i];n.style.left=p[0]/100*(W-160)+'px';n.style.top=p[1]/100*(Hh-50)+'px';n.style.opacity=1;return}
-   const g=+n.dataset.g;const idx=N.filter(x=>+x.dataset.g===g&&(x.style.opacity!=='0'||x===n)).indexOf(n);
-   const cw=W/3;n.style.left=(col?8:g*cw+(cw-150)/2)+'px';n.style.top=(col?g*170+(s>=2?28:6)+idx*40:(s>=2?58:24)+idx*52)+'px';n.style.opacity=1;if(s>=1)n.classList.add('g'+g)});
-  H.forEach(h=>{h.classList.toggle('on',s>=2);const i=+h.dataset.i,cw=W/3;h.style.left=(col?8:i*cw+(cw-170)/2)+'px';if(col)h.style.top=i*170+'px'});
-  document.getElementById('bdCap').textContent=CAPS[s];document.querySelectorAll('#bdSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===s))}
- let cur=0;document.getElementById('bdSeg').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.v;lay(cur)}};lay(0);addEventListener('resize',()=>lay(cur));
- function tree(l){document.querySelectorAll('#treeDemo .nd').forEach(n=>n.classList.toggle('on',+n.dataset.l<=l));document.querySelectorAll('#treeSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===l))}
- document.getElementById('treeSeg').onclick=e=>{const b=e.target.closest('button');if(b)tree(+b.dataset.v)};tree(1);
+ const D={"bd": {"life": {"notes": [["护照", 0], ["T 恤", 1], ["充电宝", 2], ["牙刷", 2], ["身份证", 0], ["外套", 1], ["拖鞋", 1], ["洗面奶", 2]], "add": [["补：银行卡", 0], ["补：充电线", 2]], "heads": [["证件和钱", "丢了就走不了"], ["穿的", "按天数准备"], ["用的", "洗漱和电子"]]}, "ds": {"notes": [["找组件要翻好几层", 0], ["暗色模式有几个组件没适配", 1], ["文档例子太少", 0], ["缺一个日期范围选择器", 1], ["组件更新了没人通知", 2], ["表格不支持固定列", 1], ["设计稿和代码对不上", 2], ["不知道该用哪个按钮", 0]], "add": [["补：没有版本记录，不知道改了什么", 2]], "heads": [["好不好用", "找得到、看得懂、用得对"], ["够不够全", "该有的组件和状态都有"], ["跟不跟得上", "更新、同步、对得上"]]}}, "caps": {"life": ["第一步：出门前，想到什么写什么，先别分类。", "第二步：同一类的东西放在一起。", "第三步：给每组起个名字。三组用的是同一个标准（东西的用途），不重不漏。", "第四步：对着每组想一想还缺什么：证件和钱里漏了银行卡，用的里面漏了充电线。"], "ds": ["第一步：组件库上线一个月，把收到的反馈全写下来，先别分类。", "第二步：说的是同一件事的，放在一起。", "第三步：给每组起名字。三组都在回答同一个问题：组件库哪里不够好。", "第四步：看每组还缺什么，比如「跟不跟得上」里漏了版本记录。"]}, "mc": {"life": {"items": ["白 T 恤", "红毛衣", "牛仔裤", "红裙子", "风衣", "运动鞋"], "opts": [{"name": "上衣、裤子、红色的衣服", "ok": false, "v": "有重叠，也有遗漏", "ex": "「红色的」按颜色分，前两个按款式分，标准混在一起，红毛衣两边都能放；裙子、风衣、鞋又没地方放。", "groups": ["上衣", "裤子", "红色的衣服"], "map": [[0], [0, 2], [1], [2], [], []]}, {"name": "上衣、裤子", "ok": false, "v": "有遗漏，不完全穷尽", "ex": "标准统一了，不重了，但裙子、风衣、鞋放哪？没地方放，说明漏了。", "groups": ["上衣", "裤子"], "map": [[0], [0], [1], [], [], []]}, {"name": "上装、下装、外套、鞋袜", "ok": true, "v": "不重不漏", "ex": "同一个标准（穿在哪），每件衣服都能放进、而且只能放进一格。这就是 MECE。", "groups": ["上装", "下装", "外套", "鞋袜"], "map": [[0], [0], [1], [1], [2], [3]]}]}, "ds": {"items": ["危险按钮（红色）", "输入框", "表格", "提示条", "导航栏", "标签页"], "opts": [{"name": "按钮、表单组件、红色的组件", "ok": false, "v": "有重叠，也有遗漏", "ex": "「红色的」按颜色分，前两个按用途分。危险按钮两边都能放；表格、提示条、导航又都没地方去。", "groups": ["按钮", "表单组件", "红色的组件"], "map": [[0, 2], [1], [], [], [], []]}, {"name": "输入、展示、反馈", "ok": false, "v": "有遗漏，不完全穷尽", "ex": "标准统一成用途了，但导航栏、标签页放哪？没地方放，说明漏了一类。", "groups": ["输入", "展示", "反馈"], "map": [[0], [0], [1], [2], [], []]}, {"name": "输入、展示、反馈、导航", "ok": true, "v": "不重不漏", "ex": "同一个标准（用途），每个组件都能放进、而且只能放进一组。", "groups": ["输入", "展示", "反馈", "导航"], "map": [[0], [0], [1], [2], [3], [3]]}]}}, "trees": {"life": ["这个周末去爬山", [["天气好", "周六晴，22°C"], ["身体需要", "一个月没运动了"], ["有人一起", "朋友正好有空"]]], "ds": ["这个季度先补齐暗色模式", [["用户要", "反馈里排第一"], ["成本可控", "只改语义层"], ["不做越欠越多", "新页面还在不断加"]]]}, "miss": "放不下", "done": "时间到。还记得几个？", "memcap": {"a": "第一组：打乱的 15 个数字。", "b": "第二组：同样的 15 个数字，只是排得有规律。"}};const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ const segOn=(id,v)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v==String(v)));
+ // 记数字
+ const SETS={a:[[3,9,1,7,4],[0,8,2,6,5],[1,9,3,7,2]],b:[[1,2,3],[4,5,6],[7,8,9],[0,1,2],[3,4,5]]};let mt=null;
+ $('memSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(mt);const k=b.dataset.v,tl=$('memTiles'),bar=$('memBar');segOn('memSeg',k);
+  tl.className='tiles'+(k==='b'?' pat':'');tl.innerHTML=SETS[k].map(g=>'<div class="grp">'+g.map(n=>`<div class="t">${n}</div>`).join('')+'</div>').join('');
+  $('memCap').textContent=D.memcap[k];bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;bar.style.transition='width 3s linear';bar.style.width='100%';$('memTm').textContent='3 s';
+  mt=setTimeout(()=>{tl.classList.add('hid');$('memTm').textContent=D.done},3000)};
+ $('memTiles').innerHTML=SETS.a.map(g=>'<div class="grp">'+g.map(()=>'<div class="t">·</div>').join('')+'</div>').join('');
+ // 树
+ let tl=1,tex='life';
+ function tree(){const t=D.trees[tex];$('tree').innerHTML=`<div class="lv"><div class="nd top ${tl>=1?'on':''}">${esc(t[0])}</div></div><div class="lv">`+t[1].map(r=>`<div class="col"><div class="nd r ${tl>=2?'on':''}">${esc(r[0])}</div><div class="nd ${tl>=3?'on':''}"><small>${esc(r[1])}</small></div></div>`).join('')+'</div>';segOn('treeSeg',tl);segOn('treeEx',tex)}
+ $('treeSeg').onclick=e=>{const b=e.target.closest('button');if(b){tl=+b.dataset.v;tree()}};$('treeEx').onclick=e=>{const b=e.target.closest('button');if(b){tex=b.dataset.v;tree()}};tree();
+ // 便签板
+ const box=$('bd');let st=0,bex='life',N=[],C=[],H=[];
+ function build(){const d=D.bd[bex];box.innerHTML='';C=[0,1,2].map(i=>{const c=document.createElement('div');c.className='col c'+i;box.appendChild(c);return c});
+  H=d.heads.map(h=>{const g=document.createElement('div');g.className='gh';g.innerHTML=esc(h[0])+'<small>'+esc(h[1])+'</small>';box.appendChild(g);return g});
+  N=d.notes.map(n=>({t:n[0],g:n[1],add:false})).concat(d.add.map(n=>({t:n[0],g:n[1],add:true}))).map(o=>{const el=document.createElement('div');el.className='nt'+(o.add?' add':'');el.textContent=o.t;box.appendChild(el);o.el=el;return o});segOn('bdEx',bex)}
+ function lay(){const W=box.clientWidth,mob=W<700,cnt=N.filter(o=>!o.add).length;let Hh;
+  if(st===0){const cols=mob?2:4,rows=Math.ceil(cnt/cols);Hh=rows*(mob?64:70)+40;let k=0;
+   N.forEach((o,i)=>{if(o.add){o.el.style.opacity=0;o.el.style.left=(W/2-75)+'px';o.el.style.top=(Hh-40)+'px';return}const c=k%cols,r=Math.floor(k/cols);k++;const cw=W/cols,w=mob?cw-20:150;o.el.style.width=w+'px';
+    const jx=((i*37)%23)-11,jy=((i*53)%19)-9;o.el.style.left=(c*cw+(cw-w)/2+jx)+'px';o.el.style.top=(22+r*(mob?64:70)+jy)+'px';o.el.style.transform=`rotate(${((i*7)%7)-3}deg)`;o.el.style.opacity=1});
+   C.forEach(c=>c.classList.remove('on'));H.forEach(h=>h.classList.remove('on'))}
+  else{const top0=st>=2?78:20,gap=mob?8:12,rowH=mob?46:52;const show=o=>!o.add||st>=3;
+   const per=[0,1,2].map(g=>N.filter(o=>o.g===g&&show(o)));
+   if(!mob){const cw=(W-40)/3;Hh=top0+Math.max(...per.map(a=>a.length))*rowH+30;
+    C.forEach((c,g)=>{Object.assign(c.style,{left:(20+g*cw+6)+'px',width:(cw-12)+'px',top:'10px',height:(Hh-20)+'px'});c.classList.toggle('on',st>=1)});
+    H.forEach((h,g)=>{Object.assign(h.style,{left:(20+g*cw)+'px',width:cw+'px',top:'20px'});h.classList.toggle('on',st>=2)});
+    N.forEach(o=>{const w=cw-40;o.el.style.width=w+'px';o.el.style.transform='none';if(!show(o)){o.el.style.opacity=0;return}const i=per[o.g].indexOf(o);o.el.style.left=(20+o.g*cw+(cw-w)/2)+'px';o.el.style.top=(top0+i*rowH)+'px';o.el.style.opacity=1})}
+   else{let y=10;const pos={};[0,1,2].forEach(g=>{const hh=(st>=2?64:16)+per[g].length*rowH+8;pos[g]=y;
+     Object.assign(C[g].style,{left:'10px',width:(W-20)+'px',top:y+'px',height:hh+'px'});C[g].classList.toggle('on',true);
+     Object.assign(H[g].style,{left:'10px',width:(W-20)+'px',top:(y+10)+'px'});H[g].classList.toggle('on',st>=2);y+=hh+gap});Hh=y+4;
+    N.forEach(o=>{const w=W-44;o.el.style.width=w+'px';o.el.style.transform='none';if(!show(o)){o.el.style.opacity=0;return}const i=per[o.g].indexOf(o);o.el.style.left='22px';o.el.style.top=(pos[o.g]+(st>=2?62:12)+i*rowH)+'px';o.el.style.opacity=1})}}
+  box.style.height=Hh+'px';$('bdCap').textContent=D.caps[bex][st];segOn('bdSeg',st)}
+ $('bdSeg').onclick=e=>{const b=e.target.closest('button');if(b){st=+b.dataset.v;lay()}};
+ $('bdEx').onclick=e=>{const b=e.target.closest('button');if(b){bex=b.dataset.v;st=0;build();lay()}};
+ build();lay();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(lay,120)});
+ // MECE
+ let mex='life',mi=0;
+ function mc(){const d=D.mc[mex],o=d.opts[mi];$('mcOpts').innerHTML=d.opts.map((x,i)=>`<button class="opt${i===mi?' on':''}" data-i="${i}">${esc(x.name)}</button>`).join('');
+  const v=$('mcVd');v.textContent=(o.ok?'✓ ':'✗ ')+o.v;v.className='vd '+(o.ok?'ok':'no');$('mcExp').textContent=o.ex;
+  const bx=o.groups.map(()=>[]),miss=[];o.map.forEach((gs,i)=>{if(!gs.length)miss.push(i);gs.forEach(g=>bx[g].push([i,gs.length>1]))});
+  $('mcBoxes').innerHTML=o.groups.map((g,k)=>`<div class="bx"><h6>${esc(g)}</h6>`+bx[k].map(([i,dup])=>`<span class="ch${dup?' dup':''}">${dup?'⚠ ':''}${esc(d.items[i])}</span>`).join('')+'</div>').join('')+(miss.length?`<div class="bx miss"><h6>${esc(D.miss)}</h6>`+miss.map(i=>`<span class="ch">${esc(d.items[i])}</span>`).join('')+'</div>':'');segOn('mcEx',mex)}
+ $('mcOpts').onclick=e=>{const b=e.target.closest('.opt');if(b){mi=+b.dataset.i;mc()}};$('mcEx').onclick=e=>{const b=e.target.closest('button');if(b){mex=b.dataset.v;mi=0;mc()}};mc();
 })();
 </script>
 <script src="notes.js"></script>
