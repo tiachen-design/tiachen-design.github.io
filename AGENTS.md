@@ -31,7 +31,7 @@
 ## notes 的写法
 
 - 章节目录在 `notes/notes.js` 顶部的 `window.NOTES`，侧栏和上下篇自动生成。新页面要加进目录，并带 noindex。
-- 已写完正文的页面（目录里第 5 个字段为 true，如 `color.html` `typography.html` `prologue.html` `still-needed.html` `those-years.html`）不要整页重写。
+- 已写完正文的页面（目录里第 5 个字段为 true，如 `color.html` `typography.html` `structured-thinking.html` `prologue.html` `still-needed.html` `those-years.html`）不要整页重写。
 - 文风：冷淡、专业、朴实，带一点自嘲式的幽默，不浮夸、不喊口号。观点只写 Tia 说过的，没说过的留灰色「待补」（`class="tbd"`）。
 - 不用 01、02 这类序号。
 
