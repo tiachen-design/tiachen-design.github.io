@@ -12,7 +12,7 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
  const flat=[];N.parts.forEach(p=>p.items.forEach(i=>flat.push([...i,p])));
  const cur=flat.find(i=>i[1]===here);
  // 正式站只公开这几页，其余显示「还在写」；测试版和本地预览照常显示草稿
- const PUB=['','prologue','structured-thinking'];
+ const PUB=['','prologue','still-needed','structured-thinking','resources'];
  const DRAFT=/\/staging\//.test(location.pathname)||/^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
  const isPub=s=>PUB.includes(s);
  // 统计：填上 GoatCounter 的站点代码后生效（只在正式站计数）
@@ -25,7 +25,7 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
  let h=`<div class="top"><a class="home" href="./"><b class="mk" aria-hidden="true"></b>${L.name}</a>${sw}</div>`;
  N.parts.forEach(p=>{const c=C[p.k]||C['序'];const solo=p.items.length===1&&(p.items[0][2]===p.t||p.items[0][5]===p.t);
   h+=`<div class="grp">${solo?'':`<div class="gl">${p.t}</div>`}`;
-  p.items.forEach(i=>{h+=`<a class="it${i[1]===here?' on':''}${(DRAFT?i[4]:isPub(i[1]))?' ok':''}" href="${i[1]}.html"><i class="ti ti-${IC[i[1]]||'file'}" aria-hidden="true"></i><span>${i[5]||i[2]}</span></a>`});
+  p.items.forEach(i=>{h+=`<a class="it${i[1]===here?' on':''}${(DRAFT?i[4]:isPub(i[1]))?' ok':''}${!DRAFT&&!isPub(i[1])?' wip':''}" href="${i[1]}.html"><i class="ti ti-${IC[i[1]]||'file'}" aria-hidden="true"></i><span>${i[5]||i[2]}</span></a>`});
   h+='</div>'});
  side.innerHTML=h;document.body.prepend(side);
  // 点侧栏跳页后，侧栏停在原来的位置，不跳回顶部
@@ -44,9 +44,9 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
   if(!DRAFT){
    [...wrap.children].forEach(el=>{if(!el.classList.contains('hero')&&!el.classList.contains('pager'))el.style.display='none'});
    const key='notes-cg-'+here; let done=false;try{done=!!localStorage.getItem(key)}catch(e){}
-   const T=EN?{h:'Still writing this one',p:'The outline is there and I’m filling it in. Want to read it sooner? Give me a nudge and I’ll move it up.',b:'Nudge me',ok:'Nudged. Thanks!'}:{h:'这篇还在写',p:'框架搭好了，正在慢慢填。想先看这篇的话，催一下，我会优先写。',b:'催更',ok:'收到，谢谢催更'};
+   const T=EN?{h:'Still writing this one',p:'Still writing this one.',b:'Nudge me',ok:'Nudged'}:{h:'这篇还在写',p:'这篇还在写。',b:'催更',ok:'已催更'};
    const em=document.createElement('div');em.className='empty';
-   em.innerHTML=`<i class="ti ti-pencil" aria-hidden="true"></i><b>${T.h}</b><p>${T.p}</p><button type="button"${done?' disabled':''}>${done?T.ok:T.b}</button>`;
+   em.innerHTML=`<i class="ti ti-pencil" aria-hidden="true"></i><span>${T.p}</span><button type="button"${done?' disabled':''}>${done?T.ok:T.b}</button>`;
    wrap.querySelector('.hero').after(em);
    em.querySelector('button').onclick=function(){count('cuigeng/'+here,(EN?'Nudge: ':'催更：')+(cur?cur[2]:here));try{localStorage.setItem(key,'1')}catch(e){}this.textContent=T.ok;this.disabled=true};
    const d=document.querySelector('.hero .draft');if(d)d.remove();

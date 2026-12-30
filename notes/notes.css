@@ -119,12 +119,18 @@ input[type=range]{accent-color:var(--ink)}
 @keyframes mk{to{background-position:100% 100%}}
 @media (prefers-reduced-motion:reduce){.side a.it i.ti,.side a.it span,.side .home .mk{transition:none;animation:none!important;transform:none!important}}
 
-/* 还在写的空状态（正式站） */
-.empty{max-width:440px;margin:24px auto 0;padding:40px 28px 36px;border-radius:24px;background:#F4F4F5;text-align:center}
-.empty i.ti{display:block;font-size:26px;color:var(--ink3);margin-bottom:10px}
-.empty b{display:block;font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px}
-.empty p{margin:0 auto 20px;font-size:14px;line-height:1.75;color:var(--ink2);max-width:320px}
-.empty button{border:0;font:inherit;font-size:13.5px;font-weight:500;color:#fff;background:var(--ink);border-radius:999px;padding:7px 20px;cursor:pointer;transition:opacity .2s,transform .2s}
-.empty button:hover{transform:translateY(-1px)}
-.empty button:disabled{background:#fff;color:var(--ink3);box-shadow:0 1px 1px rgba(32,33,36,.03),0 2px 6px rgba(32,33,36,.05);cursor:default;transform:none}
+/* 还在写（正式站）：一行轻提示 */
+.empty{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin:8px auto 0;padding:14px 0 0;font-size:13.5px;color:var(--ink3);text-align:center}
+.empty i.ti{font-size:15px;color:var(--ink4)}
+.empty button{border:0;background:none;font:inherit;font-size:13px;color:var(--ink2);padding:2px 10px;border-radius:999px;box-shadow:0 0 0 1px #E4E4E7 inset;cursor:pointer;transition:color .15s,box-shadow .15s}
+.empty button:hover{color:var(--ink);box-shadow:0 0 0 1px #C9CACE inset}
+.empty button:disabled{box-shadow:none;color:var(--ink4);cursor:default}
 .draftnote{font-size:12px;color:var(--ink3);text-align:center;margin:0 0 14px}
+/* 「开始之前」的部分导航 */
+.parts{display:grid;gap:4px;margin:14px 0 22px}
+.parts a{display:block;text-decoration:none;padding:10px 14px;border-radius:12px;transition:background .15s}
+.parts a:hover{background:#F4F4F5}
+.parts a b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
+.parts a span{display:block;font-size:13.5px;line-height:1.65;color:var(--ink3)}
+/* 正式站上还没写完的目录项更淡 */
+.side a.it.wip{color:var(--ink4)}.side a.it.wip i.ti{color:#D4D5D8}
