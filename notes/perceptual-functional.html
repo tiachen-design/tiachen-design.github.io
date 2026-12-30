@@ -5,26 +5,87 @@
 <title>一切的源头：感知模式与功能模式 · Tia 的笔记</title>
 <meta name="description" content="一本旧书，讲的是设计系统的第一性原理">
 <link rel="stylesheet" href="notes.css">
+<style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
+article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
+article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{font-weight:600;color:var(--ink);font-size:13.5px;background:#FAFAFA}
+article td{color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
+.pfd .wrap2{padding:18px 20px 20px}
+.pfd .items{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pfd .it{font-size:13px;padding:7px 13px;border-radius:999px;background:#F4F4F5;color:var(--ink2);transition:all .25s}
+.pfd .it.hl{background:var(--ink);color:#fff}
+.pfd .it.dim{opacity:.35}
+.pfd .ex{margin-top:16px;text-align:center;font-size:13.5px;color:var(--ink2);min-height:3.4em;line-height:1.7}</style>
 </head>
 <body data-page="perceptual-functional">
 <main><div class="wrap">
  <div class="hero">
-  <div class="no">设计系统的基础概念</div>
+  <div class="no"></div>
   <h1>一切的源头：感知模式与功能模式</h1>
   <p>一本旧书，讲的是设计系统的第一性原理</p>
  </div>
- <article class="outline">
-  <h2>为什么说它是源头</h2>
-  <ul><li>Alla Kholmatova 的《Design Systems》：我后来做设计系统的思路，几乎都从这本书来</li><li>它讲的东西没有过时，算是设计系统的第一性原理：后面的字体、色彩、图标、组件、规范，都能放进这个框架里</li><li>看 TDesign、Ant Design 这些开源设计系统，也是拿这套框架去拆它们的模式和逻辑</li></ul>
-  <h2>书里的几个关键观点（我的转述，原话待翻书核对）</h2>
-  <ul><li>设计系统不只是一套组件，而是一门大家共用的设计语言</li><li>模式分两类：功能模式和业务、行为相关，回答「它是做什么的」；感知模式是色彩、字体、间距、图标、动效、语气，回答「它给人什么感觉」</li><li>好的系统先有清楚的目的和原则，组件是从原则里长出来的</li><li>共用的语言要靠一起命名、一起维护，才能真的被用起来</li></ul>
+ <article>
+  <p>做设计系统这些年，我反复回到同一本书：Alla Kholmatova 的《Design Systems》。后来的很多思路，几乎都能在这里找到源头。它讲的东西没有过时，算是设计系统的第一性原理。</p>
+  <p>后面讲 Token、字体、色彩、图标、组件、规范，都能放进这本书的框架里。看别人的开源设计系统时，我也是拿这套框架去拆它们的模式和逻辑。</p>
+  <p class="tbd">下面是我的转述，原话待翻书核对。</p>
+
+  <h2>设计系统不只是一套组件</h2>
+  <p>书里一个很重要的观点：设计系统不是一个组件库，也不是一份规范文档，而是一组彼此关联的模式，加上大家一起使用它们的方式。组件库只是工具，真正的系统是团队里那门共同的设计语言。</p>
+  <p>这句话我后来体会了很多遍。组件画得再漂亮，大家说的不是一种话，系统就立不起来。</p>
+
+  <h2>模式分两类</h2>
+  <p>书里把设计系统里的模式分成两类：</p>
+  <table>
+   <tr><th></th><th>功能模式</th><th>感知模式</th></tr>
+   <tr><td>回答什么</td><td>它是做什么的</td><td>它给人什么感觉</td></tr>
+   <tr><td>是什么样的</td><td>看得见、摸得着的界面零件</td><td>贯穿所有零件的风格和气质</td></tr>
+   <tr><td>例子</td><td>按钮、表单、卡片、导航、弹窗</td><td>色彩、字体、间距、图标风格、动效、文案语气</td></tr>
+   <tr><td>和业务的关系</td><td>跟着业务和用户行为走</td><td>跟着品牌走</td></tr>
+  </table>
+  <p>点一下，看看日常界面里的东西分别属于哪一类：</p>
+ </article>
+ <div class="demo pfd" id="pfDemo">
+  <div class="bar"><span class="seg" id="pfSeg"><button class="on" data-v="all">全部</button><button data-v="f">功能模式</button><button data-v="p">感知模式</button></span></div>
+  <div class="wrap2"><div class="items" id="pfItems"></div><div class="ex" id="pfEx"></div></div>
+ </div>
+ <article>
+  <p>同一个按钮，身上其实带着两类东西：它能被点击、提交表单，这是功能；它是圆角还是直角、品牌色是什么、文字怎么写，这是感知。拆开看，才知道哪些该跟着业务变，哪些该跟着品牌守住。</p>
+
+  <h2>先有目的和原则</h2>
+  <p>好的系统不是从组件开始的，是从目的开始的：这个产品要帮谁做什么，希望给人什么感觉。原则从目的里来，组件从原则里长出来。</p>
+  <p>书里也提醒，原则要具体、能用来做取舍。「简洁」「好用」这种谁都不会反对的话，写了等于没写。</p>
+
+  <h2>共同的语言，要一起起名</h2>
+  <p>模式要有名字，名字要写用途，而且最好是大家一起起的。一个人起的名字，别人记不住，也不认；一起讨论出来的名字，才会被真的用起来。</p>
+  <p>这一点放到今天特别有意思：名字不光是给人看的，也是给 AI 看的。一个写清用途的名字，AI 一读就知道该在什么地方用它。</p>
+
+  <h2>系统有松有紧</h2>
+  <p>书里还讲到，系统可以很严格，所有页面必须用规定好的零件；也可以比较松，给一些自由发挥的空间。没有对错，要看团队和产品。金融产品一般偏紧，因为一致和可信最重要；做活动、做营销的页面可以松一点。</p>
+
   <h2>在 AI 下怎么做</h2>
-  <ul><li>感知模式写成 Token 和规则，AI 才能守住品牌</li><li>功能模式写成组件和用法，AI 才能用对</li></ul>
-  <h2 class="tbd">待补</h2>
-  <ul><li class=tbd>待补：你当时最有共鸣的一点</li></ul>
+  <ul>
+   <li><strong>感知模式写成 Token 和规则，</strong>AI 才守得住品牌。它不知道你们的品牌「感觉」是什么，但它能照着变量和规则做。</li>
+   <li><strong>功能模式写成组件和用法，</strong>AI 才用得对。什么场景用哪个组件、怎么组合，写成它读得懂的说明。</li>
+   <li><strong>共同的语言，现在多了一个读者。</strong>以前是设计和开发之间的约定，现在 AI 也要读懂。</li>
+  </ul>
+  <p class="tbd">待补：你当时读这本书，最有共鸣的一点。</p>
  </article>
  <div class="pager"></div>
 </div></main>
 <script src="notes.js"></script>
+<script>
+(function(){
+ const I=[['按钮','f','能点击、能提交，这是它的功能。'],['表单','f','收集信息，这是它要完成的事。'],['卡片','f','把一组信息装在一起。'],['导航','f','告诉你在哪、能去哪。'],['弹窗','f','打断一下，让你确认或补充信息。'],['品牌色','p','一眼认出是谁家的产品。'],['字体','p','决定页面是严肃还是轻松。'],['间距','p','决定页面是紧凑还是舒展。'],['图标风格','p','线性还是面性，圆润还是硬朗。'],['动效','p','快还是慢，弹还是稳。'],['文案语气','p','像客服、像朋友，还是像说明书。']];
+ const box=document.getElementById('pfItems'),ex=document.getElementById('pfEx');
+ box.innerHTML=I.map((x,k)=>`<span class="it" data-k="${k}">${x[0]}</span>`).join('');
+ const T={all:'功能模式回答「它是做什么的」，感知模式回答「它给人什么感觉」。点上面的分类，或者点一个东西看看。',f:'功能模式：看得见、摸得着的界面零件，跟着业务和用户行为走。',p:'感知模式：贯穿所有零件的风格和气质，跟着品牌走。'};
+ function show(v){box.querySelectorAll('.it').forEach(e=>{const t=I[e.dataset.k][1];e.classList.toggle('hl',v!=='all'&&t===v);e.classList.toggle('dim',v!=='all'&&t!==v)});ex.textContent=T[v];document.querySelectorAll('#pfSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+ document.getElementById('pfSeg').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};
+ box.onclick=e=>{const it=e.target.closest('.it');if(!it)return;const x=I[it.dataset.k];show(x[1]);ex.textContent=`「${x[0]}」属于${x[1]==='f'?'功能模式':'感知模式'}：${x[2]}`};show('all');
+})();
+</script>
 </body>
 </html>

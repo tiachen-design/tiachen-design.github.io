@@ -5,34 +5,104 @@
 <title>可视化思维：让人一眼看懂 · Tia 的笔记</title>
 <meta name="description" content="说十句不如画一张图，前提是图画对了">
 <link rel="stylesheet" href="notes.css">
+<style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
+article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
+article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{font-weight:600;color:var(--ink);font-size:13.5px;background:#FAFAFA}
+article td{color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
+.vsd .pane{padding:22px 20px;display:flex;justify-content:center;min-height:210px;align-items:center}
+.vsd .flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+.vsd .bx{background:#F4F4F5;border-radius:10px;padding:9px 14px;font-size:13px;color:var(--ink)}
+.vsd .bx.k{background:var(--ink);color:#fff}
+.vsd .ar{color:var(--ink4);font-size:13px}
+.vsd .stack{display:flex;flex-direction:column;gap:6px;width:min(420px,100%)}
+.vsd .stack .bx{text-align:center}
+.vsd .mx{display:grid;grid-template-columns:auto 1fr 1fr;grid-template-rows:1fr 1fr auto;gap:6px;width:min(420px,100%);font-size:12.5px}
+.vsd .mx .q{background:#F4F4F5;border-radius:10px;padding:12px;min-height:56px}
+.vsd .mx .q.k{background:var(--ink);color:#fff}
+.vsd .mx .ax{font-size:11px;color:var(--ink4);display:flex;align-items:center;justify-content:center}
+.vsd .tline{width:min(460px,100%);position:relative;padding:28px 0 8px}
+.vsd .tline::before{content:"";position:absolute;left:0;right:0;top:40px;height:2px;background:#E4E4E7}
+.vsd .tline .pts{display:flex;justify-content:space-between;position:relative}
+.vsd .tline .pt{text-align:center;font-size:12px;color:var(--ink2);width:22%}
+.vsd .tline .pt i{display:block;width:12px;height:12px;border-radius:50%;background:var(--ink);margin:6px auto 10px}
+.vsd .house{width:min(440px,100%)}
+.vsd .roof{width:0;height:0;margin:0 auto;border-left:220px solid transparent;border-right:220px solid transparent;border-bottom:54px solid var(--ink);position:relative;max-width:100%}
+.vsd .rooft{text-align:center;color:#fff;font-size:13px;margin-top:-36px;margin-bottom:22px;position:relative}
+.vsd .pil{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 14px}
+.vsd .pil .bx{text-align:center;min-height:70px;display:flex;align-items:center;justify-content:center}
+.vsd .base{margin-top:8px;background:#E4E4E7;border-radius:8px;padding:10px;text-align:center;font-size:12.5px;color:var(--ink)}
+@media(max-width:700px){.vsd .roof{border-left-width:150px;border-right-width:150px}}</style>
 </head>
 <body data-page="visual-thinking">
 <main><div class="wrap">
  <div class="hero">
-  <div class="no">这些年沉淀下来的思维</div>
+  <div class="no"></div>
   <h1>可视化思维：让人一眼看懂</h1>
   <p>说十句不如画一张图，前提是图画对了</p>
  </div>
- <article class="outline">
+ <article>
+  <p>三种思维的最后一种。结构化帮你想清楚，表格化帮你管起来，可视化帮你讲明白。</p>
+
   <h2>为什么要画出来</h2>
-  <ul><li>文字是一条线，图是一个面：关系、层级、先后，一眼就能看到</li><li>画的过程本身就是在想清楚：画不出来，往往是还没想明白</li></ul>
+  <p>文字是一条线，图是一个面：关系、层级、先后，一眼就能看到。读的人不用在脑子里自己搭一遍。</p>
+  <p>画的过程本身也是在想清楚。画不出来，往往是还没想明白：哪两个东西是什么关系，哪个在上哪个在下，说不清楚，图就画不下去。</p>
+
   <h2>先想清楚要讲哪种关系</h2>
-  <ul><li>先后用流程，分层用架构，取舍用矩阵，节奏用时间线，全貌用房子图</li><li>选错了图，再好看也看不懂</li></ul>
+  <p>图不是越好看越好，是要选对。不同的关系，用不同的图：</p>
+ </article>
+ <div class="demo vsd" id="vsDemo">
+  <div class="bar"><span class="seg" id="vsSeg"><button class="on" data-v="flow">先后</button><button data-v="layer">分层</button><button data-v="mx">取舍</button><button data-v="tl">节奏</button><button data-v="house">全貌</button></span></div>
+  <div class="pane" id="vsPane"></div>
+  <div class="cap" id="vsCap"></div>
+ </div>
+ <article>
+  <p>选错了图，再好看也看不懂。用流程图讲分层，读的人会以为是先后；用矩阵讲步骤，读的人会去找哪个格子更好。</p>
+
   <h2>房子图：一件事的全貌</h2>
-  <ul><li>屋顶是目标，几根柱子是要做的几件事，地基是能力和机制</li><li>汇报一件大事时先给一张房子图，大家就知道你在讲哪一块</li></ul>
-  <h2>一页 PPT 的 before / after</h2>
-  <ul><li>同一页内容，改前和改后放在一起对比（素材待补，需脱敏）</li><li>常见的改法：标题改成结论，大段文字改成图，关键数字放大</li></ul>
+  <p>汇报一件大事，我最常用的是房子图：屋顶是目标，几根柱子是要做的几件事，地基是能力和机制。</p>
+  <p>先给一张房子图，大家就知道你在讲哪一块、这一块和整体是什么关系。后面每讲一部分，都可以回到这张图上，指一下「我们现在在这根柱子」。</p>
+
+  <h2>一页 PPT 的改法</h2>
+  <p>同一页内容，常见的改法就那么几种：</p>
+  <ul>
+   <li><strong>标题改成结论。</strong>「Q3 数据」改成「Q3 转化率涨了，但主要来自老用户」。</li>
+   <li><strong>大段文字改成图。</strong>三段话讲一个流程，不如一个五步的流程图。</li>
+   <li><strong>关键数字放大。</strong>一页最想让人记住的那个数字，放到最大。</li>
+   <li><strong>一页只讲一件事。</strong>讲不完就拆成两页，不要靠缩小字号塞进去。</li>
+  </ul>
+  <p class="tbd">待补：几组脱敏后的 before / after。</p>
+
   <h2>做 PPT 的几条经验</h2>
-  <ul><li>一页只讲一件事，标题就是结论</li><li>先搭骨架，再填内容；能用图的不用字，能用数字的不用形容词</li></ul>
-  <h2>作品集怎么表达</h2>
-  <ul><li>作品集也是一份 PPT：每个案例先讲问题，再讲做法，最后讲结果</li><li>用图把过程讲清楚，比堆满界面更有说服力</li></ul>
+  <ul>
+   <li>先搭骨架，再填内容。先把每页的标题写出来，连起来读一遍，能讲通了再做页面。</li>
+   <li>能用图的不用字，能用数字的不用形容词。</li>
+   <li>一页上的元素，能对齐的都对齐。乱，往往不是因为东西多，是因为没对齐。</li>
+  </ul>
+
+  <h2>作品集也是一份 PPT</h2>
+  <p>作品集的每个案例，都可以照着讲：先讲问题，再讲做法，最后讲结果。用图把过程讲清楚，比堆满界面更有说服力。看的人想知道的，不是你画了多少页，是你怎么想的。</p>
+
   <h2>用 AI 快速出图</h2>
-  <ul><li>让 AI 先出框架图的草稿：给它结构，让它画</li><li>流程图、架构图、房子图都可以先生成，再自己调</li></ul>
-  <h2 class="tbd">待补</h2>
-  <ul><li class=tbd>待补：几组脱敏后的 before / after</li></ul>
+  <p>让 AI 先出框架图的草稿：给它结构，让它画。流程图、架构图、房子图，都可以先生成，再自己调。</p>
+  <p>要注意的是，AI 画得很快，但它不会替你决定该用哪种图。先想清楚要讲的是先后、分层、取舍、节奏还是全貌，再让它画。</p>
  </article>
  <div class="pager"></div>
 </div></main>
 <script src="notes.js"></script>
+<script>
+(function(){
+ const V={flow:['<div class="flow"><span class="bx">需求</span><span class="ar">→</span><span class="bx">Demo</span><span class="ar">→</span><span class="bx">设计稿</span><span class="ar">→</span><span class="bx">走查</span><span class="ar">→</span><span class="bx k">上线</span></div>','先后，用流程：一步接一步，看哪一步卡住。'],
+  layer:['<div class="stack"><span class="bx k">页面</span><span class="bx">组件</span><span class="bx">语义 Token</span><span class="bx">基础色库</span></div>','分层，用架构：上面依赖下面，下面撑着上面。'],
+  mx:['<div class="mx"><span class="ax" style="grid-row:1/3;writing-mode:vertical-rl">价值 ↑</span><span class="q">拆小再做</span><span class="q k">先做</span><span class="q">不做</span><span class="q">顺手做</span><span></span><span class="ax" style="grid-column:2/4">← 成本高 · 成本低 →</span></div>','取舍，用矩阵：两个维度一交叉，该先做什么一目了然。'],
+  tl:['<div class="tline"><div class="pts"><span class="pt"><i></i>1 月<br>定 Token</span><span class="pt"><i></i>2 月<br>基础组件</span><span class="pt"><i></i>3 月<br>业务组件</span><span class="pt"><i></i>4 月<br>全面接入</span></div></div>','节奏，用时间线：什么时候到哪一步。'],
+  house:['<div class="house"><div class="roof"></div><div class="rooft">目标：一致和效率</div><div class="pil"><span class="bx">Token</span><span class="bx">组件库</span><span class="bx">AI 工作流</span></div><div class="base">地基：规范、追踪表、走查机制</div></div>','全貌，用房子图：屋顶是目标，柱子是要做的事，地基是能力和机制。']};
+ function draw(v){document.getElementById('vsPane').innerHTML=V[v][0];document.getElementById('vsCap').textContent=V[v][1];document.querySelectorAll('#vsSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+ document.getElementById('vsSeg').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};draw('flow');
+})();
+</script>
 </body>
 </html>
