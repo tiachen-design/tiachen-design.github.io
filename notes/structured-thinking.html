@@ -158,6 +158,47 @@
 .mc3 .ch.dim{opacity:.4}
 .mc3 .ch.miss{background:#FDECEC;border-color:#F5B5B5;color:#B42318;font-weight:500}
 @media(max-width:700px){.mc3 .opts{grid-template-columns:1fr}.mc3 .stp button{font-size:12px;padding:7px 6px}.mc3 .grps{grid-template-columns:1fr 1fr!important}}
+/* MECE 小游戏 */
+.mg .std{padding:12px 18px 0;font-size:12.5px;color:var(--ink3)}
+.mg .stage{padding:18px 18px 8px;text-align:center}
+.mg .prog{display:flex;justify-content:center;gap:5px;margin-bottom:12px}
+.mg .prog i{width:7px;height:7px;border-radius:50%;background:#E3E6EB;transition:background .3s}
+.mg .prog i.d{background:var(--ink)}.mg .prog i.c{background:#2F6FE4;transform:scale(1.25)}
+.mg .q0{font-size:12.5px;color:var(--ink3);margin-bottom:8px}
+.mg .card{display:inline-block;font-size:17px;font-weight:600;padding:12px 22px;border-radius:12px;background:#fff;border:1px solid #DCE0E6;box-shadow:0 4px 14px rgba(20,30,60,.10);cursor:grab;user-select:none;animation:drop .4s cubic-bezier(.3,1.4,.6,1)}
+.mg .card:active{cursor:grabbing}
+@keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.9)}to{opacity:1;transform:none}}
+.mg .skip{display:block;margin:10px auto 0;border:0;background:none;font:inherit;font-size:12px;color:var(--ink3);text-decoration:underline;cursor:pointer}
+.mg .fin{font-size:15px;font-weight:600;color:var(--ink)}
+.mg .fb{min-height:22px;margin-top:10px;font-size:13px;line-height:1.6;transition:color .2s}
+.mg .fb.ok{color:#14935F}.mg .fb.no{color:#C2410C}.mg .fb.dup{color:#B4480C}.mg .fb.lost{color:#B42318}
+.mg .bins{display:grid;gap:8px;padding:6px 18px 18px}
+.mg .bin{border:1.5px solid var(--line);border-radius:12px;background:#FCFCFD;min-height:110px;display:flex;flex-direction:column;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.mg .bin:hover,.mg .bin.over{border-color:#2F6FE4;background:#F5F8FF}
+.mg .bin h6{margin:0;padding:9px 10px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.mg .bin h6 span{font-weight:400;font-size:11.5px;color:var(--ink3)}
+.mg .bin .in{padding:8px;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start}
+.mg .bin.lostbin{border-style:dashed;border-color:#F0B4B4;background:#FFF8F8}
+.mg .bin.lostbin h6{color:#B42318;border-bottom-color:#F6D5D5}
+.mg .bin.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.mg .bin.hit{animation:hit .45s}
+@keyframes hit{50%{transform:scale(1.03)}}
+.mg .ch{display:inline-block;font-size:12px;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid #E3E6EB;animation:pop .35s ease}
+.mg .ch.dup{background:#FFF1E6;border-color:#F5C29E;color:#B4480C;font-weight:500}
+.mg .ch.miss{background:#FDECEC;border-color:#F5B5B5;color:#B42318;font-weight:500}
+.mg .res{display:none;margin:0 18px 18px;border-radius:12px;background:#F6F8FB;padding:14px 16px}
+.mg .res.on{display:block;animation:fadeup .4s ease}
+.mg .rq{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:13.5px}
+.mg .rq b{min-width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+.mg .rq b.y{background:#14935F}.mg .rq b.n{background:#D9534F}
+.mg .rq small{display:block;color:var(--ink3);font-size:12px}
+.mg .vd{margin:8px 0 10px;font-weight:600;font-size:14.5px}
+.mg .vd.ok{color:#14935F}.mg .vd.no{color:#C2410C}
+.mg .btns{display:flex;gap:8px;flex-wrap:wrap}
+.mg .btns button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;cursor:pointer}
+.mg .btns button.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:700px){.mg .bins{grid-template-columns:1fr 1fr!important}.mg .bin{min-height:84px}}
 /* 拆法 */
 .wy .head{padding:16px 20px 4px}
 .wy .head h4{margin:0 0 4px;font-size:16px}
@@ -263,12 +304,15 @@
  <article>
   <h2>MECE：不重不漏</h2>
   <p>分组好不好，有一个检验标准，叫 MECE：<strong>相互独立、完全穷尽</strong>。说人话就是两条：每样东西只能放进一格（不重），每样东西都有格可放（不漏）。</p>
-  <p>怎么检查一个分法是不是 MECE？先数清楚分了几组、按什么标准分，再问自己两个问题：<strong>有没有一件东西能同时放进两组？</strong>（有，就不独立）<strong>有没有东西哪组都放不进？</strong>（有，就没穷尽）。还是先从整理衣柜说起：</p>
+  <p>怎么检查一个分法是不是 MECE？只要问自己两个问题：<strong>有没有一件东西能同时放进两组？</strong>有，就不是相互独立。<strong>有没有东西哪组都放不进？</strong>有，就没有完全穷尽。</p>
+  <p>光看不容易有感觉，来玩一下：整理衣柜，把衣服一件件扔进各组。三个方案都试试，扔的时候你自己就会碰到这两个问题。</p>
  </article>
  <div class="demo" id="mcDemo">
-  <div class="bar"><span>选一个方案，按三步检查</span><span class="seg exseg" id="mcEx"><button class="on" data-v="life">生活例子</button><button data-v="ds">组件库例子</button></span></div>
-  <div class="mc3"><div class="opts" id="mcOpts"></div><div class="stp" id="mcStp"></div><div class="qa" id="mcQa"></div><div class="pl" id="mcPl"></div><div class="pool" id="mcPool"></div><div class="grps" id="mcGrps"></div></div>
-  <div class="cap">检查一个分法，就问自己两个问题：有没有东西能放进两组？有没有东西哪组都放不进？</div>
+  <div class="bar"><span class="seg" id="mcPlan"></span><span class="seg exseg" id="mcEx"><button class="on" data-v="life">生活例子</button><button data-v="ds">组件库例子</button></span></div>
+  <div class="mg"><div class="std" id="mcStd"></div>
+   <div class="stage"><div class="prog" id="mcProg"></div><div class="cur" id="mcCur"></div><div class="fb" id="mcFb"></div></div>
+   <div class="bins" id="mcBins"></div><div class="res" id="mcRes"></div></div>
+  <div class="cap">玩法：把上面那件东西拖进它该去的组，手机上点一下组就行。哪组都不合适，就扔进「放不下」。</div>
  </div>
  <article>
   <p>看出规律了吗？重叠，几乎都是因为<strong>分类标准混在一起</strong>；遗漏，几乎都是因为<strong>没想全</strong>。所以检查一个分类，先问「我用的是不是同一个标准」，再问「有没有东西没地方放」。</p>
@@ -296,7 +340,7 @@
 </div></main>
 <script>
 (function(){
- const D={"scqa": {"life": [["背景", "每天坐地铁通勤，40 分钟到公司。"], ["冲突", "下个月线路改造，要多换乘一次。"], ["问题", "怎么保证不迟到？"], ["答案", "早出门 15 分钟，或者改骑车。"]], "ds": [["背景", "组件库上线半年，覆盖了大部分页面。"], ["冲突", "新页面还在写死颜色，暗色模式一开就乱。"], ["问题", "怎么让大家真正用起来？"], ["答案", "先补齐暗色，再上扫描工具。"]]}, "pyr": {"rows": [["结论"], ["理由 1", "理由 2", "理由 3"], ["证据", "证据", "证据", "证据", "证据", "证据"]], "rules": [["结论先行", "先说结论，再说为什么。第一句就知道你要什么。"], ["以上统下", "上一层是下一层的总结，下一层回答上一层的「为什么」。"], ["归类分组", "同一层的东西是同一类，用同一个标准分。"], ["逻辑递进", "同一组按顺序排：时间、结构，或重要程度。"]]}, "ways": [{"name": "二分法", "def": "一刀切成两半：是和否、内和外、已知和未知。", "fit": "适合：快速分出两类，再往下拆", "ex": [{"k": "binary", "lab": "整理衣柜", "d": {"whole": "所有衣服", "a": ["常穿的", "留下"], "b": ["半年没穿", "送走"]}}, {"k": "binary", "lab": "盘点组件", "d": {"whole": "所有组件", "a": ["基础组件", "全公司通用"], "b": ["业务组件", "只在某条业务用"]}}]}, {"name": "过程法", "def": "按事情发生的先后拆，一步接一步。", "fit": "适合：流程、复盘、找哪一步出了问题", "ex": [{"k": "steps", "lab": "做一顿饭", "d": ["买菜", "洗切", "下锅", "装盘"]}, {"k": "steps", "lab": "一个组件上线", "d": ["收需求", "设计", "开发", "走查", "发布"]}]}, {"name": "要素法", "def": "按组成部分拆：一个东西由哪几块组成。", "fit": "适合：拆解一个对象、写规范、做检查清单", "ex": [{"k": "el", "lab": "一杯奶茶", "d": {"c": "奶茶", "p": [["茶底", "红茶 / 绿茶"], ["奶", "鲜奶 / 奶盖"], ["甜度", "全糖到无糖"], ["小料", "珍珠 / 椰果"]]}}, {"k": "el", "lab": "一个按钮", "d": {"c": "按钮", "p": [["结构", "图标 + 文字"], ["样式", "主 / 次 / 文字"], ["状态", "悬停 / 禁用"], ["文案", "动词开头"]]}}]}, {"name": "公式法", "def": "用一个等式拆，每一项都能单独去改。", "fit": "适合：拆指标，找能使劲的地方", "ex": [{"k": "fm", "lab": "一个月的咖啡钱", "d": {"r": "咖啡钱", "t": ["每周几杯", "×", "4 周", "×", "单价"], "n": "想少花，可以少喝几杯，也可以换便宜点的"}}, {"k": "fm", "lab": "组件库用得好不好", "d": {"r": "组件覆盖率", "t": ["用了组件的界面", "÷", "全部界面"], "n": "分子靠补组件，分母靠扫描找出来"}}]}, {"name": "矩阵法", "def": "拿两个维度交叉，得到四格。", "fit": "适合：排优先级、做取舍", "ex": [{"k": "mx", "lab": "今天的待办", "d": {"y": "↑ 越往上越重要", "x": "越往右越紧急 →", "q": [["计划做", "重要不紧急"], ["马上做", "重要又紧急"], ["不做", "不重要不紧急"], ["请人帮忙", "紧急不重要"]]}}, {"k": "mx", "lab": "需求排期", "d": {"cl": [1, 2, 3, 4], "y": "↑ 越往上价值越高", "x": "越往右成本越高 →", "q": [["先做", "价值高成本低"], ["拆小再做", "价值高成本高"], ["顺手做", "价值低成本低"], ["不做", "价值低成本高"]]}}]}], "life_lab": "生活里", "ds_lab": "设计系统里", "dupL": "重叠", "missL": "遗漏", "piece": "件", "optL": ["方案一", "方案二", "方案三"], "itemL": "东西", "m": {"steps": ["① 先看分组", "② 相互独立吗？", "③ 完全穷尽吗？"], "pool": "要分的东西", "pool2": "还没放进去的，下一步再看", "left": "放不下", "none": "没有剩下的", "split": "这个方案分了 {n} 组，标准是：{s}", "q0": "先数一数分了几组，再看每组是按什么标准分的。", "q0b": "标准只有一个，后面两个问题才容易过。", "q0c": "标准混在一起，后面多半会出问题。", "q1": "有没有一件东西，能同时放进两组？", "q1y": "有：{x}。所以不是相互独立。", "q1n": "没有，每件只能进一组。相互独立 ✓", "both": "既是「{a}」，又是「{b}」", "q2": "有没有东西，哪一组都放不进？", "q2y": "有：{x}。所以没有完全穷尽，漏了一类。", "q2n": "没有，每件都有地方去。完全穷尽 ✓", "ok": "两个问题都过了，这个分法就是 MECE。", "sep": "、"}, "bd": {"life": {"notes": [["护照", 0], ["T 恤", 1], ["充电宝", 2], ["牙刷", 2], ["身份证", 0], ["外套", 1], ["拖鞋", 1], ["洗面奶", 2]], "add": [["补：银行卡", 0], ["补：充电线", 2]], "heads": [["证件和钱", "丢了就走不了"], ["穿的", "按天数准备"], ["用的", "洗漱和电子"]]}, "ds": {"notes": [["找组件要翻好几层", 0], ["暗色模式有几个组件没适配", 1], ["文档例子太少", 0], ["缺一个日期范围选择器", 1], ["组件更新了没人通知", 2], ["表格不支持固定列", 1], ["设计稿和代码对不上", 2], ["不知道该用哪个按钮", 0]], "add": [["补：没有版本记录，不知道改了什么", 2]], "heads": [["好不好用", "找得到、看得懂、用得对"], ["够不够全", "该有的组件和状态都有"], ["跟不跟得上", "更新、同步、对得上"]]}}, "caps": {"life": ["第一步：出门前，想到什么写什么，先别分类。", "第二步：同一类的东西放在一起。", "第三步：给每组起个名字。三组用的是同一个标准（东西的用途），不重不漏。", "第四步：对着每组想一想还缺什么：证件和钱里漏了银行卡，用的里面漏了充电线。"], "ds": ["第一步：组件库上线一个月，把收到的反馈全写下来，先别分类。", "第二步：说的是同一件事的，放在一起。", "第三步：给每组起名字。三组都在回答同一个问题：组件库哪里不够好。", "第四步：看每组还缺什么，比如「跟不跟得上」里漏了版本记录。"]}, "mc": {"life": {"items": ["白 T 恤", "红毛衣", "牛仔裤", "红裙子", "风衣", "运动鞋"], "opts": [{"std": "款式和颜色两个标准混在一起", "name": "上衣、裤子、红色的衣服", "ok": false, "v": "有重叠，也有遗漏", "ex": "「红色的」按颜色分，前两个按款式分，标准混在一起，红毛衣两边都能放；裙子、风衣、鞋又没地方放。", "groups": ["上衣", "裤子", "红色的衣服"], "map": [[0], [0, 2], [1], [2], [], []]}, {"std": "按款式", "name": "上衣、裤子", "ok": false, "v": "有遗漏，不完全穷尽", "ex": "标准统一了，不重了，但裙子、风衣、鞋放哪？没地方放，说明漏了。", "groups": ["上衣", "裤子"], "map": [[0], [0], [1], [], [], []]}, {"std": "按穿在身上的位置", "name": "上装、下装、外套、鞋袜", "ok": true, "v": "不重不漏", "ex": "同一个标准（穿在哪），每件衣服都能放进、而且只能放进一格。这就是 MECE。", "groups": ["上装", "下装", "外套", "鞋袜"], "map": [[0], [0], [1], [1], [2], [3]]}]}, "ds": {"items": ["危险按钮（红色）", "输入框", "表格", "提示条", "导航栏", "标签页"], "opts": [{"std": "用途和颜色两个标准混在一起", "name": "按钮、表单组件、红色的组件", "ok": false, "v": "有重叠，也有遗漏", "ex": "「红色的」按颜色分，前两个按用途分。危险按钮两边都能放；表格、提示条、导航又都没地方去。", "groups": ["按钮", "表单组件", "红色的组件"], "map": [[0, 2], [1], [], [], [], []]}, {"std": "按用途", "name": "输入、展示、反馈", "ok": false, "v": "有遗漏，不完全穷尽", "ex": "标准统一成用途了，但导航栏、标签页放哪？没地方放，说明漏了一类。", "groups": ["输入", "展示", "反馈"], "map": [[0], [0], [1], [2], [], []]}, {"std": "按用途", "name": "输入、展示、反馈、导航", "ok": true, "v": "不重不漏", "ex": "同一个标准（用途），每个组件都能放进、而且只能放进一组。", "groups": ["输入", "展示", "反馈", "导航"], "map": [[0], [0], [1], [2], [3], [3]]}]}}, "trees": {"life": ["这个周末去爬山", [["天气好", "周六晴，22°C"], ["身体需要", "一个月没运动了"], ["有人一起", "朋友正好有空"]]], "ds": ["这个季度先补齐暗色模式", [["用户要", "反馈里排第一"], ["成本可控", "只改语义层"], ["不做越欠越多", "新页面还在不断加"]]]}, "miss": "放不下", "done": "时间到。还记得几个？", "memcap": {"a": "第一组：打乱的 15 个数字。", "b": "第二组：同样的 15 个数字，只是排得有规律。"}};const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const D={"scqa": {"life": [["背景", "每天坐地铁通勤，40 分钟到公司。"], ["冲突", "下个月线路改造，要多换乘一次。"], ["问题", "怎么保证不迟到？"], ["答案", "早出门 15 分钟，或者改骑车。"]], "ds": [["背景", "组件库上线半年，覆盖了大部分页面。"], ["冲突", "新页面还在写死颜色，暗色模式一开就乱。"], ["问题", "怎么让大家真正用起来？"], ["答案", "先补齐暗色，再上扫描工具。"]]}, "pyr": {"rows": [["结论"], ["理由 1", "理由 2", "理由 3"], ["证据", "证据", "证据", "证据", "证据", "证据"]], "rules": [["结论先行", "先说结论，再说为什么。第一句就知道你要什么。"], ["以上统下", "上一层是下一层的总结，下一层回答上一层的「为什么」。"], ["归类分组", "同一层的东西是同一类，用同一个标准分。"], ["逻辑递进", "同一组按顺序排：时间、结构，或重要程度。"]]}, "ways": [{"name": "二分法", "def": "一刀切成两半：是和否、内和外、已知和未知。", "fit": "适合：快速分出两类，再往下拆", "ex": [{"k": "binary", "lab": "整理衣柜", "d": {"whole": "所有衣服", "a": ["常穿的", "留下"], "b": ["半年没穿", "送走"]}}, {"k": "binary", "lab": "盘点组件", "d": {"whole": "所有组件", "a": ["基础组件", "全公司通用"], "b": ["业务组件", "只在某条业务用"]}}]}, {"name": "过程法", "def": "按事情发生的先后拆，一步接一步。", "fit": "适合：流程、复盘、找哪一步出了问题", "ex": [{"k": "steps", "lab": "做一顿饭", "d": ["买菜", "洗切", "下锅", "装盘"]}, {"k": "steps", "lab": "一个组件上线", "d": ["收需求", "设计", "开发", "走查", "发布"]}]}, {"name": "要素法", "def": "按组成部分拆：一个东西由哪几块组成。", "fit": "适合：拆解一个对象、写规范、做检查清单", "ex": [{"k": "el", "lab": "一杯奶茶", "d": {"c": "奶茶", "p": [["茶底", "红茶 / 绿茶"], ["奶", "鲜奶 / 奶盖"], ["甜度", "全糖到无糖"], ["小料", "珍珠 / 椰果"]]}}, {"k": "el", "lab": "一个按钮", "d": {"c": "按钮", "p": [["结构", "图标 + 文字"], ["样式", "主 / 次 / 文字"], ["状态", "悬停 / 禁用"], ["文案", "动词开头"]]}}]}, {"name": "公式法", "def": "用一个等式拆，每一项都能单独去改。", "fit": "适合：拆指标，找能使劲的地方", "ex": [{"k": "fm", "lab": "一个月的咖啡钱", "d": {"r": "咖啡钱", "t": ["每周几杯", "×", "4 周", "×", "单价"], "n": "想少花，可以少喝几杯，也可以换便宜点的"}}, {"k": "fm", "lab": "组件库用得好不好", "d": {"r": "组件覆盖率", "t": ["用了组件的界面", "÷", "全部界面"], "n": "分子靠补组件，分母靠扫描找出来"}}]}, {"name": "矩阵法", "def": "拿两个维度交叉，得到四格。", "fit": "适合：排优先级、做取舍", "ex": [{"k": "mx", "lab": "今天的待办", "d": {"y": "↑ 越往上越重要", "x": "越往右越紧急 →", "q": [["计划做", "重要不紧急"], ["马上做", "重要又紧急"], ["不做", "不重要不紧急"], ["请人帮忙", "紧急不重要"]]}}, {"k": "mx", "lab": "需求排期", "d": {"cl": [1, 2, 3, 4], "y": "↑ 越往上价值越高", "x": "越往右成本越高 →", "q": [["先做", "价值高成本低"], ["拆小再做", "价值高成本高"], ["顺手做", "价值低成本低"], ["不做", "价值低成本高"]]}}]}], "life_lab": "生活里", "ds_lab": "设计系统里", "dupL": "重叠", "missL": "遗漏", "piece": "件", "optL": ["方案一", "方案二", "方案三"], "itemL": "东西", "g": {"plan": ["方案一", "方案二", "方案三"], "std": "这个方案分了 {n} 组：{g}　·　标准：{s}", "bin": "放不下", "now": "第 {i} / {n} 件，放到哪一组？", "done": "全部放完了", "ok": "放对了 ✓", "dup": "放进去了。等等，它同时也属于「{b}」：一件东西能进两组，这就是重叠。", "wrong": "「{x}」不属于「{g}」，再想想。", "nofit": "「{x}」放不进「{g}」。哪组都不合适？扔进「放不下」。", "fits": "别急，它其实能放进「{g}」。", "lost": "扔进「放不下」了。有东西没地方去，说明漏了一类。", "q1": "相互独立吗？", "q1s": "有没有东西能放进两组", "q2": "完全穷尽吗？", "q2s": "有没有东西哪组都放不进", "yes": "有：{x}", "no": "没有", "mece": "两个问题都过了：这个分法是 MECE。", "notm": "没过。毛病出在：{w}", "why1": "标准混在一起，导致重叠", "why2": "没想全，漏了一类", "again": "再来一次", "next": "试下一个方案 →", "skip": "直接看结果", "sep": "、", "semi": "；"}, "m": {"steps": ["① 先看分组", "② 相互独立吗？", "③ 完全穷尽吗？"], "pool": "要分的东西", "pool2": "还没放进去的，下一步再看", "left": "放不下", "none": "没有剩下的", "split": "这个方案分了 {n} 组，标准是：{s}", "q0": "先数一数分了几组，再看每组是按什么标准分的。", "q0b": "标准只有一个，后面两个问题才容易过。", "q0c": "标准混在一起，后面多半会出问题。", "q1": "有没有一件东西，能同时放进两组？", "q1y": "有：{x}。所以不是相互独立。", "q1n": "没有，每件只能进一组。相互独立 ✓", "both": "既是「{a}」，又是「{b}」", "q2": "有没有东西，哪一组都放不进？", "q2y": "有：{x}。所以没有完全穷尽，漏了一类。", "q2n": "没有，每件都有地方去。完全穷尽 ✓", "ok": "两个问题都过了，这个分法就是 MECE。", "sep": "、"}, "bd": {"life": {"notes": [["护照", 0], ["T 恤", 1], ["充电宝", 2], ["牙刷", 2], ["身份证", 0], ["外套", 1], ["拖鞋", 1], ["洗面奶", 2]], "add": [["补：银行卡", 0], ["补：充电线", 2]], "heads": [["证件和钱", "丢了就走不了"], ["穿的", "按天数准备"], ["用的", "洗漱和电子"]]}, "ds": {"notes": [["找组件要翻好几层", 0], ["暗色模式有几个组件没适配", 1], ["文档例子太少", 0], ["缺一个日期范围选择器", 1], ["组件更新了没人通知", 2], ["表格不支持固定列", 1], ["设计稿和代码对不上", 2], ["不知道该用哪个按钮", 0]], "add": [["补：没有版本记录，不知道改了什么", 2]], "heads": [["好不好用", "找得到、看得懂、用得对"], ["够不够全", "该有的组件和状态都有"], ["跟不跟得上", "更新、同步、对得上"]]}}, "caps": {"life": ["第一步：出门前，想到什么写什么，先别分类。", "第二步：同一类的东西放在一起。", "第三步：给每组起个名字。三组用的是同一个标准（东西的用途），不重不漏。", "第四步：对着每组想一想还缺什么：证件和钱里漏了银行卡，用的里面漏了充电线。"], "ds": ["第一步：组件库上线一个月，把收到的反馈全写下来，先别分类。", "第二步：说的是同一件事的，放在一起。", "第三步：给每组起名字。三组都在回答同一个问题：组件库哪里不够好。", "第四步：看每组还缺什么，比如「跟不跟得上」里漏了版本记录。"]}, "mc": {"life": {"items": ["白 T 恤", "红毛衣", "牛仔裤", "红裙子", "风衣", "运动鞋"], "opts": [{"std": "款式和颜色两个标准混在一起", "name": "上衣、裤子、红色的衣服", "ok": false, "v": "有重叠，也有遗漏", "ex": "「红色的」按颜色分，前两个按款式分，标准混在一起，红毛衣两边都能放；裙子、风衣、鞋又没地方放。", "groups": ["上衣", "裤子", "红色的衣服"], "map": [[0], [0, 2], [1], [2], [], []]}, {"std": "按款式", "name": "上衣、裤子", "ok": false, "v": "有遗漏，不完全穷尽", "ex": "标准统一了，不重了，但裙子、风衣、鞋放哪？没地方放，说明漏了。", "groups": ["上衣", "裤子"], "map": [[0], [0], [1], [], [], []]}, {"std": "按穿在身上的位置", "name": "上装、下装、外套、鞋袜", "ok": true, "v": "不重不漏", "ex": "同一个标准（穿在哪），每件衣服都能放进、而且只能放进一格。这就是 MECE。", "groups": ["上装", "下装", "外套", "鞋袜"], "map": [[0], [0], [1], [1], [2], [3]]}]}, "ds": {"items": ["危险按钮（红色）", "输入框", "表格", "提示条", "导航栏", "标签页"], "opts": [{"std": "用途和颜色两个标准混在一起", "name": "按钮、表单组件、红色的组件", "ok": false, "v": "有重叠，也有遗漏", "ex": "「红色的」按颜色分，前两个按用途分。危险按钮两边都能放；表格、提示条、导航又都没地方去。", "groups": ["按钮", "表单组件", "红色的组件"], "map": [[0, 2], [1], [], [], [], []]}, {"std": "按用途", "name": "输入、展示、反馈", "ok": false, "v": "有遗漏，不完全穷尽", "ex": "标准统一成用途了，但导航栏、标签页放哪？没地方放，说明漏了一类。", "groups": ["输入", "展示", "反馈"], "map": [[0], [0], [1], [2], [], []]}, {"std": "按用途", "name": "输入、展示、反馈、导航", "ok": true, "v": "不重不漏", "ex": "同一个标准（用途），每个组件都能放进、而且只能放进一组。", "groups": ["输入", "展示", "反馈", "导航"], "map": [[0], [0], [1], [2], [3], [3]]}]}}, "trees": {"life": ["这个周末去爬山", [["天气好", "周六晴，22°C"], ["身体需要", "一个月没运动了"], ["有人一起", "朋友正好有空"]]], "ds": ["这个季度先补齐暗色模式", [["用户要", "反馈里排第一"], ["成本可控", "只改语义层"], ["不做越欠越多", "新页面还在不断加"]]]}, "miss": "放不下", "done": "时间到。还记得几个？", "memcap": {"a": "第一组：打乱的 15 个数字。", "b": "第二组：同样的 15 个数字，只是排得有规律。"}};const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
  const segOn=(id,v)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v==String(v)));
  // 记数字
@@ -334,29 +378,43 @@
  $('bdSeg').onclick=e=>{const b=e.target.closest('button');if(b){st=+b.dataset.v;lay()}};
  $('bdEx').onclick=e=>{const b=e.target.closest('button');if(b){bex=b.dataset.v;st=0;build();lay()}};
  build();lay();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(lay,120)});
- // MECE 三步
- let mex='life',mi=0,ms=0;const M=D.m,fmt=(t,o)=>t.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
- function mc(){const d=D.mc[mex],o=d.opts[mi],G=o.groups;
-  $('mcOpts').innerHTML=d.opts.map((x,i)=>`<button class="opt${i===mi?' on':''}" data-i="${i}"><small>${D.optL[i]}</small>${esc(x.name)}</button>`).join('');
-  $('mcStp').innerHTML=M.steps.map((t,i)=>`<button data-s="${i}" class="${i===ms?'on':i<ms?'done':''}">${esc(t)}</button>`).join('');
-  const dupI=o.map.map((g,i)=>g.length>1?i:-1).filter(i=>i>=0),missI=o.map.map((g,i)=>g.length?-1:i).filter(i=>i>=0);
-  let qa;
-  if(ms===0){
-   qa=`<p class="q">${esc(M.q0)}</p><p class="a">${esc(fmt(M.split,{n:G.length,s:o.std}))}</p><p class="a2">${esc(/混|mixed/.test(o.std)?M.q0c:M.q0b)}</p>`}
-  else if(ms===1){qa=`<p class="q">${esc(M.q1)}</p>`+(dupI.length?`<p class="a no">${esc(fmt(M.q1y,{x:dupI.map(i=>d.items[i]+' '+fmt(M.both,{a:G[o.map[i][0]],b:G[o.map[i][1]]})).join(M.sep)}))}</p>`:`<p class="a ok">${esc(M.q1n)}</p>`)}
-  else{qa=`<p class="q">${esc(M.q2)}</p>`+(missI.length?`<p class="a no">${esc(fmt(M.q2y,{x:missI.map(i=>d.items[i]).join(M.sep)}))}</p>`:`<p class="a ok">${esc(M.q2n)}</p>`)+(o.ok?`<p class="a2">${esc(M.ok)}</p>`:'')}
-  $('mcQa').innerHTML=qa;
-  const pool=$('mcPool');
-  if(ms===0){$('mcPl').textContent=M.pool+' · '+d.items.length;pool.className='pool';pool.innerHTML=d.items.map(x=>`<span class="ch">${esc(x)}</span>`).join('')}
-  else if(ms===1){$('mcPl').textContent=M.pool2;pool.className='pool';pool.innerHTML=missI.map(i=>`<span class="ch dim">${esc(d.items[i])}</span>`).join('')}
-  else{$('mcPl').textContent=M.left;pool.className='pool '+(missI.length?'left':'clear');pool.innerHTML=missI.length?missI.map(i=>`<span class="ch miss">${esc(d.items[i])}</span>`).join(''):'✓ '+esc(M.none)}
-  const gr=$('mcGrps');gr.style.gridTemplateColumns=`repeat(${G.length},1fr)`;
-  gr.innerHTML=G.map((g,k)=>{const its=ms===0?[]:o.map.map((gs,i)=>gs.includes(k)?i:-1).filter(i=>i>=0);
-   return `<div class="g"><h6>${esc(g)}<span>${ms?its.length:''}</span></h6><div class="in">`+(ms===0?'<span class="ph">?</span>':its.map(i=>`<span class="ch${o.map[i].length>1?' dup':''}">${o.map[i].length>1?'⚠ ':''}${esc(d.items[i])}</span>`).join(''))+'</div></div>'}).join('');
-  segOn('mcEx',mex)}
- $('mcOpts').onclick=e=>{const b=e.target.closest('.opt');if(b){mi=+b.dataset.i;ms=0;mc()}};
- $('mcStp').onclick=e=>{const b=e.target.closest('button');if(b){ms=+b.dataset.s;mc()}};
- $('mcEx').onclick=e=>{const b=e.target.closest('button');if(b){mex=b.dataset.v;mi=0;ms=0;mc()}};mc();
+ // MECE 小游戏
+ let mex='life',mi=0,gi=0,placed=[],lost=[];const g=D.g,fmt=(t,o)=>t.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+ function plan(){const d=D.mc[mex];$('mcPlan').innerHTML=d.opts.map((x,i)=>`<button data-v="${i}" title="${esc(x.name)}">${g.plan[i]}</button>`).join('');segOn('mcPlan',mi);segOn('mcEx',mex)}
+ function start(){const d=D.mc[mex],o=d.opts[mi];gi=0;placed=o.groups.map(()=>[]);lost=[];plan();
+  $('mcStd').textContent=fmt(g.std,{n:o.groups.length,g:o.groups.join(g.sep),s:o.std});
+  const bins=$('mcBins');bins.style.gridTemplateColumns=`repeat(${o.groups.length+1},1fr)`;
+  bins.innerHTML=o.groups.map((x,k)=>`<div class="bin" data-k="${k}"><h6>${esc(x)}<span>0</span></h6><div class="in"></div></div>`).join('')+`<div class="bin lostbin" data-k="x"><h6>${esc(g.bin)}<span>0</span></h6><div class="in"></div></div>`;
+  $('mcRes').className='res';$('mcFb').textContent='';$('mcFb').className='fb';cur()}
+ function cur(){const d=D.mc[mex],n=d.items.length;$('mcProg').innerHTML=d.items.map((_,i)=>`<i class="${i<gi?'d':i===gi?'c':''}"></i>`).join('');
+  if(gi>=n){$('mcCur').innerHTML=`<div class="fin">${esc(g.done)}</div>`;result();return}
+  $('mcCur').innerHTML=`<div class="q0">${esc(fmt(g.now,{i:gi+1,n}))}</div><div class="card" draggable="true" id="mcCard">${esc(d.items[gi])}</div><button class="skip" id="mcSkip">${esc(g.skip)}</button>`;
+  const c=$('mcCard');c.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain','x');e.dataTransfer.effectAllowed='move'});
+  $('mcSkip').onclick=()=>{const o=D.mc[mex].opts[mi];while(gi<n){put(gi,o.map[gi].length?o.map[gi][0]:'x',true)}cur()}}
+ function render(){const d=D.mc[mex],o=d.opts[mi];
+  document.querySelectorAll('#mcBins .bin').forEach(b=>{const k=b.dataset.k,arr=k==='x'?lost:placed[+k];
+   b.querySelector('h6 span').textContent=arr.length;b.querySelector('.in').innerHTML=arr.map(i=>`<span class="ch${k==='x'?' miss':o.map[i].length>1?' dup':''}">${o.map[i].length>1&&k!=='x'?'⚠ ':''}${esc(d.items[i])}</span>`).join('')})}
+ function fx(b,c){b.classList.remove('shake','hit');void b.offsetWidth;b.classList.add(c)}
+ function put(i,k,quiet){const d=D.mc[mex],o=d.opts[mi],gs=o.map[i],x=d.items[i],fb=$('mcFb'),bin=document.querySelector(`#mcBins .bin[data-k="${k}"]`);
+  const say=(t,c)=>{if(!quiet){fb.textContent=t;fb.className='fb '+c}};
+  if(!gs.length){if(k==='x'){lost.push(i);say(g.lost,'lost');gi++;render();if(!quiet)fx(bin,'hit')}else{say(fmt(g.nofit,{x,g:o.groups[k]}),'no');fx(bin,'shake')}return}
+  if(k==='x'){say(fmt(g.fits,{g:gs.map(q=>o.groups[q]).join(g.sep)}),'no');fx(bin,'shake');return}
+  if(!gs.includes(+k)){say(fmt(g.wrong,{x,g:o.groups[k]}),'no');fx(bin,'shake');return}
+  gs.forEach(q=>placed[q].push(i));gi++;render();
+  if(gs.length>1)say(fmt(g.dup,{b:gs.filter(q=>q!==+k).map(q=>o.groups[q]).join(g.sep)}),'dup');else say(g.ok,'ok');
+  if(!quiet)gs.forEach(q=>fx(document.querySelector(`#mcBins .bin[data-k="${q}"]`),'hit'))}
+ function result(){const d=D.mc[mex],o=d.opts[mi],dup=o.map.map((q,i)=>q.length>1?d.items[i]:null).filter(Boolean),miss=o.map.map((q,i)=>q.length?null:d.items[i]).filter(Boolean);
+  const row=(q,s,arr)=>`<div class="rq"><b class="${arr.length?'n':'y'}">${arr.length?'✗':'✓'}</b><div>${esc(q)}<small>${esc(s)}：${esc(arr.length?fmt(g.yes,{x:arr.join(g.sep)}):g.no)}</small></div></div>`;
+  const w=[dup.length?g.why1:null,miss.length?g.why2:null].filter(Boolean).join(g.semi);
+  const r=$('mcRes');r.innerHTML=row(g.q1,g.q1s,dup)+row(g.q2,g.q2s,miss)+`<div class="vd ${o.ok?'ok':'no'}">${esc(o.ok?g.mece:fmt(g.notm,{w}))}</div><div class="btns"><button id="mcAgain">${esc(g.again)}</button>${mi<d.opts.length-1?`<button class="pri" id="mcNext">${esc(g.next)}</button>`:''}</div>`;
+  r.className='res on';$('mcAgain').onclick=start;const nx=$('mcNext');if(nx)nx.onclick=()=>{mi++;start()}}
+ const bins=$('mcBins');
+ bins.addEventListener('click',e=>{const b=e.target.closest('.bin');if(b&&gi<D.mc[mex].items.length){put(gi,b.dataset.k==='x'?'x':+b.dataset.k);cur()}});
+ bins.addEventListener('dragover',e=>{const b=e.target.closest('.bin');if(b){e.preventDefault();b.classList.add('over')}});
+ bins.addEventListener('dragleave',e=>{const b=e.target.closest('.bin');if(b)b.classList.remove('over')});
+ bins.addEventListener('drop',e=>{const b=e.target.closest('.bin');if(!b)return;e.preventDefault();b.classList.remove('over');put(gi,b.dataset.k==='x'?'x':+b.dataset.k);cur()});
+ $('mcPlan').onclick=e=>{const b=e.target.closest('button');if(b){mi=+b.dataset.v;start()}};
+ $('mcEx').onclick=e=>{const b=e.target.closest('button');if(b){mex=b.dataset.v;mi=0;start()}};start();
  // 金字塔
  const P=D.pyr,pd=$('pyrDemo');
  $('pyrDg').innerHTML=P.rows.map((r,i)=>`<div class="row r${i}">`+r.map((b,k)=>`<div class="b">${esc(b)}${i===1?`<span class="num">${k+1}</span>`:''}</div>`).join('')+'</div>').join('');
