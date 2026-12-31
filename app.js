@@ -1,3 +1,5 @@
+// 统计：百度统计，和笔记共用一个站点，只在正式站计数
+(function(){if(location.hostname!=='tiachen-design.github.io'||location.pathname.indexOf('/staging/')===0)return;window._hmt=window._hmt||[];var g=document.createElement('script');g.async=true;g.src='https://hm.baidu.com/hm.js?10054f580907fb6ebd8fbbef86bea088';document.head.appendChild(g)})();
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
