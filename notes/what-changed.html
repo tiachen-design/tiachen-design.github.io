@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>人和 AI 的边界 · Tia 的笔记</title>
 <meta name="description" content="哪些交给 AI，哪些人自己留着">
-<link rel="stylesheet" href="notes.css?v=12311623">
+<link rel="stylesheet" href="notes.css?v=12311627">
 <style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
 article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
 article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -13,7 +13,24 @@ article td{color:var(--ink2)}
 .steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
 .steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
 .steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
-</style>
+
+.l5{display:grid;grid-template-columns:1.1fr 1fr;gap:0;padding:8px 0}
+.l5 .stk{position:relative;height:400px;perspective:900px;display:flex;align-items:center;justify-content:center}
+.l5 .ly{position:absolute;left:50%;width:250px;height:92px;margin-left:-125px;border-radius:16px;transform:rotateX(58deg) rotateZ(-38deg);display:grid;place-items:center;font-size:15px;font-weight:600;font-style:italic;color:#24438F;cursor:pointer;transition:transform .35s,box-shadow .35s,background .35s;box-shadow:0 10px 26px rgba(47,95,204,.12)}
+.l5 .ly span{letter-spacing:.02em}
+.l5 .ly.on{transform:rotateX(58deg) rotateZ(-38deg) translateZ(18px);box-shadow:0 18px 34px rgba(47,95,204,.28)}
+.l5 .info{padding:20px 24px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.l5 .info h5{margin:0;font-size:17px}
+.l5 .info p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.7}
+.l5 .who{display:flex;gap:8px;flex-wrap:wrap}
+.l5 .who span{font-size:12px;border-radius:999px;padding:3px 10px;background:#EAF0FD;color:#2F5FCC}
+.l5 .who span.h{background:#1F2328;color:#fff}
+.l5 .nav{display:flex;gap:6px;flex-wrap:wrap}
+.l5 .nav button{border:0;font:inherit;font-size:12px;border-radius:999px;padding:4px 10px;background:#F2F2F3;color:var(--ink2);cursor:pointer}
+.l5 .nav button.on{background:#1F2328;color:#fff}
+.l5 .human{grid-column:1/-1;margin:8px 18px 6px;position:relative;z-index:20;background:#F6F7F9;border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--ink2);display:flex;gap:10px;align-items:center}
+.l5 .human b{color:var(--ink)}
+@media(max-width:760px){.l5{grid-template-columns:1fr}.l5 .stk{height:300px}}</style>
 </head>
 <body data-page="what-changed">
 <main><div class="wrap">
@@ -39,6 +56,17 @@ article td{color:var(--ink2)}
   <h2>变的是分工</h2>
   <p>以前，设计系统是人来建、人来用：设计师画组件，开发写组件，大家照着规范做页面，再靠人一页页走查。</p>
   <p>现在可以是 AI 来建、AI 来用：AI 搭 Figma 组件、写组件代码、生成文档，再按设计系统出页面、出 Demo、自查。人退到后面，定规则、拍板、验收。</p>
+
+  <h2>一张图：AI 来建，AI 来用，人来定</h2>
+  <p>把设计系统从底到上分成五层：基础、语义 Token、组件、模式、页面。框架和以前一样，变的是每一层由谁来做：</p>
+ </article>
+ <div class="demo" id="l5Demo">
+  <div class="l5"><div class="stk" id="l5Stk"></div><div class="info" id="l5Info"></div>
+  <div class="human"><i class="ti ti-user" aria-hidden="true"></i><span><b>人来定：</b>定规则、做体验判断、验收。贯穿五层，AI 负责搭和用，人守住规则和体验。</span></div></div>
+  <div class="cap">点任意一层，看它是什么、谁来建、谁来用。</div>
+ </div>
+ <article>
+  <p>下面三层（基础、Token、组件）是 AI 来建：按规则生成、校验、同步。上面两层（模式、页面）是 AI 来用：调用下层的资产，直接铺出页面。人不在任何一层里画框框，而是贯穿五层：定规则，做判断，验收。</p>
 
   <h2>边界在哪：一张分工表</h2>
   <table>
@@ -72,7 +100,21 @@ article td{color:var(--ink2)}
  </article>
  <div class="pager"></div>
 </div></main>
-<script src="notes.js?v=12311623"></script>
+<script src="notes.js?v=12311627"></script>
+<script>
 
+(function(){
+ const L=[['Template','页面','业务直接套用的页面框架：列表页、详情页、表单页。','AI 来用','直接调用下层资产铺页面，Figma 稿和 HTML Demo 一次产出。'],
+  ['Pattern','模式','跨业务反复出现的组合：表单、结果页、安全验证、筛选区。','AI 来用','按模式组合组件，同一类问题不用每次重新设计。'],
+  ['Component','组件','Figma 和代码两端的组件，加上 Storybook 文档。','AI 来建','按规范写组件、出变体、补文档，两端同步。'],
+  ['Token','语义 Token','按用途命名的变量，亮色、暗色各一套取值。','AI 来建','按命名规则批量建变量，Figma 和代码同名生成。'],
+  ['Foundation','基础','色板、字体、间距、圆角、阴影、图标。','AI 来建','按算法生成色阶、档位，人定关键参数。']];
+ const C=['#C9D8FA','#B7CBF7','#A3BDF4','#8EAEF1','#7AA0EE'];
+ const stk=document.getElementById('l5Stk');
+ stk.innerHTML=L.map((l,i)=>`<div class="ly" data-i="${i}" style="top:${40+i*62}px;z-index:${10-i};background:linear-gradient(135deg,${C[i]},#EEF3FE)"><span>${l[0]}</span></div>`).join('');
+ function show(i){const l=L[i];document.getElementById('l5Info').innerHTML=`<div class="nav">${L.map((x,j)=>`<button type="button" data-i="${j}" class="${j===i?'on':''}">${x[1]}</button>`).join('')}</div><h5>${l[1]} ${l[0]}</h5><p>${l[2]}</p><div class="who"><span>${l[3]}</span><span class="h">人来定规则、验收</span></div><p>${l[4]}</p>`;stk.querySelectorAll('.ly').forEach(e=>e.classList.toggle('on',+e.dataset.i===i))}
+ document.getElementById('l5Demo').onclick=e=>{const t=e.target.closest('[data-i]');if(t)show(+t.dataset.i)};show(2);
+})();
+</script>
 </body>
 </html>

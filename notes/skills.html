@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>建立标准：把规矩写成 Skill · Tia 的笔记</title>
 <meta name="description" content="AI 照着做、做完能自查的那份说明">
-<link rel="stylesheet" href="notes.css?v=12311623">
+<link rel="stylesheet" href="notes.css?v=12311627">
 <style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
 article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
 article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -24,7 +24,20 @@ article td{color:var(--ink2)}
 .skd .bt{display:inline-block;font-size:12.5px;padding:7px 16px;color:#fff}
 .skd ul{margin:12px 0 0 18px;padding:0;font-size:12.5px;line-height:1.8;color:var(--ink2)}
 .skd li.x{color:#A8432F}
-@media(max-width:700px){.skd .cmp{grid-template-columns:1fr}.skd .col+.col{border-left:0;border-top:1px solid #F2F2F3}}</style>
+@media(max-width:700px){.skd .cmp{grid-template-columns:1fr}.skd .col+.col{border-left:0;border-top:1px solid #F2F2F3}}
+.asl{padding:18px 20px;display:grid;grid-template-columns:70px 1fr;gap:12px 14px;align-items:stretch}
+.asl .lb{font-size:11px;color:var(--ink4);letter-spacing:.06em;align-self:center;line-height:1.5}
+.asl .lb b{display:block;font-size:13px;color:var(--ink);letter-spacing:0}
+.asl .row{display:grid;gap:10px}
+.asl .r3{grid-template-columns:repeat(3,1fr)}.asl .r2{grid-template-columns:repeat(2,1fr)}
+.asl .bx{border-radius:12px;padding:12px 14px;background:#fff;box-shadow:0 0 0 1px #E8EAEE inset;cursor:pointer;transition:all .2s;font-size:12.5px;color:var(--ink3);line-height:1.6}
+.asl .bx b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}
+.asl .bx.sk{background:#1F2328;color:#BFC3CA;box-shadow:none}.asl .bx.sk b{color:#fff}
+.asl .bx.hl{box-shadow:0 0 0 2px #3D72E8 inset}
+.asl .bx.sk.hl{box-shadow:0 0 0 2px #7FA8F5 inset}
+.asl .bx.dim{opacity:.35}
+.asl .ex{grid-column:1/-1;background:#F6F7F9;border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--ink2);min-height:2.8em;line-height:1.7}
+@media(max-width:700px){.asl{grid-template-columns:1fr}.asl .r3,.asl .r2{grid-template-columns:1fr}}</style>
 </head>
 <body data-page="skills">
 <main><div class="wrap">
@@ -44,6 +57,18 @@ article td{color:var(--ink2)}
    <li><strong>中间是 Skill：</strong>告诉 AI 这些材料在哪、怎么取、怎么用、用错了怎么发现。</li>
    <li><strong>上层是产出：</strong>可交互的 HTML Demo、Figma 设计稿、组件代码。</li>
   </ul>
+  <p>点一下每一块，看它和谁连在一起：</p>
+ </article>
+ <div class="demo" id="asDemo2">
+  <div class="asl">
+   <div class="lb">OUTPUT<b>产出</b></div><div class="row r2"><div class="bx" data-k="html"><b>HTML Demo</b>串流程、切角色、直接给人点着看</div><div class="bx" data-k="figma"><b>Figma 设计稿</b>探索、平铺、存档</div></div>
+   <div class="lb">SKILL<b>Skill</b></div><div class="row r2"><div class="bx sk" data-k="sh"><b>出页面的 Skill</b>调代码组件、模板与 Token，按规范出 HTML</div><div class="bx sk" data-k="sf"><b>画稿的 Skill</b>调已有组件、页面框架和变量，在 Figma 里画、画完自查</div></div>
+   <div class="lb">ASSETS<b>资产底座</b></div><div class="row r3"><div class="bx" data-k="tk"><b>Token</b>唯一一份，设计和代码同步</div><div class="bx" data-k="fl"><b>Figma 组件库</b>APP · Web · 图标</div><div class="bx" data-k="cl"><b>代码组件库</b>组件代码 + 文档</div></div>
+   <div class="ex" id="asEx">点任意一块，看它和谁连在一起。</div>
+  </div>
+  <div class="cap">两个 Skill 分别把资产接到两种产出上。</div>
+ </div>
+ <article>
   <p>没有底座，Skill 是空话；没有 Skill，资产放在那里，AI 也不会用。</p>
 
   <h2>同一个需求，有 Skill 和没有 Skill</h2>
@@ -103,9 +128,15 @@ article td{color:var(--ink2)}
  </article>
  <div class="pager"></div>
 </div></main>
-<script src="notes.js?v=12311623"></script>
+<script src="notes.js?v=12311627"></script>
 <script>
 (function(){const seg=document.getElementById('skSeg');seg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#skCmp .col').forEach(c=>c.style.display=(v==='both'||c.dataset.k===v)?'':'none');document.getElementById('skCmp').style.gridTemplateColumns=v==='both'?'':'1fr'}})();
+(function(){
+ const K={html:['html','sh','tk','cl'],figma:['figma','sf','tk','fl'],sh:['html','sh','tk','cl'],sf:['figma','sf','tk','fl'],tk:['tk','sh','sf','html','figma'],fl:['fl','sf','figma'],cl:['cl','sh','html']};
+ const T={html:'HTML Demo 由「出页面的 Skill」产出，它用的是代码组件库和 Token。',figma:'Figma 设计稿由「画稿的 Skill」产出，它用的是 Figma 组件库和 Token。',sh:'出页面的 Skill：告诉 AI 去哪取代码组件、用哪些 Token、按什么模板起页面、交付前怎么自查。',sf:'画稿的 Skill：告诉 AI 先搭页面骨架、再逐个放组件、调样式和状态，最后画布摆放和自查。',tk:'Token 是两个 Skill 共用的底座：设计和代码只有一份，改一处两边都变。',fl:'Figma 组件库只接画稿的 Skill，产出设计稿。',cl:'代码组件库只接出页面的 Skill，产出可点的 HTML。'};
+ const d=document.getElementById('asDemo2');
+ d.onclick=e=>{const b=e.target.closest('.bx');if(!b)return;const on=K[b.dataset.k];d.querySelectorAll('.bx').forEach(x=>{x.classList.toggle('hl',on.includes(x.dataset.k));x.classList.toggle('dim',!on.includes(x.dataset.k))});document.getElementById('asEx').textContent=T[b.dataset.k]};
+})();
 </script>
 </body>
 </html>
