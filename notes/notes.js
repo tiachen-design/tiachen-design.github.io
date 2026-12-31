@@ -38,9 +38,11 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
  try{const y=sessionStorage.getItem('notes-side-y');if(y!==null)side.scrollTop=+y;
   const on=side.querySelector('a.it.on');if(on){const r=on.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top||r.bottom>sr.bottom)on.scrollIntoView({block:'center'})}}catch(e){}
  side.addEventListener('click',e=>{if(e.target.closest('a'))try{sessionStorage.setItem('notes-side-y',side.scrollTop)}catch(e){}});
- const mb=document.createElement('div');mb.className='mbar';mb.innerHTML=`<a class="home" href="./">${L.name}</a><span class="r">${sw}<button type="button">${L.toc}</button></span>`;
+ const mb=document.createElement('div');mb.className='mbar';mb.innerHTML=`<button type="button" class="burger" aria-label="${L.toc}"><i class="ti ti-menu-2" aria-hidden="true"></i></button><a class="home" href="./">${L.name}</a><span class="r">${sw}</span>`;
  document.querySelector('main').before(mb);
- mb.querySelector('button').onclick=()=>document.body.classList.toggle('open');
+ const scrim=document.createElement('div');scrim.className='scrim';document.body.appendChild(scrim);
+ mb.querySelector('.burger').onclick=()=>document.body.classList.toggle('open');
+ scrim.onclick=()=>document.body.classList.remove('open');
  side.addEventListener('click',e=>{if(e.target.closest('a'))document.body.classList.remove('open')});
  const idx=flat.findIndex(i=>i[1]===here), pg=document.querySelector('.pager');
  if(pg&&idx>-1){const pv=flat[idx-1],nx=flat[idx+1];
@@ -80,12 +82,14 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
   // 打字：一个字一个字出来
   const ps=[...poem.children].filter(el=>!el.classList.contains('ttl'));
   const nodes=[];ps.forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.nodeValue.trim())nodes.push({n,t:n.nodeValue,el})}});
-  if(!RM&&!sessionStorage.getItem('typed')){
+  let seen=false;try{seen=!!localStorage.getItem('notes-typed')}catch(e){}
+  const cta=document.createElement('a');cta.className='start';cta.href='prologue.html';cta.innerHTML=(EN?'Start reading':'开始阅读')+' <i class="ti ti-arrow-right" aria-hidden="true"></i>';poem.appendChild(cta);
+  if(!RM&&!seen){poem.style.minHeight=poem.offsetHeight+'px';cta.classList.add('wait');
    nodes.forEach(o=>o.n.nodeValue='');ps.forEach(el=>el.classList.add('tw-hide'));
    const caret=document.createElement('span');caret.className='caret';
-   const skip=document.createElement('button');skip.className='skip';skip.textContent='直接看全文';poem.appendChild(skip);
+   const skip=document.createElement('button');skip.className='skip';skip.textContent=EN?'Show all':'直接看全文';poem.appendChild(skip);
    let i=0,c=0,timer,done=false;
-   const finish=()=>{if(done)return;done=true;clearTimeout(timer);nodes.forEach(o=>o.n.nodeValue=o.t);ps.forEach(el=>el.classList.remove('tw-hide'));caret.remove();skip.remove();try{sessionStorage.setItem('typed','1')}catch(e){}};
+   const finish=()=>{if(done)return;done=true;clearTimeout(timer);nodes.forEach(o=>o.n.nodeValue=o.t);ps.forEach(el=>el.classList.remove('tw-hide'));caret.remove();skip.remove();poem.style.minHeight='';cta.classList.remove('wait');try{localStorage.setItem('notes-typed','1')}catch(e){}};
    skip.onclick=finish;
    const step=()=>{if(i>=nodes.length){finish();return}const o=nodes[i];
     let el=o.el;while(el&&el.parentElement!==poem)el=el.parentElement;
