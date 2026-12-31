@@ -41,6 +41,7 @@ article td{color:var(--ink2)}
   <p>常见的做法是只放「全部变体」，一大片铺开，画稿的人每次都要从里面挑。拆开之后，用的人只看第一块，查的人看第二块，改的人看第三块。</p>
 
   <h2>变体：维度要少，而且互不相干</h2>
+  <p>拆变体，其实就是在用结构化思维和表格化思维：先想清楚一个组件有哪几个维度（不重不漏），再把维度当列、把取值当格子铺开，一张表就是这个组件全部的变体。</p>
   <p>变体的数量是各个维度相乘出来的。多一个维度，数量就翻几倍。调一下下面按钮的维度，看看变体是怎么膨胀的：</p>
  </article>
  <div class="demo" id="vxDemo">
@@ -57,27 +58,27 @@ article td{color:var(--ink2)}
 
   <h2>名字：所有组件共用一套维度</h2>
   <p>组件多了以后，最容易乱的不是样子，是名字。按钮的尺寸叫「大中小」，输入框叫「L、M、S」，标签叫「常规、紧凑」，用的人每换一个组件都要重新猜。</p>
-  <p>办法是定一套所有组件共用的维度名和取值：</p>
+  <p>办法是定一套所有组件共用的维度名和取值。中英文都要写：设计稿里看中文，属性名和代码里用的是英文，两边对得上才不乱。</p>
   <table>
    <tr><th>维度</th><th>管什么</th><th>统一的取值</th></tr>
-   <tr><td>类型 Type</td><td>这一个是什么角色</td><td>主要、次要、文字、危险……按组件需要取，但同名的意思要一样</td></tr>
-   <tr><td>尺寸 Size</td><td>大小</td><td>大、中、小。同一档在不同组件里高度一致，按钮「中」和输入框「中」放在一行能对齐</td></tr>
-   <tr><td>状态 State</td><td>用户操作带来的变化</td><td>默认、悬停、按下、聚焦、禁用、加载、选中</td></tr>
-   <tr><td>结果 Status</td><td>业务结果或校验结果</td><td>成功、警告、错误、信息</td></tr>
-   <tr><td>开关属性</td><td>某样东西要不要出现</td><td>统一用「显示 xx」，比如显示图标、显示清除按钮</td></tr>
+   <tr><td>类型 Type</td><td>这一个是什么角色</td><td>主要 Primary、次要 Secondary、文字 Text、危险 Danger……按组件需要取，但同名的意思要一样</td></tr>
+   <tr><td>尺寸 Size</td><td>大小</td><td>大 L、中 M、小 S，需要时加 XS。同一档在不同组件里高度一致，按钮 M 和输入框 M 放在一行能对齐</td></tr>
+   <tr><td>状态 State</td><td>用户操作带来的变化</td><td>默认 Default、悬停 Hover、按下 Active、聚焦 Focus、禁用 Disabled、加载 Loading、选中 Selected</td></tr>
+   <tr><td>结果 Status</td><td>业务结果或校验结果</td><td>成功 Success、警告 Warning、错误 Error、信息 Info</td></tr>
+   <tr><td>开关属性 Boolean</td><td>某样东西要不要出现</td><td>统一用「显示 xx / Show xx」，比如 Show Icon、Show Clear</td></tr>
   </table>
   <p>这里有一个很容易混的地方：<strong>状态和结果要分开。</strong>「禁用」「加载」是用户操作带来的，叫状态；「成功」「错误」是业务或校验的结果，叫结果。分开以后，一个输入框可以同时是「聚焦」和「错误」，不会打架。</p>
 
   <h2>状态怎么叫</h2>
   <table>
    <tr><th>状态</th><th>什么时候</th><th>容易混的地方</th></tr>
-   <tr><td>默认</td><td>什么都没发生</td><td></td></tr>
-   <tr><td>悬停</td><td>鼠标放上去</td><td>移动端没有</td></tr>
-   <tr><td>按下</td><td>点下去还没松开</td><td>不要和「选中」混用</td></tr>
-   <tr><td>聚焦</td><td>键盘或点击后正在输入</td><td>输入类组件必须有</td></tr>
-   <tr><td>选中</td><td>处于被选的状态，会保持</td><td>标签页、单选多选、列表项</td></tr>
-   <tr><td>禁用</td><td>现在不能操作</td><td>和「只读」不一样：只读能看能复制，禁用连交互都没有</td></tr>
-   <tr><td>加载</td><td>操作已经发出，在等结果</td><td>加载中通常也不能再点</td></tr>
+   <tr><td>默认 Default</td><td>什么都没发生</td><td></td></tr>
+   <tr><td>悬停 Hover</td><td>鼠标放上去</td><td>移动端没有</td></tr>
+   <tr><td>按下 Active</td><td>点下去还没松开</td><td>不要和「选中」混用</td></tr>
+   <tr><td>聚焦 Focus</td><td>键盘或点击后正在输入</td><td>输入类组件必须有</td></tr>
+   <tr><td>选中 Selected</td><td>处于被选的状态，会保持</td><td>标签页、单选多选、列表项</td></tr>
+   <tr><td>禁用 Disabled</td><td>现在不能操作</td><td>和「只读」不一样：只读能看能复制，禁用连交互都没有</td></tr>
+   <tr><td>加载 Loading</td><td>操作已经发出，在等结果</td><td>加载中通常也不能再点</td></tr>
   </table>
   <p>同一个状态，在所有组件里同名。这样不管是人查规范，还是 AI 填属性，都不用猜。</p>
 
@@ -118,8 +119,8 @@ article td{color:var(--ink2)}
 <script src="notes.js"></script>
 <script>
 (function(){
- const D={type:['主要','次要','文字','危险'],size:['大','中','小'],state:['默认','悬停','按下','禁用','加载'],icon:['无图标','左图标','右图标']};
- const NM={type:'类型',size:'尺寸',state:'状态',icon:'图标'};
+ const D={type:['Primary','Secondary','Text','Danger'],size:['L','M','S'],state:['Default','Hover','Active','Disabled','Loading'],icon:['No Icon','Icon Left','Icon Right']};
+ const NM={type:'类型 Type',size:'尺寸 Size',state:'状态 State',icon:'图标 Icon'};
  function draw(){const on=[...document.querySelectorAll('#vxDemo .bar input')].filter(i=>i.checked).map(i=>i.dataset.d);const n=on.reduce((a,k)=>a*D[k].length,1);
   const g=document.getElementById('vxGrid');const cols=Math.min(on.length?D[on[on.length-1]].length:1,6);g.style.gridTemplateColumns=`repeat(${cols},1fr)`;
   const show=Math.min(n,30);let combos=[[]];on.forEach(k=>{const nx=[];combos.forEach(c=>D[k].forEach(v=>nx.push(c.concat(v))));combos=nx});

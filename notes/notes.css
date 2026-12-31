@@ -145,14 +145,21 @@ input[type=range]{accent-color:var(--ink)}
 .side .more{display:block;border:0;background:none;font:inherit;font-size:14px;letter-spacing:.2em;color:var(--ink4);padding:2px 8px 4px 36px;cursor:pointer;line-height:1.4}
 .side .more:hover{color:var(--ink)}
 
-/* 首页：蓝绿两团光慢慢呼吸，诗句逐行浮现 */
-.poem{position:relative}
-.poem .ttl{position:relative;isolation:isolate}
-.poem .glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(36px);pointer-events:none}
-.poem .glow.b{width:240px;height:240px;left:-70px;top:-90px;background:radial-gradient(circle,#5B8CFF 0%,rgba(91,140,255,0) 70%);animation:breathe 9s ease-in-out infinite alternate}
-.poem .glow.g{width:200px;height:200px;left:120px;top:-40px;background:radial-gradient(circle,#7ED957 0%,rgba(126,217,87,0) 70%);opacity:.75;animation:breathe2 11s ease-in-out infinite alternate}
-@keyframes breathe{0%{transform:translate(0,0) scale(.9);opacity:.45}100%{transform:translate(24px,14px) scale(1.12);opacity:.75}}
-@keyframes breathe2{0%{transform:translate(0,0) scale(1.05);opacity:.35}100%{transform:translate(-30px,18px) scale(.88);opacity:.65}}
-.poem .ln{opacity:0;transform:translateY(6px);animation:lineIn .7s ease forwards}
-@keyframes lineIn{to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.poem .glow{animation:none}.poem .ln{animation:none;opacity:1;transform:none}}
+/* 首页：两大片蓝绿背景光，缓慢舒展；鼠标经过会被推开、挤扁；诗一个字一个字打出来 */
+.dream{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.dream .o{position:absolute;will-change:transform}
+.dream .o i{display:block;width:100%;height:100%;filter:blur(70px);will-change:transform,border-radius}
+.dream .o.b{width:68vmax;height:60vmax;right:-18vmax;top:-26vmax}
+.dream .o.b i{background:radial-gradient(closest-side,rgba(84,132,255,.55),rgba(84,132,255,.18) 60%,rgba(84,132,255,0));animation:morphB 26s ease-in-out infinite alternate}
+.dream .o.g{width:62vmax;height:56vmax;left:-14vmax;bottom:-30vmax}
+.dream .o.g i{background:radial-gradient(closest-side,rgba(118,214,96,.5),rgba(118,214,96,.16) 60%,rgba(118,214,96,0));animation:morphG 32s ease-in-out infinite alternate}
+.dream .o.t{width:34vmax;height:30vmax;left:34vw;top:30vh}
+.dream .o.t i{background:radial-gradient(closest-side,rgba(96,200,210,.28),rgba(96,200,210,0));animation:morphT 22s ease-in-out infinite alternate}
+@keyframes morphB{0%{border-radius:58% 42% 46% 54%/52% 46% 54% 48%;transform:translate(0,0) rotate(0) scale(1)}50%{border-radius:42% 58% 62% 38%/44% 60% 40% 56%;transform:translate(-6vmax,7vmax) rotate(24deg) scale(1.12)}100%{border-radius:50% 50% 38% 62%/60% 40% 60% 40%;transform:translate(-12vmax,2vmax) rotate(-10deg) scale(.94)}}
+@keyframes morphG{0%{border-radius:46% 54% 60% 40%/50% 58% 42% 50%;transform:translate(0,0) rotate(0) scale(1)}50%{border-radius:60% 40% 44% 56%/42% 52% 48% 58%;transform:translate(9vmax,-8vmax) rotate(-20deg) scale(1.1)}100%{border-radius:40% 60% 52% 48%/56% 44% 56% 44%;transform:translate(14vmax,-2vmax) rotate(12deg) scale(.96)}}
+@keyframes morphT{0%{transform:translate(0,0) scale(1);border-radius:50%}100%{transform:translate(-10vw,-12vh) scale(1.3);border-radius:40% 60% 55% 45%/50% 45% 55% 50%}}
+.poem .tw-hide{visibility:hidden}
+.poem .caret{display:inline-block;width:2px;height:1.05em;background:var(--ink);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.poem .skip{position:fixed;right:24px;bottom:20px;font-size:12px;color:var(--ink4);background:rgba(255,255,255,.7);backdrop-filter:blur(6px);border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.dream .o i{animation:none}}

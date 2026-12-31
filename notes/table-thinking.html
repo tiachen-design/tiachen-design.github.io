@@ -35,7 +35,21 @@ article td{color:var(--ink2)}
 .tbx th{font-size:12px;color:var(--ink);font-weight:600;background:#FAFAFA}
 .tbx td:first-child{color:var(--ink);font-weight:500}
 .tbx .lab{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:12.5px;color:var(--ink3);margin-top:12px}
-.tbx .lab b{color:var(--ink);font-weight:600}</style>
+.tbx .lab b{color:var(--ink);font-weight:600}
+.tlv .pane{padding:16px 20px;font-size:13px}
+.tlv table{width:100%;border-collapse:collapse;font-size:12.5px}
+.tlv th,.tlv td{text-align:left;padding:7px 9px;border-bottom:1px solid #F2F2F3}
+.tlv th{font-size:11.5px;color:var(--ink);font-weight:600;background:#FAFAFA}
+.tlv .new{background:#F5F9FF}
+.tlv .tg{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#F2F2F3}
+.tlv .tg.d{background:#1F2328;color:#fff}
+.tlv .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.tlv .tb{background:#fff;border-radius:12px;box-shadow:0 0 0 1px #E4E4E7 inset;padding:10px 12px}
+.tlv .tb b{display:block;font-size:12.5px;margin-bottom:6px}
+.tlv .tb div{font-size:11.5px;color:var(--ink3);line-height:1.7}
+.tlv .tb.k{background:#1F2328}.tlv .tb.k b{color:#fff}.tlv .tb.k div{color:#C9CBD0}
+.tlv .ar{align-self:center;color:var(--ink4);font-size:11px;text-align:center;line-height:1.3}
+@media(max-width:760px){.tlv .flow{grid-template-columns:1fr}.tlv .ar{transform:rotate(90deg)}}</style>
 </head>
 <body data-page="table-thinking">
 <main><div class="wrap">
@@ -45,7 +59,9 @@ article td{color:var(--ink2)}
   <p>表格到底是什么，什么时候该做一张，怎么做好</p>
  </div>
  <article>
-  <p>上一篇讲结构化思维：先找结构，再放细节。这篇讲第二种：表格化思维。我这些年用过的表很多，出门清单、年度总账、需求表、排期表、走查表……但一直缺一个说得清楚的框架：表格到底是什么，什么时候该做一张。这篇试着把它讲清楚。</p>
+  <p>上一篇讲结构化思维：先找结构，再放细节。这篇讲第二种：表格化思维。</p>
+  <p>表格化思维不是会用表格软件，而是一种解决问题的能力：把一件乱糟糟的事，列成一行一行、一列一列，列的过程就是在帮你想清楚。列出来以后，哪里漏了、哪里卡了，自己就露出来了。</p>
+  <p>我这些年用过的表很多，出门清单、年度总账、需求表、排期表、走查表……这篇试着讲清楚：表格到底是什么，什么时候该做一张，以及从一张简单的表，怎么一步步长成能管住一整个业务的多维表格。</p>
 
   <h2>表格是什么</h2>
   <p>一句话：<strong>表格是对一组同类的东西，问同样的一组问题。</strong></p>
@@ -107,15 +123,26 @@ article td{color:var(--ink2)}
   <div class="cap" id="tvCap"></div>
  </div>
  <article>
-  <h2>由浅入深</h2>
+  <h2>由浅入深：一个例子走到底</h2>
+  <p>用一个很简单的例子：一家小店的售后，每天有车进店保养维修。看同一件事，表格怎么一步步长大：</p>
+ </article>
+ <div class="demo tlv" id="lvDemo">
+  <div class="bar"><span class="seg" id="lvSeg"><button class="on" data-v="1">① 简单表格</button><button data-v="2">② 复杂表格</button><button data-v="3">③ 多维表格</button></span></div>
+  <div class="pane" id="lvPane"></div>
+  <div class="cap" id="lvCap"></div>
+ </div>
+ <article>
   <ul>
-   <li><strong>一件小事，一张清单。</strong>出门前的必带清单，每次照着勾，脑子留给更重要的事。</li>
-   <li><strong>生活里的账和事。</strong>年度总账一年看一次就心里有数；装修、买家电、选房子，先列选项和要比较的列，很多纠结会自己消失。</li>
-   <li><strong>工作里的复杂问题。</strong>拆成一行一行的事，加上负责人、状态、截止时间。带团队那些年，我最依赖的就是这几张表。</li>
-   <li><strong>多维表格。</strong>表和表关联起来，切成不同视图，自动提醒、自动汇总。</li>
-   <li><strong>让 AI 来做表。</strong>说清楚要管什么，让 AI 先帮你设计行和列；数据进了表，AI 帮你填、帮你查，再汇总成结论。</li>
+   <li><strong>简单表格，解决「记不住」。</strong>今天来了哪些车、做了什么，写下来，不靠脑子记。</li>
+   <li><strong>复杂表格，解决「管不住」。</strong>加上负责人、状态、金额，能筛选、能排序，知道谁在做、哪辆车还没交。</li>
+   <li><strong>多维表格，解决「串不起来」。</strong>进店、维修、结算本来是三件事、三个人在做，用关联把它们串成一条线：登记一辆车，工单自动生成；工单完成，结算自动出来；每天的营业额自动汇总到看板上。</li>
   </ul>
-  <p>到了最后一层，表格多了一个身份：它是人和 AI 之间的工作台。人在表里看全局，AI 在表里干活。做组件库的时候，一百多条需求就是这样管的：AI 读表里的需求，派单，做完把状态回填到表里（见「高效协同」）。</p>
+  <p>所以多维表格的核心，不是它有多少花样，而是<strong>想清楚一个业务是怎么串起来的</strong>：有哪几个环节，每个环节交给下一个环节什么，谁在哪一步负责。想清楚了，表只是把这条线画出来；没想清楚，功能用得再多也只是炫技。</p>
+  <p>（这个例子的完整模板，见番外「4S 店售后的一笔账」。）</p>
+
+  <h2>再往深一层：让 AI 来做表</h2>
+  <p>说清楚要管什么，让 AI 先帮你设计行和列，甚至帮你把业务的环节拆出来；数据进了表，AI 帮你填、帮你查，再汇总成结论。</p>
+  <p>到这一层，表格多了一个身份：它是人和 AI 之间的工作台。人在表里看全局，AI 在表里干活。做组件库的时候，一百多条需求就是这样管的：AI 读表里的需求，派单，做完把状态回填到表里（见「高效协同」）。</p>
 
   <h2>几条经验</h2>
   <ul>
@@ -149,6 +176,13 @@ article td{color:var(--ink2)}
   trk:{h:['需求','负责人','设计','代码','截止'],r:[['表格固定列','B','已完成','进行中','下周三'],['选择器搜索','C','进行中','未开始','下周五'],['空状态规范','A','待评估','—','月底']],row:'一件要做的事',col:'谁做、到哪了、什么时候',c:'跟踪：状态会变，人不止一个。打开表就知道谁在做、卡在哪。'}};
  function draw(v){const d=D[v];document.getElementById('tbPane').innerHTML=`<table><tr>${d.h.map(x=>`<th>${x}</th>`).join('')}</tr>${d.r.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table><div class="lab"><span>每一行 = <b>${d.row}</b></span><span>每一列 = <b>${d.col}</b></span></div>`;document.getElementById('tbCap').textContent=d.c;document.querySelectorAll('#tbSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
  document.getElementById('tbSeg').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};draw('rec');
+})();
+(function(){
+ const L={1:[`<table><tr><th>日期</th><th>车牌</th><th>做什么</th></tr><tr><td>周一</td><td>A·12345</td><td>常规保养</td></tr><tr><td>周一</td><td>B·67890</td><td>换刹车片</td></tr><tr><td>周二</td><td>C·24680</td><td>空调检修</td></tr></table>`,'① 简单表格：三列，记下今天来了什么车、做什么。解决「记不住」。'],
+  2:[`<table><tr><th>日期</th><th>车牌</th><th>做什么</th><th class="new">负责人</th><th class="new">状态</th><th class="new">金额</th></tr><tr><td>周一</td><td>A·12345</td><td>常规保养</td><td class="new">小王</td><td class="new"><span class="tg d">已交车</span></td><td class="new">680</td></tr><tr><td>周一</td><td>B·67890</td><td>换刹车片</td><td class="new">小李</td><td class="new"><span class="tg">维修中</span></td><td class="new">1,200</td></tr><tr><td>周二</td><td>C·24680</td><td>空调检修</td><td class="new">小王</td><td class="new"><span class="tg">待配件</span></td><td class="new">—</td></tr></table>`,'② 复杂表格：加上负责人、状态、金额（浅蓝色是新加的列）。能筛「待配件」的车、按人看工作量。解决「管不住」。'],
+  3:[`<div class="flow"><div class="tb"><b>进店登记表</b><div>车牌、车主、做什么<br>前台填</div></div><div class="ar">生成<br>→</div><div class="tb"><b>维修工单表</b><div>负责人、进度、配件<br>技师更新</div></div><div class="ar">完成后<br>→</div><div class="tb"><b>结算表</b><div>工时、配件费、收款<br>收银确认</div></div><div class="ar">汇总<br>→</div><div class="tb k"><b>每日看板</b><div>今天进店几台<br>还有几台没交<br>营业额多少</div></div></div>`,'③ 多维表格：三张表用关联串成一条业务线，看板自动汇总。解决「串不起来」。']};
+ function draw(v){document.getElementById('lvPane').innerHTML=L[v][0];document.getElementById('lvCap').textContent=L[v][1];document.querySelectorAll('#lvSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+ document.getElementById('lvSeg').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};draw('1');
 })();
 </script>
 </body>

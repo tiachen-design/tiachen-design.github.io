@@ -64,11 +64,11 @@ article td{color:var(--ink2)}
  <div class="demo" id="asDemo">
   <div class="asm"><div class="l"><span class="btn" id="asBtn"><i></i>提交</span><span class="fx" id="asFx">功能骨架：能点击，能提交</span></div>
   <div class="r2" id="asOpts">
-   <label><input type="checkbox" data-c="c"> 颜色<code>品牌-默认 / 文字-反白</code></label>
-   <label><input type="checkbox" data-c="t"> 字体<code>按钮-中-粗</code></label>
-   <label><input type="checkbox" data-c="r"> 圆角<code>圆角-全圆</code></label>
-   <label><input type="checkbox" data-c="s"> 间距<code>间距-12 / 间距-24</code></label>
-   <label><input type="checkbox" data-c="i"> 图标<code>图标-提交</code></label>
+   <label><input type="checkbox" data-c="c"> 颜色<code>func/brand-default · text/always-white</code></label>
+   <label><input type="checkbox" data-c="t"> 字体<code>Title/14-Medium</code></label>
+   <label><input type="checkbox" data-c="r"> 圆角<code>radius-999</code></label>
+   <label><input type="checkbox" data-c="s"> 间距<code>spacing-12 · spacing-24</code></label>
+   <label><input type="checkbox" data-c="i"> 图标<code>icon/send</code></label>
   </div></div>
   <div class="cap">功能没变，Token 一层层加上去，按钮才有了品牌的样子。全部勾上，就是组件库里那个标准按钮。</div>
  </div>
@@ -77,14 +77,14 @@ article td{color:var(--ink2)}
   <p>Token 不是一张平铺的大表，而是三层：</p>
   <table>
    <tr><th>层</th><th>存什么</th><th>例子</th><th>什么时候改它</th></tr>
-   <tr><td>基础层</td><td>原始的值，没有用途</td><td>蓝-6、灰-2、字号-14</td><td>品牌升级、换一套色板</td></tr>
-   <tr><td>语义层</td><td>用途，引用基础层</td><td>品牌-默认、文字-主要、背景-卡片</td><td>切暗色模式、调整某类用途</td></tr>
-   <tr><td>组件层</td><td>某个组件专用，引用语义层</td><td>按钮-主要-背景、输入框-边框-聚焦</td><td>只想动一个组件</td></tr>
+   <tr><td>基础层</td><td>原始的值，没有用途</td><td>blue/6、gray/2</td><td>品牌升级、换一套色板</td></tr>
+   <tr><td>语义层</td><td>用途，引用基础层</td><td>func/brand-default、text/primary、bg/card-white</td><td>切暗色模式、调整某类用途</td></tr>
+   <tr><td>组件层</td><td>某个组件专用，引用语义层</td><td>button/primary-bg、input/border-focus</td><td>只想动一个组件</td></tr>
   </table>
   <p>点一个语义 Token，看它往下引用谁、往上被谁用：</p>
  </article>
  <div class="demo" id="lyDemo">
-  <div class="bar"><span class="seg" id="lySeg"><button class="on" data-v="brand">品牌-默认</button><button data-v="text">文字-主要</button><button data-v="bg">背景-卡片</button></span><span class="seg" id="lyMode"><button class="on" data-v="light">亮色</button><button data-v="dark">暗色</button></span></div>
+  <div class="bar"><span class="seg" id="lySeg"><button class="on" data-v="brand">func/brand-default</button><button data-v="text">text/primary</button><button data-v="bg">bg/card-white</button></span><span class="seg" id="lyMode"><button class="on" data-v="light">亮色</button><button data-v="dark">暗色</button></span></div>
   <div class="lay" id="lyBody"></div>
   <div class="cap" id="lyCap"></div>
  </div>
@@ -93,24 +93,49 @@ article td{color:var(--ink2)}
   <p>反过来，这条链只要有一个地方断了，比如某个组件里写死了一个色号，换肤、暗色模式、品牌升级的时候，它就会第一个跳出来。所以组件里只引用语义或组件层 Token，不写裸值，是一条硬规矩。</p>
 
   <h2>颜色 Token 怎么命名</h2>
+  <p>基础层简单：<strong>色相 + 档位</strong>，比如 blue/1 到 blue/12，档位越大越深，只描述颜色本身。从品牌色生成整条色阶的办法，写在「色彩」里。</p>
+  <p>难的是语义层。我的命名格式是：</p>
+  <p class="note"><strong>类别 / 角色[-状态]</strong>　比如 <code>text/primary</code>、<code>bg/card-white</code>、<code>func/brand-hover</code>、<code>line/border-2</code></p>
+  <p>类别决定它能用在哪，是最重要的一段。我分了五类：</p>
+  <table>
+   <tr><th>类别</th><th>用在哪</th><th>常见角色</th></tr>
+   <tr><td><code>text</code> 文字</td><td>只用于文字</td><td>primary 主要、secondary 次要、tertiary 辅助、disabled 禁用、brand 品牌、success / warning / danger</td></tr>
+   <tr><td><code>bg</code> 背景</td><td>页面、卡片、弹层的底</td><td>page-white、card-white、card-gray、popup 弹层、mask 遮罩</td></tr>
+   <tr><td><code>func</code> 功能填充</td><td>按钮底色、状态色块</td><td>brand、gray、danger，后面带 default / hover / active / disabled / soft</td></tr>
+   <tr><td><code>comp</code> 控件</td><td>输入框、选择器这类控件自身的填充</td><td>default、hover、active、disabled</td></tr>
+   <tr><td><code>line</code> 线</td><td>描边、分割线</td><td>border-1 浅、border-2 默认、border-3 聚焦，数字越大越重</td></tr>
+  </table>
+  <p>几条规矩：</p>
   <ul>
-   <li><strong>基础层：色相 + 档位。</strong>蓝-1 到蓝-12，档位越大越深。只描述颜色本身，不描述用途。从品牌色生成整条色阶的办法，写在「色彩」里。</li>
-   <li><strong>语义层：角色 + 属性 + 状态。</strong>角色是文字、背景、边框、图标、品牌、状态这几类；属性说清楚是哪一种，比如主要、次要、卡片、页面；状态是默认、悬停、按下、禁用。拼起来就是「品牌-悬停」「边框-默认」「状态-错误-背景」。</li>
-   <li><strong>写用途，不写长相。</strong>叫「品牌-默认」，不叫「绿色」。哪天品牌色换了，名字不用改。</li>
-   <li><strong>亮暗两套值，同一个名字。</strong>「背景-卡片」在亮色下是白，在暗色下是深灰。用的人只认名字，不用管现在是哪种模式。</li>
+   <li><strong>用 <code>/</code> 分层，段内用短横线。</strong>不混用点和下划线。</li>
+   <li><strong>状态放最后：</strong>-default、-hover、-active、-disabled。</li>
+   <li><strong>写用途，不写长相。</strong>叫 <code>func/brand-default</code>，不叫 <code>green500</code>。哪天品牌色换了，名字不用改。</li>
+   <li><strong>亮暗反转的颜色，名字里写清楚。</strong>比如 <code>black-to-white</code>：亮色下是黑，暗色下是白。读名字就知道它在两种模式下的样子。</li>
+   <li><strong>固定不变的，也写清楚。</strong>比如 <code>text/always-white</code>：不管什么模式都是白，用在深色按钮上的文字。</li>
   </ul>
+
+  <h2>类别用错，浅色模式下根本看不出来</h2>
+  <p>为什么类别这么重要？因为很多错误，在浅色模式下长得一模一样，一切暗色就露馅：</p>
+  <table>
+   <tr><th>用错的方式</th><th>浅色下</th><th>暗色下</th></tr>
+   <tr><td>拿文字色当按钮背景</td><td>黑底白字，正常</td><td>文字色翻成浅色，按钮变成一个白块</td></tr>
+   <tr><td>拿线条色填一块面</td><td>浅灰面，正常</td><td>为 1px 线调的颜色，铺成面就不对了</td></tr>
+   <tr><td>弹窗里用页面背景色</td><td>都是白的，看不出</td><td>页面底是纯黑、弹层是抬起来的深灰，弹窗里突然多出一块黑</td></tr>
+  </table>
+  <p>所以选 Token 要看用途，不看它现在长什么样。最省事的检查办法：做完切一次暗色模式。</p>
 
   <h2>字体 Token 怎么构建</h2>
   <ul>
-   <li><strong>打包，不拆开。</strong>一个字体 Token 是一组值：字族、字号、字重、行高，必要时加字距。设计师选的是「正文-14-常规」，而不是自己去配「14 号、常规、行高 22」。</li>
-   <li><strong>按用途分层级。</strong>展示、标题、正文、说明，每级再分大中小。单行和多行的行高不一样，多行正文单独一套。</li>
+   <li><strong>打包，不拆开。</strong>一个字体 Token 是一组值：字族、字号、字重、行高，必要时加字距。设计师选的是一个样式，而不是自己去配「14 号、常规、行高 22」。</li>
+   <li><strong>命名：组名 / 字号-字重。</strong>比如 <code>Head/24-Bold</code>、<code>Title/14-Medium</code>、<code>Body/16-Regular</code>。组名是用途，后面一看就知道多大多粗。</li>
+   <li><strong>按用途分层级。</strong>Head 展示、Title 标题、Body 正文、Caption 说明，每级再分几档。单行和多行的行高不一样，多行正文单独一套。</li>
    <li><strong>多语言用同一个名字。</strong>同一个 Token，在简体、繁体、英文下映射到不同的字族。中文可变字体的字重要单独校准，才能和英文看起来一样重。</li>
-   <li><strong>数字单独照顾。</strong>金额、表格里的数字用等宽，上下要居中，不然一列数字对不齐。</li>
+   <li><strong>数字单独照顾。</strong>金额、表格里的数字用等宽，不然一列数字对不齐。</li>
   </ul>
   <p>字体怎么选、层级怎么定，在「字体」里细讲。</p>
 
   <h2>圆角、间距、阴影</h2>
-  <p>这三类简单一些，关键是档位少、规律清楚：</p>
+  <p>这三类简单一些，用简单的序号命名就够了：<code>spacing-16</code>、<code>radius-8</code>，全圆用 <code>radius-999</code>。关键是档位少、规律清楚：</p>
  </article>
  <div class="demo tkd" id="tkDemo">
   <div class="bar"><span class="seg" id="tkSeg"><button class="on" data-v="radius">圆角</button><button data-v="spacing">间距</button><button data-v="shadow">阴影</button></span></div>
@@ -118,21 +143,15 @@ article td{color:var(--ink2)}
   <div class="cap" id="tkCap"></div>
  </div>
  <article>
-  <h2>命名的几条规矩</h2>
+  <h2>在 AI 下怎么做：让机器来命名、来检查</h2>
+  <p>上一个阶段，命名和检查靠人加插件：插件帮着批量改名、套规则，但规则一多就容易出错，改错了也查不出来。一个变量叫错了，往往要等到暗色模式上线才发现。</p>
+  <p>这类事其实最适合交给机器：</p>
   <ul>
-   <li><strong>格式固定。</strong>类别、用途、档位，按同一个顺序拼起来。看名字就知道是哪一类、干什么用。</li>
-   <li><strong>设计稿里的变量名和代码里的变量名完全一样。</strong>差一个字，就会有人对不上，有人干脆不用。</li>
-   <li><strong>不现编。</strong>用不到合适的 Token 时，先停下来问「是不是该加一个」，而不是随手写一个新值。</li>
-   <li><strong>档位要少。</strong>八个圆角、二十个间距，最后每个人挑自己顺手的那个，等于没有规范。缺了再加，加的时候说清楚为什么现有的不够。</li>
+   <li><strong>AI 来建、来命名。</strong>人定好类别、角色、状态这套规则，AI 按规则批量建变量、起名字，Figma 和代码两边同名生成。</li>
+   <li><strong>AI 来检查。</strong>扫一遍：有没有写死的色值，有没有名字不合格式的变量，有没有类别用错的地方（比如文字色被拿去当了背景）。</li>
+   <li><strong>变量表就是给 AI 的词典。</strong>它出页面、搭组件时只许用表里的名字，不许自己编。</li>
   </ul>
-
-  <h2>在 AI 下怎么做</h2>
-  <p>AI 最怕「差不多」。「稍微大一点的间距」它会认真地给你一个 17px。Token 是它能查到的确定答案：</p>
-  <ul>
-   <li>把变量表当成给 AI 的词典：只许用表里的名字，不许编变量名。</li>
-   <li>写一段扫描，找出写死的颜色、字号、间距，让 AI 交付前先自查一遍。</li>
-   <li>设计稿和代码同名，AI 在 Figma 里画稿、在代码里写组件，用的是同一本词典。</li>
-  </ul>
+  <p>人从「一个个起名、一个个检查」里出来，只做一件事：定规则，以及规则里拿不准的边界。</p>
 
   <h2>什么时候值得这么做</h2>
   <p>一两个页面的小项目，不必搞一整套。超过一个产品、要同时做两个端、或者要上暗色模式和多语言，就值得。越早定，后面越省事。</p>
@@ -144,17 +163,17 @@ article td{color:var(--ink2)}
 (function(){
  const btn=document.getElementById('asBtn'),fx=document.getElementById('asFx');
  document.getElementById('asOpts').onchange=()=>{let n=0;document.querySelectorAll('#asOpts input').forEach(i=>{btn.classList.toggle(i.dataset.c,i.checked);if(i.checked)n++});fx.textContent=n===0?'功能骨架：能点击，能提交':n===5?'功能骨架 + 5 类 Token = 组件库里的标准按钮':'功能骨架 + '+n+' 类 Token'};
- const L={light:{brand:['蓝-6','#2F6FE4'],brandh:['蓝-5','#5C95FF'],text:['灰-12','#1F2328'],bg:['白','#FFFFFF']},dark:{brand:['蓝-5','#5C95FF'],brandh:['蓝-4','#8AB4FF'],text:['灰-1','#F4F4F5'],bg:['灰-11','#2A2D33']}};
- const U={brand:['按钮-主要-背景','开关-开启-背景','链接-文字'],text:['标题-文字','正文-文字','输入框-文字'],bg:['卡片-背景','弹窗-背景','下拉菜单-背景']};
- const SN={brand:'品牌-默认',text:'文字-主要',bg:'背景-卡片'};let s='brand',m='light';
- function draw(){const b=L[m][s];document.getElementById('lyBody').innerHTML=`<div><h6>基础层</h6>${Object.entries({'蓝-6':'#2F6FE4','蓝-5':'#5C95FF','灰-1':'#F4F4F5','灰-11':'#2A2D33','灰-12':'#1F2328','白':'#FFFFFF'}).map(([k,v])=>`<div class="t${k===b[0]?' hl':''}"><i style="background:${v};box-shadow:0 0 0 1px #E4E4E7 inset"></i><code>${k}</code></div>`).join('')}</div><div><h6>语义层</h6><div class="t hl"><i style="background:${b[1]};box-shadow:0 0 0 1px #E4E4E7 inset"></i><code>${SN[s]}</code></div><div class="t" style="color:var(--ink4)">→ 指向 ${b[0]}</div></div><div><h6>组件层（用到它的）</h6>${U[s].map(u=>`<div class="t"><code>${u}</code></div>`).join('')}</div>`;
+ const L={light:{brand:["blue/6",'#2F6FE4'],brandh:["blue/5",'#5C95FF'],text:["gray/12",'#1F2328'],bg:["white",'#FFFFFF']},dark:{brand:["blue/5",'#5C95FF'],brandh:["blue/4",'#8AB4FF'],text:["gray/1",'#F4F4F5'],bg:["gray/11",'#2A2D33']}};
+ const U={brand:['button/primary-bg','switch/on-bg','link/text'],text:['title/text','body/text','input/text'],bg:['card/bg','dialog/bg','dropdown/bg']};
+ const SN={brand:'func/brand-default',text:'text/primary',bg:'bg/card-white'};let s='brand',m='light';
+ function draw(){const b=L[m][s];document.getElementById('lyBody').innerHTML=`<div><h6>基础层</h6>${Object.entries({"blue/6":'#2F6FE4',"blue/5":'#5C95FF',"gray/1":'#F4F4F5',"gray/11":'#2A2D33',"gray/12":'#1F2328',"white":'#FFFFFF'}).map(([k,v])=>`<div class="t${k===b[0]?' hl':''}"><i style="background:${v};box-shadow:0 0 0 1px #E4E4E7 inset"></i><code>${k}</code></div>`).join('')}</div><div><h6>语义层</h6><div class="t hl"><i style="background:${b[1]};box-shadow:0 0 0 1px #E4E4E7 inset"></i><code>${SN[s]}</code></div><div class="t" style="color:var(--ink4)">→ 指向 ${b[0]}</div></div><div><h6>组件层（用到它的）</h6>${U[s].map(u=>`<div class="t"><code>${u}</code></div>`).join('')}</div>`;
   document.getElementById('lyCap').textContent=m==='light'?'亮色下，「'+SN[s]+'」指向 '+b[0]+'。':'切到暗色，名字没变，只是改指向了 '+b[0]+'。组件层一个都不用动。';
   document.querySelectorAll('#lySeg button').forEach(x=>x.classList.toggle('on',x.dataset.v===s));document.querySelectorAll('#lyMode button').forEach(x=>x.classList.toggle('on',x.dataset.v===m))}
  document.getElementById('lySeg').onclick=e=>{const x=e.target.closest('button');if(x){s=x.dataset.v;draw()}};
  document.getElementById('lyMode').onclick=e=>{const x=e.target.closest('button');if(x){m=x.dataset.v;draw()}};draw();
- const D={radius:[['圆角-4','4px','rd','4px'],['圆角-8','8px','rd','8px'],['圆角-12','12px','rd','12px'],['圆角-16','16px','rd','16px'],['圆角-全圆','999px','rd','999px']],
-  spacing:[['间距-4','4px','sp','4'],['间距-8','8px','sp','8'],['间距-12','12px','sp','12'],['间距-16','16px','sp','16'],['间距-24','24px','sp','24'],['间距-32','32px','sp','32']],
-  shadow:[['阴影-1','0 2 8','sh','0 2px 8px rgba(32,33,36,.10)'],['阴影-2','0 8 24','sh','0 8px 24px rgba(32,33,36,.14)'],['阴影-吸顶','0 2 4','sh','0 2px 4px rgba(32,33,36,.08)']]};
+ const D={radius:[['radius-4','4px','rd','4px'],['radius-8','8px','rd','8px'],['radius-12','12px','rd','12px'],['radius-16','16px','rd','16px'],['radius-999','999px','rd','999px']],
+  spacing:[['spacing-4','4px','sp','4'],['spacing-8','8px','sp','8'],['spacing-12','12px','sp','12'],['spacing-16','16px','sp','16'],['spacing-24','24px','sp','24'],['spacing-32','32px','sp','32']],
+  shadow:[['shadow-1','0 2 8','sh','0 2px 8px rgba(32,33,36,.10)'],['shadow-2','0 8 24','sh','0 8px 24px rgba(32,33,36,.14)'],['shadow-sticky','0 2 4','sh','0 2px 4px rgba(32,33,36,.08)']]};
  const CAP={radius:'档位越少越好选，另外留一个「全圆」给胶囊按钮和头像。（数值是通用示例）',spacing:'都是 4 的倍数，挑起来不纠结。',shadow:'两三档就够，吸顶、固定列这种特殊场景单独起名。'};
  function pv(r){if(r[2]==='rd')return `<span class="rd" style="border-radius:${r[3]}"></span>`;if(r[2]==='sp')return `<span class="sp" style="width:${r[3]*3}px"></span>`;return `<span class="sh" style="box-shadow:${r[3]}"></span>`}
  function dr(k){document.getElementById('tkList').innerHTML=D[k].map(r=>`<div class="row"><code>${r[0]}</code><span class="v">${r[1]}</span><span class="pv">${pv(r)}</span></div>`).join('');document.getElementById('tkCap').textContent=CAP[k];document.querySelectorAll('#tkSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}

@@ -14,16 +14,21 @@ article td{color:var(--ink2)}
 .steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
 .steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px}
-.cmp .pg{background:#fff;border-radius:12px;box-shadow:0 0 0 1px #E4E4E7 inset;padding:14px;min-height:210px;position:relative}
-.cmp .pg h6{margin:0 0 10px;font-size:12px;color:var(--ink4);font-weight:500}
-.cmp .blk{background:#F4F4F5;border-radius:6px;height:12px;margin:6px 0}
-.cmp .btn{display:inline-block;height:22px;border-radius:6px;background:#1F2328;width:64px;margin-right:6px}
-.cmp .btn.s{background:#fff;box-shadow:0 0 0 1px #D4D5D8 inset}
-.cmp .card{border-radius:8px;box-shadow:0 0 0 1px #ECECEE inset;padding:8px}
-.cmp .ttl{height:14px;width:45%;background:#1F2328;border-radius:4px;opacity:.8}
-.cmp .tag{position:absolute;right:10px;top:10px;font-size:11px;padding:2px 8px;border-radius:999px}
+.cmp .pg{background:#fff;border-radius:14px;box-shadow:0 0 0 1px #E4E4E7 inset;padding:18px;position:relative;display:flex;flex-direction:column}
+.cmp .tag{align-self:flex-start;font-size:11px;padding:2px 9px;border-radius:999px;margin-bottom:12px}
 .cmp .tag.ok{background:#EEF6EC;color:#3F7A35}.cmp .tag.no{background:#FBEFEC;color:#A8432F}
-.cmp .note{font-size:11.5px;color:#A8432F;margin-top:6px}
+.cmp h6{margin:0;font-size:15px;color:var(--ink);font-weight:600}
+.cmp .lb{font-size:12px;color:var(--ink3)}
+.cmp .ip{height:34px;border-radius:8px;background:#F4F4F5;display:flex;align-items:center;padding:0 10px;font-size:12.5px;color:#9A9DA3}
+.cmp .bt{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 16px;border-radius:8px;font-size:12.5px;line-height:1;background:#1F2328;color:#fff}
+.cmp .bt.s{background:#fff;color:var(--ink);box-shadow:0 0 0 1px #D4D5D8 inset}
+.cmp .bt.t{background:none;color:var(--ink2);padding:0 6px}
+.cmp .gap{position:relative;flex:none}
+.cmp .gap span{position:absolute;right:-6px;top:50%;transform:translateY(-50%);font-size:10px;line-height:1;color:#2F6FE4;background:#EEF3FF;border-radius:4px;padding:2px 4px}
+.cmp .gap::before{content:"";position:absolute;left:0;right:34px;top:50%;border-top:1px dashed #BFD2FF}
+.cmp .row{display:flex;gap:8px;align-items:center}
+.cmp .why{margin-top:auto;padding-top:14px;font-size:12px;line-height:1.6}
+.cmp .why.ok{color:#3F7A35}.cmp .why.no{color:#A8432F}
 @media(max-width:700px){.cmp{grid-template-columns:1fr}}</style>
 </head>
 <body data-page="ai-readable">
@@ -41,7 +46,7 @@ article td{color:var(--ink2)}
    <li><strong>留白：</strong>标题和内容隔多远？卡片和卡片之间呢？区块和区块之间呢？</li>
   </ul>
   <p>这些组件管不到。每个人用同一套组件，也能拼出十种不一样的页面。管这些的，是规范文档。</p>
-  <p>切换看看，同样的组件，按规范拼和随手拼的区别：</p>
+  <p>下面是同一个表单，用的是同一套组件。切换看看按规范拼和随手拼的区别（蓝色数字是间距）：</p>
  </article>
  <div class="demo" id="cmDemo">
   <div class="bar"><span class="seg" id="cmSeg"><button class="on" data-v="space">留白</button><button data-v="pos">位置</button><button data-v="combo">组合</button></span></div>
@@ -103,9 +108,17 @@ article td{color:var(--ink2)}
 <script src="notes.js"></script>
 <script>
 (function(){
- const B={space:[`<div class="pg"><h6>按关系分层留白</h6><span class="tag ok">按规范</span><div class="ttl"></div><div style="height:6px"></div><div class="blk" style="width:90%"></div><div class="blk" style="width:70%"></div><div style="height:18px"></div><div class="card"><div class="blk" style="width:60%;margin-top:0"></div><div class="blk" style="width:80%"></div></div><div style="height:10px"></div><div class="card"><div class="blk" style="width:50%;margin-top:0"></div><div class="blk" style="width:75%"></div></div></div>`,`<div class="pg"><h6>到处一样的间距</h6><span class="tag no">随手拼</span><div class="ttl"></div><div style="height:14px"></div><div class="blk" style="width:90%"></div><div style="height:14px"></div><div class="blk" style="width:70%"></div><div style="height:14px"></div><div class="card"><div class="blk" style="width:60%;margin-top:0"></div><div style="height:14px"></div><div class="blk" style="width:80%"></div></div><div style="height:14px"></div><div class="card"><div class="blk" style="width:50%;margin-top:0"></div></div><div class="note">分不清哪些是一组</div></div>`,'关系越近，靠得越近。间距一样，读的人就分不出层次。'],
-  pos:[`<div class="pg"><h6>主要操作固定在右下</h6><span class="tag ok">按规范</span><div class="ttl"></div><div class="blk" style="width:90%;margin-top:12px"></div><div class="blk" style="width:85%"></div><div class="blk" style="width:60%"></div><div style="position:absolute;right:14px;bottom:14px"><span class="btn s"></span><span class="btn"></span></div></div>`,`<div class="pg"><h6>每页放的位置不一样</h6><span class="tag no">随手拼</span><div class="ttl"></div><div style="margin:10px 0"><span class="btn"></span></div><div class="blk" style="width:90%"></div><div class="blk" style="width:85%"></div><div style="text-align:center;margin-top:10px"><span class="btn s"></span></div><div class="note">每页都要重新找按钮在哪</div></div>`,'位置固定，用户就不用每页重新找。这条组件管不到，只能写进规范。'],
-  combo:[`<div class="pg"><h6>一组只有一个主按钮</h6><span class="tag ok">按规范</span><div class="ttl"></div><div class="blk" style="width:80%;margin-top:12px"></div><div style="margin-top:16px"><span class="btn"></span><span class="btn s"></span><span class="btn s" style="width:40px"></span></div></div>`,`<div class="pg"><h6>三个主按钮并排</h6><span class="tag no">随手拼</span><div class="ttl"></div><div class="blk" style="width:80%;margin-top:12px"></div><div style="margin-top:16px"><span class="btn"></span><span class="btn"></span><span class="btn"></span></div><div class="note">不知道该点哪个</div></div>`,'每个按钮单独看都没错，组合在一起就错了。组合的规矩，也是规范的事。']};
+ const g=n=>`<div class="gap" style="height:${n}px"><span>${n}</span></div>`;
+ const f=(a,b,c)=>`<h6>添加收款账户</h6>${g(a)}<div class="lb">账户名称</div>${g(b)}<div class="ip">请输入账户名称</div>${g(c)}<div class="lb">账号</div>${g(b)}<div class="ip">请输入账号</div>`;
+ const B={space:[`<div class="pg"><span class="tag ok">按规范</span>${f(24,8,16)}${g(32)}<div class="row" style="justify-content:flex-end"><span class="bt s">取消</span><span class="bt">保存</span></div><div class="why ok">标签和输入框 8，字段之间 16，标题和内容 24，内容和操作 32。关系越近，靠得越近。</div></div>`,
+   `<div class="pg"><span class="tag no">随手拼</span>${f(12,12,12)}${g(12)}<div class="row" style="justify-content:flex-end"><span class="bt s">取消</span><span class="bt">保存</span></div><div class="why no">到处都是 12。「账号」这个标签离上一个输入框和下一个输入框一样远，分不清它属于谁。</div></div>`,
+   '组件都一样，差别只在间距。这条组件管不到，要写进规范。'],
+  pos:[`<div class="pg"><span class="tag ok">按规范</span>${f(24,8,16)}${g(32)}<div class="row" style="justify-content:flex-end"><span class="bt s">取消</span><span class="bt">保存</span></div><div class="why ok">操作区固定在表单右下，主按钮在最右。用户填完往下看，手就在按钮旁边。</div></div>`,
+   `<div class="pg"><span class="tag no">随手拼</span><div class="row"><span class="bt">保存</span></div>${g(16)}${f(16,8,16)}${g(16)}<div class="row" style="justify-content:center"><span class="bt s">取消</span></div><div class="why no">保存在最上面，还没填就先看到；取消在底部居中。每个页面放得不一样，用户每次都要重新找。</div></div>`,
+   '按钮放在哪，组件管不到。位置固定下来，用户就不用每页重新找。'],
+  combo:[`<div class="pg"><span class="tag ok">按规范</span>${f(24,8,16)}${g(32)}<div class="row" style="justify-content:flex-end"><span class="bt t">存为草稿</span><span class="bt s">取消</span><span class="bt">保存</span></div><div class="why ok">一组操作里只有一个主按钮，其他降级成次要按钮和文字按钮。一眼看出该点哪个。</div></div>`,
+   `<div class="pg"><span class="tag no">随手拼</span>${f(24,8,16)}${g(32)}<div class="row" style="justify-content:flex-end"><span class="bt">存为草稿</span><span class="bt">取消</span><span class="bt">保存</span></div><div class="why no">三个都是主按钮。每个单独看都没错，放在一起，用户不知道该点哪个。</div></div>`,
+   '组合的规矩：一组里只有一个主按钮。单个组件都对，拼在一起也可能错。']};
  function show(v){document.getElementById('cmBody').innerHTML=B[v][0]+B[v][1];document.getElementById('cmCap').textContent=B[v][2];document.querySelectorAll('#cmSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
  document.getElementById('cmSeg').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};show('space');
 })();
