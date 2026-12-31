@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Token：设计稿和代码说同一种话 · Tia 的笔记</title>
-<meta name="description" content="颜色、字体、圆角、间距、阴影，五类变量，两边同名">
+<meta name="description" content="每一个颜色、字号、圆角，都是体系里的标准零件">
 <link rel="stylesheet" href="notes.css">
 <style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
 article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
@@ -13,67 +13,118 @@ article td{color:var(--ink2)}
 .steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
 .steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
 .steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
+.asm{display:grid;grid-template-columns:1fr 1.1fr;gap:0}
+.asm .l{padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-right:1px solid #F2F2F3}
+.asm .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;font-size:13px;background:#E4E4E7;color:#1F2328;border-radius:0;transition:all .4s;font-weight:400}
+.asm .btn i{display:inline-block;width:0;height:14px;overflow:hidden;transition:all .4s;background:currentColor;border-radius:3px;opacity:0}
+.asm .btn.c{background:#2F6FE4;color:#fff}.asm .btn.t{font-weight:600;font-size:14px;letter-spacing:.01em}.asm .btn.r{border-radius:999px}.asm .btn.s{padding:11px 24px}.asm .btn.i i{width:14px;opacity:1}
+.asm .fx{font-size:12px;color:var(--ink3)}
+.asm .r2{padding:16px 20px}
+.asm label{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:13px;color:var(--ink2);cursor:pointer;border-bottom:1px solid #F4F4F5}
+.asm label:last-child{border-bottom:0}
+.asm label code{margin-left:auto;font-family:"SF Mono",Menlo,monospace;font-size:11.5px;color:var(--ink3)}
+.asm input{accent-color:#1F2328}
 .tkd .list{padding:8px 0}
 .tkd .row{display:grid;grid-template-columns:1.3fr .7fr 1fr;align-items:center;gap:12px;padding:10px 22px;border-bottom:1px solid #F2F2F3;font-size:13px}
 .tkd .row:last-child{border-bottom:0}
 .tkd .row code{font-family:"SF Mono",Menlo,monospace;font-size:12.5px;color:var(--ink)}
 .tkd .row .v{color:var(--ink3);font-family:"SF Mono",Menlo,monospace;font-size:12px}
 .tkd .pv{display:flex;align-items:center;gap:8px}
-.tkd .sw{width:22px;height:22px;border-radius:6px}
 .tkd .rd{width:30px;height:30px;background:#F2F2F3;border:1px solid #E4E4E7}
 .tkd .sp{height:10px;background:#1F2328;border-radius:2px}
 .tkd .sh{width:46px;height:26px;border-radius:8px;background:#fff}
 .tkd .hd{display:grid;grid-template-columns:1.3fr .7fr 1fr;gap:12px;padding:12px 22px 4px;font-size:11.5px;color:var(--ink4);letter-spacing:.04em}
-@media(max-width:700px){.tkd .row,.tkd .hd{grid-template-columns:1.4fr .8fr .8fr;padding-left:14px;padding-right:14px}}</style>
+.lay{display:grid;grid-template-columns:repeat(3,1fr);gap:0;font-size:12.5px}
+.lay>div{padding:16px 18px}
+.lay>div+div{border-left:1px solid #F2F2F3}
+.lay h6{margin:0 0 10px;font-size:12px;color:var(--ink4);font-weight:500}
+.lay .t{display:flex;align-items:center;gap:8px;margin:6px 0;color:var(--ink2)}
+.lay .t i{display:inline-block;width:14px;height:14px;border-radius:4px;flex:none}
+.lay .t code{font-family:"SF Mono",Menlo,monospace;font-size:11.5px;color:var(--ink)}
+.lay .hl{background:#F4F4F5;border-radius:6px;padding:2px 4px;margin:4px -4px}
+@media(max-width:700px){.asm,.lay{grid-template-columns:1fr}.asm .l{border-right:0;border-bottom:1px solid #F2F2F3}.lay>div+div{border-left:0;border-top:1px solid #F2F2F3}.tkd .row,.tkd .hd{grid-template-columns:1.4fr .8fr .8fr;padding-left:14px;padding-right:14px}}</style>
 </head>
 <body data-page="tokens">
 <main><div class="wrap">
  <div class="hero">
   <div class="no"></div>
   <h1>Token：设计稿和代码说同一种话</h1>
-  <p>颜色、字体、圆角、间距、阴影，五类变量，两边同名</p>
+  <p>每一个颜色、字号、圆角，都是体系里的标准零件</p>
  </div>
  <article>
-  <p>设计系统最难的，不是搭出来，是让每个人都用对。用对的前提，是大家说同一种话。Token 就是这门话里的词。</p>
-  <p>这篇讲词本身：有哪几类、怎么起名、档位定多少。颜色和字体各自还有一篇细讲。</p>
+  <p>在一个体系里，每一个颜色、字号、圆角，都应该像标准零件一样：有编号、有规格、到处通用。而不是这里随手拿一个看起来差不多的蓝，那里再拿一个差不多的灰。</p>
+  <p>Token 就是这些标准零件的编号。设计稿里填的是它，代码里写的也是它。设计稿和代码，从此说同一种话。</p>
 
-  <h2>Token 是什么</h2>
-  <p>一个有名字的值。设计稿里填的不是一串色号，而是一个名字；代码里写的也是同一个名字。名字一样，改一处，两边一起变。</p>
-  <p>听起来很简单。难的是坚持：设计稿里每一个值，都能在代码里找到同名变量；找不到的，要么是该加一个 Token，要么是这里写错了。</p>
-
-  <h2>五类就够</h2>
-  <p>一开始很容易什么都想变成 Token。实际用下来，日常界面里反复出现的，基本就是这五类：</p>
+  <h2>感知模式，都会变成 Token</h2>
+  <p>「一切的源头」里讲过，设计系统里的东西分两类：功能模式回答「它是做什么的」，感知模式回答「它给人什么感觉」。</p>
+  <p>感知模式里的东西，色彩、字体、图标、圆角、间距、阴影，几乎都会被做成 Token。功能模式则变成组件的结构和行为。所以可以这么理解：</p>
+  <p class="note"><strong>组件 = 功能模式 + 感知 Token。</strong>一个按钮，先有「能点击、能提交」这个功能骨架，再一层层赋予颜色、字体、圆角、图标这些 Token，才成了这个品牌的按钮。</p>
+  <p>勾选下面的 Token，看一个按钮是怎么被「组装」出来的：</p>
+ </article>
+ <div class="demo" id="asDemo">
+  <div class="asm"><div class="l"><span class="btn" id="asBtn"><i></i>提交</span><span class="fx" id="asFx">功能骨架：能点击，能提交</span></div>
+  <div class="r2" id="asOpts">
+   <label><input type="checkbox" data-c="c"> 颜色<code>品牌-默认 / 文字-反白</code></label>
+   <label><input type="checkbox" data-c="t"> 字体<code>按钮-中-粗</code></label>
+   <label><input type="checkbox" data-c="r"> 圆角<code>圆角-全圆</code></label>
+   <label><input type="checkbox" data-c="s"> 间距<code>间距-12 / 间距-24</code></label>
+   <label><input type="checkbox" data-c="i"> 图标<code>图标-提交</code></label>
+  </div></div>
+  <div class="cap">功能没变，Token 一层层加上去，按钮才有了品牌的样子。全部勾上，就是组件库里那个标准按钮。</div>
+ </div>
+ <article>
+  <h2>三层：基础、语义、组件</h2>
+  <p>Token 不是一张平铺的大表，而是三层：</p>
   <table>
-   <tr><th>类别</th><th>管什么</th><th>怎么定</th></tr>
-   <tr><td>颜色</td><td>品牌色、文字、背景、边框、状态</td><td>三层：基础色库 → 语义 → 组件（见「色彩」）</td></tr>
-   <tr><td>字体</td><td>字号、字重、行高的组合</td><td>按用途分层级，比如大标题、标题、正文、说明（见「字体」）</td></tr>
-   <tr><td>圆角</td><td>卡片、按钮、输入框的转角</td><td>一组固定档位，再加一个「全圆」</td></tr>
-   <tr><td>间距</td><td>元素之间、容器内边距</td><td>4 的倍数，从小到大五六档</td></tr>
-   <tr><td>阴影</td><td>浮层、卡片的层次</td><td>两三档就够，吸顶、固定列这种特殊场景单独起名</td></tr>
+   <tr><th>层</th><th>存什么</th><th>例子</th><th>什么时候改它</th></tr>
+   <tr><td>基础层</td><td>原始的值，没有用途</td><td>蓝-6、灰-2、字号-14</td><td>品牌升级、换一套色板</td></tr>
+   <tr><td>语义层</td><td>用途，引用基础层</td><td>品牌-默认、文字-主要、背景-卡片</td><td>切暗色模式、调整某类用途</td></tr>
+   <tr><td>组件层</td><td>某个组件专用，引用语义层</td><td>按钮-主要-背景、输入框-边框-聚焦</td><td>只想动一个组件</td></tr>
   </table>
-  <p>切换下面的类别，看同一个名字在设计稿和代码里是怎么对上的（数值是通用示例）：</p>
+  <p>点一个语义 Token，看它往下引用谁、往上被谁用：</p>
+ </article>
+ <div class="demo" id="lyDemo">
+  <div class="bar"><span class="seg" id="lySeg"><button class="on" data-v="brand">品牌-默认</button><button data-v="text">文字-主要</button><button data-v="bg">背景-卡片</button></span><span class="seg" id="lyMode"><button class="on" data-v="light">亮色</button><button data-v="dark">暗色</button></span></div>
+  <div class="lay" id="lyBody"></div>
+  <div class="cap" id="lyCap"></div>
+ </div>
+ <article>
+  <p>分三层的好处是，改动有地方放：换品牌色只动基础层；做暗色模式，只让语义层在暗色下指向另一组基础色；某个组件要特殊一点，就在组件层单独起名，不污染全局。</p>
+  <p>反过来，这条链只要有一个地方断了，比如某个组件里写死了一个色号，换肤、暗色模式、品牌升级的时候，它就会第一个跳出来。所以组件里只引用语义或组件层 Token，不写裸值，是一条硬规矩。</p>
+
+  <h2>颜色 Token 怎么命名</h2>
+  <ul>
+   <li><strong>基础层：色相 + 档位。</strong>蓝-1 到蓝-12，档位越大越深。只描述颜色本身，不描述用途。从品牌色生成整条色阶的办法，写在「色彩」里。</li>
+   <li><strong>语义层：角色 + 属性 + 状态。</strong>角色是文字、背景、边框、图标、品牌、状态这几类；属性说清楚是哪一种，比如主要、次要、卡片、页面；状态是默认、悬停、按下、禁用。拼起来就是「品牌-悬停」「边框-默认」「状态-错误-背景」。</li>
+   <li><strong>写用途，不写长相。</strong>叫「品牌-默认」，不叫「绿色」。哪天品牌色换了，名字不用改。</li>
+   <li><strong>亮暗两套值，同一个名字。</strong>「背景-卡片」在亮色下是白，在暗色下是深灰。用的人只认名字，不用管现在是哪种模式。</li>
+  </ul>
+
+  <h2>字体 Token 怎么构建</h2>
+  <ul>
+   <li><strong>打包，不拆开。</strong>一个字体 Token 是一组值：字族、字号、字重、行高，必要时加字距。设计师选的是「正文-14-常规」，而不是自己去配「14 号、常规、行高 22」。</li>
+   <li><strong>按用途分层级。</strong>展示、标题、正文、说明，每级再分大中小。单行和多行的行高不一样，多行正文单独一套。</li>
+   <li><strong>多语言用同一个名字。</strong>同一个 Token，在简体、繁体、英文下映射到不同的字族。中文可变字体的字重要单独校准，才能和英文看起来一样重。</li>
+   <li><strong>数字单独照顾。</strong>金额、表格里的数字用等宽，上下要居中，不然一列数字对不齐。</li>
+  </ul>
+  <p>字体怎么选、层级怎么定，在「字体」里细讲。</p>
+
+  <h2>圆角、间距、阴影</h2>
+  <p>这三类简单一些，关键是档位少、规律清楚：</p>
  </article>
  <div class="demo tkd" id="tkDemo">
-  <div class="bar"><span class="seg" id="tkSeg"><button class="on" data-v="color">颜色</button><button data-v="font">字体</button><button data-v="radius">圆角</button><button data-v="spacing">间距</button><button data-v="shadow">阴影</button></span></div>
+  <div class="bar"><span class="seg" id="tkSeg"><button class="on" data-v="radius">圆角</button><button data-v="spacing">间距</button><button data-v="shadow">阴影</button></span></div>
   <div><div class="hd"><span>名字（设计稿 = 代码）</span><span>取值</span><span>长什么样</span></div><div class="list" id="tkList"></div></div>
   <div class="cap" id="tkCap"></div>
  </div>
  <article>
-  <h2>命名：两边同名，一个字都不差</h2>
+  <h2>命名的几条规矩</h2>
   <ul>
-   <li><strong>格式固定。</strong>类别、用途、档位，按同一个顺序拼起来，比如「间距-16」「圆角-8」「文字-主要」。看名字就知道是哪一类、干什么用。</li>
-   <li><strong>写用途，不写长相。</strong>叫「品牌-默认」，不叫「绿色」。哪天品牌色换了，名字不用改。</li>
+   <li><strong>格式固定。</strong>类别、用途、档位，按同一个顺序拼起来。看名字就知道是哪一类、干什么用。</li>
    <li><strong>设计稿里的变量名和代码里的变量名完全一样。</strong>差一个字，就会有人对不上，有人干脆不用。</li>
    <li><strong>不现编。</strong>用不到合适的 Token 时，先停下来问「是不是该加一个」，而不是随手写一个新值。</li>
+   <li><strong>档位要少。</strong>八个圆角、二十个间距，最后每个人挑自己顺手的那个，等于没有规范。缺了再加，加的时候说清楚为什么现有的不够。</li>
   </ul>
-
-  <h2>档位要少</h2>
-  <p>档位越多，越难选。八个圆角、二十个间距，最后每个人挑自己顺手的那个，等于没有规范。</p>
-  <p>宁可少一点，缺了再加。加的时候走一遍流程：为什么现有的不够，会用在哪几个地方（见「走查与维护」）。</p>
-
-  <h2>改一个值，谁跟着变</h2>
-  <p>Token 真正值钱的地方在这里：基础色改了，语义跟着变；语义变了，用到它的组件跟着变；组件变了，页面跟着变。</p>
-  <p>这条链只要有一个地方断了，比如某个组件里写死了一个色号，换肤、暗色模式、品牌升级的时候，它就会第一个跳出来。所以组件里只引用语义 Token，不写裸值，是一条硬规矩。</p>
 
   <h2>在 AI 下怎么做</h2>
   <p>AI 最怕「差不多」。「稍微大一点的间距」它会认真地给你一个 17px。Token 是它能查到的确定答案：</p>
@@ -91,16 +142,23 @@ article td{color:var(--ink2)}
 <script src="notes.js"></script>
 <script>
 (function(){
- const D={color:[['品牌-默认','#2F6FE4','sw','#2F6FE4'],['品牌-悬停','#5C95FF','sw','#5C95FF'],['文字-主要','#1F2328','sw','#1F2328'],['文字-次要','#80858E','sw','#80858E'],['背景-页面','#F4F4F5','sw','#F4F4F5'],['状态-错误','#D6453D','sw','#D6453D']],
-  font:[['大标题-24-粗','24 / 600','t','24px'],['标题-18-中','18 / 500','t','18px'],['正文-14-常规','14 / 400','t','14px'],['说明-12-常规','12 / 400','t','12px']],
-  radius:[['圆角-4','4px','rd','4px'],['圆角-8','8px','rd','8px'],['圆角-12','12px','rd','12px'],['圆角-16','16px','rd','16px'],['圆角-全圆','999px','rd','999px']],
+ const btn=document.getElementById('asBtn'),fx=document.getElementById('asFx');
+ document.getElementById('asOpts').onchange=()=>{let n=0;document.querySelectorAll('#asOpts input').forEach(i=>{btn.classList.toggle(i.dataset.c,i.checked);if(i.checked)n++});fx.textContent=n===0?'功能骨架：能点击，能提交':n===5?'功能骨架 + 5 类 Token = 组件库里的标准按钮':'功能骨架 + '+n+' 类 Token'};
+ const L={light:{brand:['蓝-6','#2F6FE4'],brandh:['蓝-5','#5C95FF'],text:['灰-12','#1F2328'],bg:['白','#FFFFFF']},dark:{brand:['蓝-5','#5C95FF'],brandh:['蓝-4','#8AB4FF'],text:['灰-1','#F4F4F5'],bg:['灰-11','#2A2D33']}};
+ const U={brand:['按钮-主要-背景','开关-开启-背景','链接-文字'],text:['标题-文字','正文-文字','输入框-文字'],bg:['卡片-背景','弹窗-背景','下拉菜单-背景']};
+ const SN={brand:'品牌-默认',text:'文字-主要',bg:'背景-卡片'};let s='brand',m='light';
+ function draw(){const b=L[m][s];document.getElementById('lyBody').innerHTML=`<div><h6>基础层</h6>${Object.entries({'蓝-6':'#2F6FE4','蓝-5':'#5C95FF','灰-1':'#F4F4F5','灰-11':'#2A2D33','灰-12':'#1F2328','白':'#FFFFFF'}).map(([k,v])=>`<div class="t${k===b[0]?' hl':''}"><i style="background:${v};box-shadow:0 0 0 1px #E4E4E7 inset"></i><code>${k}</code></div>`).join('')}</div><div><h6>语义层</h6><div class="t hl"><i style="background:${b[1]};box-shadow:0 0 0 1px #E4E4E7 inset"></i><code>${SN[s]}</code></div><div class="t" style="color:var(--ink4)">→ 指向 ${b[0]}</div></div><div><h6>组件层（用到它的）</h6>${U[s].map(u=>`<div class="t"><code>${u}</code></div>`).join('')}</div>`;
+  document.getElementById('lyCap').textContent=m==='light'?'亮色下，「'+SN[s]+'」指向 '+b[0]+'。':'切到暗色，名字没变，只是改指向了 '+b[0]+'。组件层一个都不用动。';
+  document.querySelectorAll('#lySeg button').forEach(x=>x.classList.toggle('on',x.dataset.v===s));document.querySelectorAll('#lyMode button').forEach(x=>x.classList.toggle('on',x.dataset.v===m))}
+ document.getElementById('lySeg').onclick=e=>{const x=e.target.closest('button');if(x){s=x.dataset.v;draw()}};
+ document.getElementById('lyMode').onclick=e=>{const x=e.target.closest('button');if(x){m=x.dataset.v;draw()}};draw();
+ const D={radius:[['圆角-4','4px','rd','4px'],['圆角-8','8px','rd','8px'],['圆角-12','12px','rd','12px'],['圆角-16','16px','rd','16px'],['圆角-全圆','999px','rd','999px']],
   spacing:[['间距-4','4px','sp','4'],['间距-8','8px','sp','8'],['间距-12','12px','sp','12'],['间距-16','16px','sp','16'],['间距-24','24px','sp','24'],['间距-32','32px','sp','32']],
   shadow:[['阴影-1','0 2 8','sh','0 2px 8px rgba(32,33,36,.10)'],['阴影-2','0 8 24','sh','0 8px 24px rgba(32,33,36,.14)'],['阴影-吸顶','0 2 4','sh','0 2px 4px rgba(32,33,36,.08)']]};
- const CAP={color:'设计稿里填的是「品牌-默认」，代码里写的也是它。改一处，两边一起变。',font:'字号、字重、行高打包成一个名字，按用途起名。',radius:'档位越少越好选，另外留一个「全圆」给胶囊按钮和头像。',spacing:'都是 4 的倍数，挑起来不纠结。',shadow:'两三档就够，特殊场景单独起名。'};
- const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
- function pv(r){if(r[2]==='sw')return `<span class="sw" style="background:${r[3]}"></span>`;if(r[2]==='t')return `<span style="font-size:${r[3]};line-height:1.2;color:var(--ink)">字 Aa</span>`;if(r[2]==='rd')return `<span class="rd" style="border-radius:${r[3]}"></span>`;if(r[2]==='sp')return `<span class="sp" style="width:${r[3]*3}px"></span>`;return `<span class="sh" style="box-shadow:${r[3]}"></span>`}
- function draw(k){document.getElementById('tkList').innerHTML=D[k].map(r=>`<div class="row"><code>${esc(r[0])}</code><span class="v">${esc(r[1])}</span><span class="pv">${pv(r)}</span></div>`).join('');document.getElementById('tkCap').textContent=CAP[k];document.querySelectorAll('#tkSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}
- document.getElementById('tkSeg').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};draw('color');
+ const CAP={radius:'档位越少越好选，另外留一个「全圆」给胶囊按钮和头像。（数值是通用示例）',spacing:'都是 4 的倍数，挑起来不纠结。',shadow:'两三档就够，吸顶、固定列这种特殊场景单独起名。'};
+ function pv(r){if(r[2]==='rd')return `<span class="rd" style="border-radius:${r[3]}"></span>`;if(r[2]==='sp')return `<span class="sp" style="width:${r[3]*3}px"></span>`;return `<span class="sh" style="box-shadow:${r[3]}"></span>`}
+ function dr(k){document.getElementById('tkList').innerHTML=D[k].map(r=>`<div class="row"><code>${r[0]}</code><span class="v">${r[1]}</span><span class="pv">${pv(r)}</span></div>`).join('');document.getElementById('tkCap').textContent=CAP[k];document.querySelectorAll('#tkSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}
+ document.getElementById('tkSeg').onclick=e=>{const b=e.target.closest('button');if(b)dr(b.dataset.v)};dr('radius');
 })();
 </script>
 </body>

@@ -13,7 +13,12 @@ article td{color:var(--ink2)}
 .steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
 .steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
 .steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
-</style>
+.icf{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:22px 18px;font-size:13px}
+.icf .n{background:#F4F4F5;border-radius:12px;padding:10px 14px;color:var(--ink2);text-align:center;line-height:1.5}
+.icf .n b{display:block;color:var(--ink);font-weight:600;font-size:13px}
+.icf .n.hl{background:var(--ink);color:#D4D5D8}.icf .n.hl b{color:#fff}
+.icf .ar{color:var(--ink4)}
+.icf .many{display:flex;flex-direction:column;gap:6px}</style>
 </head>
 <body data-page="icons">
 <main><div class="wrap">
@@ -50,7 +55,7 @@ article td{color:var(--ink2)}
   <p>混在一起，要么通用图标被业务图标冲乱，要么业务同学嫌流程太重，干脆不放进库里。</p>
 
   <h2>用一个平台管起来</h2>
-  <p>以前做过一个图标管理平台，解决的就是上面那几种乱：</p>
+  <p>上一个阶段，我们做过一个图标管理平台，解决的就是上面那几种乱：</p>
   <ul>
    <li>上传、命名、分类在一个地方完成，每个图标有主人。</li>
    <li>开发一键调用，不用再找设计要切图。</li>
@@ -58,6 +63,24 @@ article td{color:var(--ink2)}
    <li>单色图标一键换色，跟着品牌色或语义色走。</li>
   </ul>
   <p>工具不是重点，重点是「图标从哪来、到哪去」有一条固定的路。</p>
+
+  <h2>在线图标库：一个链接，到处自动更新</h2>
+  <p>我待过的两家公司，最后都走到了同一个做法：把图标库搬到线上。</p>
+  <ul>
+   <li><strong>每个图标上传到 CDN，拿到一个唯一的地址。</strong>页面里引用的是这个地址，而不是一张打包进代码的切图。</li>
+   <li><strong>改图标，不改代码。</strong>设计在后台替换掉图标文件，地址不变，所有引用它的页面下次打开就是新的。不用等发版，不用一个个页面去找。</li>
+   <li><strong>名字和地址一一对应。</strong>按意思命名，「删除」就是「删除」，换画法不换名字，也不换地址。</li>
+   <li><strong>业务资源也这么管。</strong>活动入口图、业务插画、运营小图标，单独一个资源库，同样上传拿地址，按业务线分类，谁上传谁负责。</li>
+  </ul>
+  <p>这样分下来，就是两个库、一条路：</p>
+ </article>
+ <div class="demo" id="icDemo">
+  <div class="bar"><span class="seg" id="icSeg"><button class="on" data-v="old">以前：切图打包</button><button data-v="new">现在：在线库</button></span></div>
+  <div class="icf" id="icFlow"></div>
+  <div class="cap" id="icCap"></div>
+ </div>
+ <article>
+  <p>两种做法最大的区别是：以前图标的「真身」散在每个项目的代码里，现在只有一份，在线上。</p>
 
   <h2>图标也是 Token</h2>
   <p>图标的颜色不写死在图标里，跟着语义色走：正常状态用「图标-主要」，禁用用「图标-禁用」。这样换肤、暗色模式的时候，图标自己就跟着变了，不用一个个改。</p>
@@ -73,6 +96,13 @@ article td{color:var(--ink2)}
  <div class="pager"></div>
 </div></main>
 <script src="notes.js"></script>
-
+<script>
+(function(){
+ const F={old:['<div class="n"><b>设计画图标</b>导出切图</div><span class="ar">→</span><div class="n"><b>发给开发</b>群里传文件</div><span class="ar">→</span><div class="many"><div class="n">项目 A 里一份</div><div class="n">项目 B 里一份</div><div class="n">项目 C 里一份</div></div><span class="ar">→</span><div class="n"><b>改一个图标</b>每个项目重新发版</div>','改一个图标，要找到每个用它的项目，各自换文件、各自发版。漏一个，线上就有新旧两种。'],
+  new:['<div class="n"><b>设计画图标</b>按意思命名</div><span class="ar">→</span><div class="n hl"><b>上传在线库</b>拿到唯一地址</div><span class="ar">→</span><div class="many"><div class="n">项目 A 引用地址</div><div class="n">项目 B 引用地址</div><div class="n">项目 C 引用地址</div></div><span class="ar">→</span><div class="n"><b>改一个图标</b>后台替换，全部自动更新</div>','图标只有一份，在线上。替换文件，地址不变，所有页面下次打开就是新的。']};
+ function show(v){document.getElementById('icFlow').innerHTML=F[v][0];document.getElementById('icCap').textContent=F[v][1];document.querySelectorAll('#icSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+ document.getElementById('icSeg').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};show('old');
+})();
+</script>
 </body>
 </html>

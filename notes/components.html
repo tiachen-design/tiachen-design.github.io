@@ -13,7 +13,12 @@ article td{color:var(--ink2)}
 .steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
 .steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
 .steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
-</style>
+.vx{padding:18px 20px}
+.vx .grid{display:grid;gap:6px;font-size:12px}
+.vx .cell{background:#F4F4F5;border-radius:8px;padding:8px 6px;text-align:center;color:var(--ink2)}
+.vx .head{color:var(--ink4);font-size:11.5px;text-align:center;padding:4px}
+.vx .sum{margin-top:12px;text-align:center;font-size:13.5px;color:var(--ink)}
+.vx .sum span{color:var(--ink3);font-size:12.5px}</style>
 </head>
 <body data-page="components">
 <main><div class="wrap">
@@ -23,27 +28,67 @@ article td{color:var(--ink2)}
   <p>变体做多了会爆炸，做少了不够用，中间那条线很窄</p>
  </div>
  <article>
-  <p>组件是可以反复使用的一块界面，加上它的规则。只有样子没有规则，就是一页好看的图；只有规则没有样子，就是一份没人看的文档。</p>
+  <p>组件，做设计的人都有概念。这篇不从「什么是组件」讲起，只讲几件真正决定一个组件库好不好用的事：Figma 里怎么组织，变体怎么拆，名字怎么统一，状态怎么叫，怎么分类，和代码怎么对上。</p>
 
-  <h2>Figma 里：每个组件三部分</h2>
-  <p>以按钮为例，一个组件在 Figma 里拆成三块，各给各的人看：</p>
+  <h2>Figma 里：每个组件三块</h2>
+  <p>一个组件在 Figma 里拆成三块，各给各的人看：</p>
   <table>
-   <tr><th>部分</th><th>给谁</th><th>放什么</th></tr>
+   <tr><th>块</th><th>给谁</th><th>放什么</th></tr>
    <tr><td>拿来就用</td><td>画页面的设计师</td><td>最常见的几种用法，比如单个按钮、底部按钮组，直接拖进稿子</td></tr>
-   <tr><td>使用规范</td><td>所有人，包括 AI</td><td>类型、尺寸、状态、图标、宽度，各自什么时候用</td></tr>
+   <tr><td>使用规范</td><td>所有人，包括 AI</td><td>类型、尺寸、状态、图标、宽度，各自什么时候用，什么时候不能用</td></tr>
    <tr><td>全部变体</td><td>维护组件的人</td><td>所有组合列全，检查有没有漏、有没有不一致</td></tr>
   </table>
-  <p>以前常见的做法是只放「全部变体」，一大片铺开，画稿的人每次都要从里面挑。拆开之后，用的人只看第一块，查的人看第二块，改的人看第三块。</p>
+  <p>常见的做法是只放「全部变体」，一大片铺开，画稿的人每次都要从里面挑。拆开之后，用的人只看第一块，查的人看第二块，改的人看第三块。</p>
 
-  <h2>变体：维度要拆对</h2>
+  <h2>变体：维度要少，而且互不相干</h2>
+  <p>变体的数量是各个维度相乘出来的。多一个维度，数量就翻几倍。调一下下面按钮的维度，看看变体是怎么膨胀的：</p>
+ </article>
+ <div class="demo" id="vxDemo">
+  <div class="bar"><label><input type="checkbox" checked data-d="type"> 类型</label><label><input type="checkbox" checked data-d="size"> 尺寸</label><label><input type="checkbox" checked data-d="state"> 状态</label><label><input type="checkbox" data-d="icon"> 把「带图标」也做成变体</label></div>
+  <div class="vx"><div class="grid" id="vxGrid"></div><div class="sum" id="vxSum"></div></div>
+  <div class="cap">文字、要不要图标这种开关，做成属性，不做成变体，数量就不会翻倍。</div>
+ </div>
+ <article>
   <ul>
-   <li><strong>先列维度。</strong>按钮大概是类型（主要、次要、文字、危险）、尺寸（大中小）、状态（默认、悬停、按下、禁用、加载）。维度之间是相乘的，所以每多一个维度都要想清楚。</li>
-   <li><strong>什么做变体，什么做属性。</strong>文字内容、要不要图标，这种开关做成属性，不做成变体。否则「带图标的大号主要禁用按钮」这样的组合会无穷无尽。</li>
-   <li><strong>状态只列真会出现的。</strong>移动端没有悬停，就不要画悬停。</li>
+   <li><strong>维度要互不相干。</strong>类型、尺寸、状态各管一件事。如果「危险」既是一种类型又是一种状态，维度就打架了。</li>
+   <li><strong>什么做变体，什么做属性。</strong>会改变外观结构的，做变体；文字内容、要不要图标、换哪个图标，做属性（文字属性、开关属性、实例替换）。</li>
+   <li><strong>状态只列真会出现的。</strong>移动端没有悬停，就不要画悬停；只读和禁用如果长得一样，想清楚要不要分开。</li>
+  </ul>
+
+  <h2>名字：所有组件共用一套维度</h2>
+  <p>组件多了以后，最容易乱的不是样子，是名字。按钮的尺寸叫「大中小」，输入框叫「L、M、S」，标签叫「常规、紧凑」，用的人每换一个组件都要重新猜。</p>
+  <p>办法是定一套所有组件共用的维度名和取值：</p>
+  <table>
+   <tr><th>维度</th><th>管什么</th><th>统一的取值</th></tr>
+   <tr><td>类型 Type</td><td>这一个是什么角色</td><td>主要、次要、文字、危险……按组件需要取，但同名的意思要一样</td></tr>
+   <tr><td>尺寸 Size</td><td>大小</td><td>大、中、小。同一档在不同组件里高度一致，按钮「中」和输入框「中」放在一行能对齐</td></tr>
+   <tr><td>状态 State</td><td>用户操作带来的变化</td><td>默认、悬停、按下、聚焦、禁用、加载、选中</td></tr>
+   <tr><td>结果 Status</td><td>业务结果或校验结果</td><td>成功、警告、错误、信息</td></tr>
+   <tr><td>开关属性</td><td>某样东西要不要出现</td><td>统一用「显示 xx」，比如显示图标、显示清除按钮</td></tr>
+  </table>
+  <p>这里有一个很容易混的地方：<strong>状态和结果要分开。</strong>「禁用」「加载」是用户操作带来的，叫状态；「成功」「错误」是业务或校验的结果，叫结果。分开以后，一个输入框可以同时是「聚焦」和「错误」，不会打架。</p>
+
+  <h2>状态怎么叫</h2>
+  <table>
+   <tr><th>状态</th><th>什么时候</th><th>容易混的地方</th></tr>
+   <tr><td>默认</td><td>什么都没发生</td><td></td></tr>
+   <tr><td>悬停</td><td>鼠标放上去</td><td>移动端没有</td></tr>
+   <tr><td>按下</td><td>点下去还没松开</td><td>不要和「选中」混用</td></tr>
+   <tr><td>聚焦</td><td>键盘或点击后正在输入</td><td>输入类组件必须有</td></tr>
+   <tr><td>选中</td><td>处于被选的状态，会保持</td><td>标签页、单选多选、列表项</td></tr>
+   <tr><td>禁用</td><td>现在不能操作</td><td>和「只读」不一样：只读能看能复制，禁用连交互都没有</td></tr>
+   <tr><td>加载</td><td>操作已经发出，在等结果</td><td>加载中通常也不能再点</td></tr>
+  </table>
+  <p>同一个状态，在所有组件里同名。这样不管是人查规范，还是 AI 填属性，都不用猜。</p>
+
+  <h2>组件本身怎么命名</h2>
+  <ul>
+   <li><strong>按用途命名，中英双名。</strong>「输入框 Input」「抽屉 Drawer」。英文名就是代码里的组件名。</li>
+   <li><strong>用斜杠分层级。</strong>「数据录入/输入框」「输入框/前缀」，在 Figma 的资源面板里自然就分好了组。</li>
+   <li><strong>同一类东西不起两个名字。</strong>是「弹窗」还是「对话框」，定一个，全库统一。</li>
   </ul>
 
   <h2>分类：按用途分</h2>
-  <p>组件多了以后，怎么分类本身就是一件事。按用途分最不容易打架：</p>
   <ul>
    <li>通用：按钮、图标、标签、分割线</li>
    <li>导航：顶部导航、侧边菜单、标签页、步骤条、分页</li>
@@ -54,26 +99,34 @@ article td{color:var(--ink2)}
   </ul>
   <p>检查分类好不好，就用「结构化思维」里那两个问题：有没有一个组件能放进两类？有没有一个组件哪类都放不进？</p>
 
-  <h2>页面框架：先有骨架，再放零件</h2>
-  <p>只有零件还不够。顶部导航、侧边菜单、内容区怎么摆，日常管理页和长流程页分别长什么样，这些也要做成框架。拼页面的时候先拼骨架，再往里放组件，页面和页面之间才长得像一家人。</p>
-
-  <h2>代码里：同一套组件</h2>
+  <h2>和代码、Storybook 对上</h2>
   <ul>
-   <li>代码组件的属性，和 Figma 里的变体一一对应：Figma 里叫「类型」，代码里就是 type；Figma 里有「加载」状态，代码里就有 loading。</li>
-   <li>Storybook 是代码这一侧的文档，可以切明暗主题、切语言，直接看真实组件的样子。</li>
-   <li>两边任何一边改了，另一边要跟着改，记在同一张追踪表里（见「走查与维护」）。</li>
+   <li>Figma 里的维度名，就是代码里的属性名：类型是 type，尺寸是 size，状态拆成 disabled、loading 这些布尔属性。取值也一样。</li>
+   <li>Storybook 按维度组织：每个维度一组示例，再给一个可以随便切的面板。设计和开发看的是同一套东西。</li>
+   <li>两边任何一边改了，另一边跟着改，记在同一张追踪表里（见「走查与维护」）。</li>
   </ul>
 
   <h2>在 AI 下怎么做</h2>
   <ul>
-   <li><strong>属性名就是接口。</strong>AI 调组件的时候，读的是属性名和取值。起得清楚，它就用得对。</li>
+   <li><strong>维度名和取值就是接口。</strong>AI 调组件，读的是这些名字。统一了，它才填得对。</li>
    <li><strong>使用规范写成它能读的样子。</strong>「主要按钮一个页面只放一个」比「主要按钮要克制」好用得多。</li>
-   <li><strong>拼页面先查有没有现成的。</strong>让 AI 先在组件库里找，找不到再报出来，不要自己画一个长得像的。</li>
+   <li><strong>让 AI 搭组件时，先给它这套命名规矩。</strong>不然它每做一个组件，就会发明一套新的维度名。</li>
   </ul>
  </article>
  <div class="pager"></div>
 </div></main>
 <script src="notes.js"></script>
-
+<script>
+(function(){
+ const D={type:['主要','次要','文字','危险'],size:['大','中','小'],state:['默认','悬停','按下','禁用','加载'],icon:['无图标','左图标','右图标']};
+ const NM={type:'类型',size:'尺寸',state:'状态',icon:'图标'};
+ function draw(){const on=[...document.querySelectorAll('#vxDemo .bar input')].filter(i=>i.checked).map(i=>i.dataset.d);const n=on.reduce((a,k)=>a*D[k].length,1);
+  const g=document.getElementById('vxGrid');const cols=Math.min(on.length?D[on[on.length-1]].length:1,6);g.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+  const show=Math.min(n,30);let combos=[[]];on.forEach(k=>{const nx=[];combos.forEach(c=>D[k].forEach(v=>nx.push(c.concat(v))));combos=nx});
+  g.innerHTML=combos.slice(0,show).map(c=>`<div class="cell">${c.join(' · ')||'按钮'}</div>`).join('')+(n>show?`<div class="cell" style="grid-column:1/-1;background:none;color:var(--ink4)">…… 还有 ${n-show} 个</div>`:'');
+  document.getElementById('vxSum').innerHTML=`${on.map(k=>NM[k]+' '+D[k].length).join(' × ')||'没有维度'} = <b>${n}</b> 个变体 <span>${on.includes('icon')?'图标做成变体，数量翻了三倍':''}</span>`}
+ document.querySelector('#vxDemo .bar').onchange=draw;draw();
+})();
+</script>
 </body>
 </html>

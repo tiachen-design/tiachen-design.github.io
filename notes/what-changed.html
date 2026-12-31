@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>先分工：哪些交给 AI，哪些自己留着 · Tia 的笔记</title>
-<meta name="description" content="原则没变，变的是分工">
+<title>人和 AI 的边界 · Tia 的笔记</title>
+<meta name="description" content="哪些交给 AI，哪些人自己留着">
 <link rel="stylesheet" href="notes.css">
 <style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
 article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
@@ -19,12 +19,18 @@ article td{color:var(--ink2)}
 <main><div class="wrap">
  <div class="hero">
   <div class="no"></div>
-  <h1>先分工：哪些交给 AI，哪些自己留着</h1>
-  <p>原则没变，变的是分工</p>
+  <h1>人和 AI 的边界</h1>
+  <p>哪些交给 AI，哪些人自己留着</p>
  </div>
  <article>
-  <p>这一部分，我想用一个比喻串起来：<strong>像带一个新同事一样带 AI。</strong></p>
-  <p>新同事来了，先想清楚哪些活交给他；再给他一本员工手册，让他知道规矩；然后派活、跟进、验收；最后让他直接交付成品。这四步，就是这一部分的四篇。这篇讲第一步：分工。</p>
+  <p>这一部分讲一个人怎么带着 AI 做设计系统。顺序是四步：</p>
+  <ol class="steps">
+   <li><strong>先分工：</strong>人和 AI 的边界在哪，哪些交出去，哪些自己留着。（这篇）</li>
+   <li><strong>再建立标准：</strong>把规矩写成 Skill，AI 照着做，做完能自查。</li>
+   <li><strong>再高效协同：</strong>派活、跟进、验收，一个人带一支 AI 队伍。</li>
+   <li><strong>最后交付：</strong>设计直接交付到代码。</li>
+  </ol>
+  <p>顺序不能乱。边界没想清楚就写标准，标准会写偏；没有标准就开始派活，派出去的活收回来全是返工。</p>
 
   <h2>源头没变</h2>
   <p>设计系统要解决的，还是那两件事：<strong>一致，和效率。</strong>感知模式和功能模式、设计语言、Token 到组件到模式这套框架，在 AI 面前一点没变。</p>
@@ -34,7 +40,7 @@ article td{color:var(--ink2)}
   <p>以前，设计系统是人来建、人来用：设计师画组件，开发写组件，大家照着规范做页面，再靠人一页页走查。</p>
   <p>现在可以是 AI 来建、AI 来用：AI 搭 Figma 组件、写组件代码、生成文档，再按设计系统出页面、出 Demo、自查。人退到后面，定规则、拍板、验收。</p>
 
-  <h2>一张分工表</h2>
+  <h2>边界在哪：一张分工表</h2>
   <table>
    <tr><th>活</th><th>交给 AI</th><th>人留着</th></tr>
    <tr><td>Token 和组件</td><td>按规则搭 Figma 组件、写组件代码、生成 Storybook</td><td>定档位、定命名、定什么做成组件</td></tr>
@@ -53,13 +59,13 @@ article td{color:var(--ink2)}
   <p>不适合交出去的，是没有标准答案的判断，和需要对结果负责的取舍。这两样，是人的位置。</p>
 
   <h2>交出去之前，要准备什么</h2>
-  <p>新同事再聪明，第一天也不知道你们的规矩。AI 一样。交出去之前，得先有三样东西：</p>
+  <p>AI 再聪明，也不知道你们的规矩。交出去之前，得先有三样东西：</p>
   <ul>
    <li><strong>资产：</strong>Token、Figma 组件库、代码组件库，这是它干活的材料。</li>
    <li><strong>规矩：</strong>规范写成它读得懂的说明。</li>
    <li><strong>检查标准：</strong>做完了怎么算对。</li>
   </ul>
-  <p>后两样合在一起，就是下一篇说的员工手册。</p>
+  <p>后两样合在一起，就是下一篇要讲的标准。</p>
 
   <h2>以后会变成什么（几句判断）</h2>
   <p>可能的方向：设计系统从一堆文件，变成 AI 能调用的规则集；从静态的规范，变成会自己检查的系统。看不清的事不硬写，等看清了再补。</p>

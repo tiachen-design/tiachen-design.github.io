@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>给 AI 一本员工手册 · Tia 的笔记</title>
-<meta name="description" content="也就是 Skill：把设计系统的规矩，写成 AI 照着干活的说明">
+<title>建立标准：把规矩写成 Skill · Tia 的笔记</title>
+<meta name="description" content="AI 照着做、做完能自查的那份说明">
 <link rel="stylesheet" href="notes.css">
 <style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
 article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
@@ -30,47 +30,47 @@ article td{color:var(--ink2)}
 <main><div class="wrap">
  <div class="hero">
   <div class="no"></div>
-  <h1>给 AI 一本员工手册</h1>
-  <p>也就是 Skill：把设计系统的规矩，写成 AI 照着干活的说明</p>
+  <h1>建立标准：把规矩写成 Skill</h1>
+  <p>AI 照着做、做完能自查的那份说明</p>
  </div>
  <article>
-  <p>新同事很聪明，但第一天不知道你们的规矩：按钮用哪个、颜色叫什么、报错怎么提示。每次都口头交代一遍不现实，所以公司会给新人一本员工手册。</p>
-  <p>给 AI 的员工手册，就是 Skill：一份它照着干活的说明，写清楚什么时候用、去哪查、怎么做、做完怎么自查。</p>
+  <p>边界想清楚了，下一步是建立标准。AI 不知道你们的规矩：按钮用哪个、颜色叫什么、报错怎么提示。每次都在对话里交代一遍不现实，也交代不全。</p>
+  <p>Skill 就是把这些规矩固定下来：一份 AI 照着干活的说明，写清楚什么时候用、去哪查、怎么做、做完怎么自查。它既是 AI 的工作标准，也是验收的标准。</p>
 
-  <h2>手册放在哪一层</h2>
+  <h2>Skill 放在哪一层</h2>
   <p>把整件事分三层看，会清楚很多：</p>
   <ul>
    <li><strong>底座是资产：</strong>Token、Figma 组件库、代码组件库。这是材料。</li>
-   <li><strong>中间是手册：</strong>告诉 AI 这些材料在哪、怎么取、怎么用、用错了怎么发现。</li>
+   <li><strong>中间是 Skill：</strong>告诉 AI 这些材料在哪、怎么取、怎么用、用错了怎么发现。</li>
    <li><strong>上层是产出：</strong>可交互的 HTML Demo、Figma 设计稿、组件代码。</li>
   </ul>
-  <p>没有底座，手册是空话；没有手册，资产放在那里，AI 也不会用。</p>
+  <p>没有底座，Skill 是空话；没有 Skill，资产放在那里，AI 也不会用。</p>
 
-  <h2>同一个需求，有手册和没手册</h2>
+  <h2>同一个需求，有 Skill 和没有 Skill</h2>
   <p>比如说一句「做一个登录弹窗」：</p>
  </article>
  <div class="demo skd" id="skDemo">
-  <div class="bar"><span class="seg" id="skSeg"><button class="on" data-v="both">对比看</button><button data-v="no">没有手册</button><button data-v="yes">有手册</button></span></div>
+  <div class="bar"><span class="seg" id="skSeg"><button class="on" data-v="both">对比看</button><button data-v="no">没有 Skill</button><button data-v="yes">有 Skill</button></span></div>
   <div class="cmp" id="skCmp">
-   <div class="col" data-k="no"><h5>没有手册</h5>
+   <div class="col" data-k="no"><h5>没有 Skill</h5>
     <div class="mock" style="border-radius:6px"><b>欢迎回来</b><p>请输入账号密码登录</p><div class="in" style="background:#F7F7F7;border:1px solid #DDD">邮箱</div><span class="bt" style="background:#22B35E;border-radius:4px">立即登录</span></div>
     <ul><li class="x">颜色写死，是它觉得好看的一个绿</li><li class="x">按钮、输入框是自己画的，长得像但不是组件</li><li class="x">圆角、间距随手给，和别的页面对不上</li><li class="x">没有报错和加载状态</li></ul></div>
-   <div class="col" data-k="yes"><h5>有手册</h5>
+   <div class="col" data-k="yes"><h5>有 Skill</h5>
     <div class="mock"><b>欢迎回来</b><p>请输入账号密码登录</p><div class="in" style="background:#F4F4F5">邮箱</div><span class="bt" style="background:#1F2328;border-radius:999px">登录</span></div>
     <ul><li>按钮、输入框调用组件库，属性按规范填</li><li>颜色、圆角、间距只用 Token</li><li>弹窗用页面模板里的标准弹窗</li><li>交付前自查：报错、加载、禁用状态都在</li></ul></div>
   </div>
   <div class="cap">差别不在 AI 聪不聪明，在它知不知道规矩。</div>
  </div>
  <article>
-  <h2>两种手册</h2>
+  <h2>两类 Skill</h2>
   <ul>
-   <li><strong>搭设计系统的手册。</strong>帮着搭组件、变量和文档：命名规则怎么定，变体怎么拆，Token 怎么绑。搭完顺手生成 Storybook，改动记进追踪表。</li>
-   <li><strong>用设计系统干活的手册。</strong>按组件库出东西，又可以分两本：一本出 HTML 页面和 Demo，一本在 Figma 里画稿。产出不一样，规矩和检查方式也不一样。</li>
+   <li><strong>搭设计系统的 Skill。</strong>帮着搭组件、变量和文档：命名规则怎么定，变体怎么拆，Token 怎么绑。搭完顺手生成 Storybook，改动记进追踪表。</li>
+   <li><strong>用设计系统干活的 Skill。</strong>按组件库出东西，又可以分两个：一个出 HTML 页面和 Demo，一个在 Figma 里画稿。产出不一样，规矩和检查方式也不一样。</li>
   </ul>
-  <p>同一家公司如果有两个品牌、两套组件库，就是两本手册，各管各的，不要混在一本里。</p>
+  <p>同一家公司如果有两个品牌、两套组件库，就是两套 Skill，各管各的，不要混在一起。</p>
 
-  <h2>一本手册里写什么</h2>
-  <p>以出页面的那本为例，大概是这几块：</p>
+  <h2>一个 Skill 里写什么</h2>
+  <p>以出页面的那个为例，大概是这几块：</p>
   <table>
    <tr><th>部分</th><th>写什么</th></tr>
    <tr><td>资产清单</td><td>有哪些组件、变量、图标，各自叫什么</td></tr>
@@ -80,26 +80,26 @@ article td{color:var(--ink2)}
    <tr><td>交付前自查</td><td>一份检查清单：状态齐不齐、有没有写死的值</td></tr>
    <tr><td>原则</td><td>不编变量名，不编组件名，找不到就报出来</td></tr>
   </table>
-  <p>在 Figma 里画稿的那本，顺序更像一份操作步骤：</p>
+  <p>在 Figma 里画稿的那个，顺序更像一份操作步骤：</p>
   <ol class="steps">
    <li>底线：能用组件的地方都用组件，能用变量的地方都用变量。</li>
    <li>动手前确认条件：哪个文件、哪个组件库、亮色还是暗色。</li>
    <li>先搭整页骨架，再逐个放组件。</li>
    <li>调整样式和状态。</li>
    <li>摆好画布，做一遍自查。</li>
-   <li>组件库更新时，手册跟着更新。</li>
+   <li>组件库更新时，Skill 跟着更新。</li>
   </ol>
 
-  <h2>触发描述：什么时候该翻这本手册</h2>
-  <p>手册开头要有一句话，说清楚什么情况下用它、什么情况下不用。比如「画这个品牌的页面时用；另一个品牌的页面不用，用另一本」。这句话写不清楚，AI 要么该用的时候没用，要么不该用的时候硬用。</p>
+  <h2>触发描述：什么时候该用这个 Skill</h2>
+  <p>Skill 开头要有一句话，说清楚什么情况下用它、什么情况下不用。比如「画这个品牌的页面时用；另一个品牌的页面不用，用另一个」。这句话写不清楚，AI 要么该用的时候没用，要么不该用的时候硬用。</p>
 
-  <h2>手册怎么维护</h2>
+  <h2>Skill 怎么维护</h2>
   <ul>
-   <li><strong>版本跟着组件库走。</strong>组件库升了版本，手册里的组件清单和用法跟着改。</li>
-   <li><strong>每踩一次坑，补一条。</strong>手册最后有一份「已知的坑」，AI 犯过的错、组件库里的怪脾气，都记在这里。</li>
-   <li><strong>和组件需求记在同一张表。</strong>手册要改，也是一条需求。</li>
+   <li><strong>版本跟着组件库走。</strong>组件库升了版本，Skill 里的组件清单和用法跟着改。</li>
+   <li><strong>每踩一次坑，补一条。</strong>Skill 最后有一份「已知的坑」，AI 犯过的错、组件库里的怪脾气，都记在这里。</li>
+   <li><strong>和组件需求记在同一张表。</strong>Skill 要改，也是一条需求。</li>
   </ul>
-  <p class="tbd">待补：你写手册时最常补的是哪类坑。</p>
+  <p class="tbd">待补：你写 Skill 时最常补的是哪类坑。</p>
  </article>
  <div class="pager"></div>
 </div></main>

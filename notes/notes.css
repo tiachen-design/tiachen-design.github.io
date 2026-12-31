@@ -144,3 +144,15 @@ input[type=range]{accent-color:var(--ink)}
 .side a.it.hid{display:none}
 .side .more{display:block;border:0;background:none;font:inherit;font-size:14px;letter-spacing:.2em;color:var(--ink4);padding:2px 8px 4px 36px;cursor:pointer;line-height:1.4}
 .side .more:hover{color:var(--ink)}
+
+/* 首页：蓝绿两团光慢慢呼吸，诗句逐行浮现 */
+.poem{position:relative}
+.poem .ttl{position:relative;isolation:isolate}
+.poem .glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(36px);pointer-events:none}
+.poem .glow.b{width:240px;height:240px;left:-70px;top:-90px;background:radial-gradient(circle,#5B8CFF 0%,rgba(91,140,255,0) 70%);animation:breathe 9s ease-in-out infinite alternate}
+.poem .glow.g{width:200px;height:200px;left:120px;top:-40px;background:radial-gradient(circle,#7ED957 0%,rgba(126,217,87,0) 70%);opacity:.75;animation:breathe2 11s ease-in-out infinite alternate}
+@keyframes breathe{0%{transform:translate(0,0) scale(.9);opacity:.45}100%{transform:translate(24px,14px) scale(1.12);opacity:.75}}
+@keyframes breathe2{0%{transform:translate(0,0) scale(1.05);opacity:.35}100%{transform:translate(-30px,18px) scale(.88);opacity:.65}}
+.poem .ln{opacity:0;transform:translateY(6px);animation:lineIn .7s ease forwards}
+@keyframes lineIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.poem .glow{animation:none}.poem .ln{animation:none;opacity:1;transform:none}}

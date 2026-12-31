@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>我的起始页</title>
+<style>
+:root{--bg:#F6F6F7;--card:#fff;--ink:#1F2328;--ink2:#4A4F57;--ink3:#80858E;--line:#ECECEE;--soft:#F2F2F3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.top{max-width:1080px;margin:0 auto;padding:40px 24px 8px;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.top h1{margin:0;font-size:26px;font-weight:700;flex:1;min-width:200px;outline:none}
+.top .clock{font-size:13px;color:var(--ink3)}
+.search{max-width:1080px;margin:16px auto 8px;padding:0 24px}
+.search input{width:100%;border:0;background:var(--card);border-radius:14px;padding:13px 18px;font-size:15px;box-shadow:0 1px 2px rgba(32,33,36,.05);outline:none}
+.tools{max-width:1080px;margin:0 auto;padding:8px 24px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+button{font:inherit;font-size:13px;border:0;background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 14px;cursor:pointer;box-shadow:0 0 0 1px var(--line) inset}
+button:hover{background:var(--soft)}
+button.on{background:var(--ink);color:#fff;box-shadow:none}
+.grid{max-width:1080px;margin:0 auto;padding:8px 24px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.g{background:var(--card);border-radius:18px;padding:16px 16px 10px;box-shadow:0 1px 2px rgba(32,33,36,.04)}
+.g h2{margin:0 0 8px;font-size:13px;color:var(--ink3);font-weight:600;display:flex;align-items:center;gap:6px}
+.g h2 span{flex:1;outline:none}
+.g a{display:flex;align-items:center;gap:10px;padding:7px 8px;margin:0 -8px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px}
+.g a:hover{background:var(--soft)}
+.g a img,.g a i{width:18px;height:18px;border-radius:4px;flex:none}
+.g a i{background:var(--soft);font-style:normal;font-size:11px;line-height:18px;text-align:center;color:var(--ink3)}
+.g a b{font-weight:400;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.x{display:none;border:0;background:none;box-shadow:none;color:var(--ink3);padding:0 4px;font-size:15px}
+.editing .x{display:inline}
+.editing .g a{cursor:default}
+.add{display:none;margin:6px 0 4px;font-size:12.5px;color:var(--ink3);background:none;box-shadow:none;padding:4px 0}
+.editing .add{display:block}
+.newg{display:none;border:1.5px dashed #D4D5D8;background:none;border-radius:18px;min-height:90px;color:var(--ink3);box-shadow:none}
+.editing .newg{display:block}
+.tip{max-width:1080px;margin:0 auto;padding:0 24px 30px;font-size:12.5px;color:var(--ink3)}
+.hide{display:none}
+dialog{border:0;border-radius:16px;padding:20px;width:min(360px,92vw);box-shadow:0 10px 40px rgba(0,0,0,.15)}
+dialog input{width:100%;margin:6px 0 12px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+dialog label{font-size:12.5px;color:var(--ink3)}
+dialog .row{display:flex;gap:8px;justify-content:flex-end}
+</style>
+</head>
+<body>
+<div class="top"><h1 id="title" spellcheck="false">我的起始页</h1><span class="clock" id="clock"></span></div>
+<form class="search" id="sf"><input id="q" placeholder="搜索，或者输入网址后回车" autocomplete="off"></form>
+<div class="tools">
+ <button id="edit">编辑</button>
+ <button id="exp">导出备份</button>
+ <button id="imp">导入备份</button>
+ <button id="dl">下载成本地文件</button>
+ <button id="reset">恢复示例</button>
+ <input type="file" id="file" accept=".json" class="hide">
+</div>
+<div class="grid" id="grid"></div>
+<p class="tip">点「编辑」可以改标题、分组和链接，改动自动存在这个浏览器里。想换电脑用，先「导出备份」，在新电脑「导入备份」；想设成浏览器起始页，点「下载成本地文件」，把下载的 HTML 设为起始页即可。</p>
+
+<dialog id="dlg"><form method="dialog" id="df">
+ <label>名字</label><input id="dn" required>
+ <label>网址</label><input id="du" placeholder="https://" required>
+ <div class="row"><button value="cancel" type="button" id="dc">取消</button><button value="ok" class="on">保存</button></div>
+</form></dialog>
+
+<script id="seed" type="application/json">
+{"title":"我的起始页","groups":[
+ {"name":"每天打开","links":[["邮箱","https://mail.google.com"],["日历","https://calendar.google.com"],["网盘","https://drive.google.com"]]},
+ {"name":"设计","links":[["Figma","https://www.figma.com"],["Dribbble","https://dribbble.com"],["Behance","https://www.behance.net"]]},
+ {"name":"灵感与资料","links":[["Material Design","https://m3.material.io"],["Apple 设计规范","https://developer.apple.com/design/"],["Design Systems Repo","https://designsystemsrepo.com"]]},
+ {"name":"AI 工具","links":[["Claude","https://claude.ai"],["GitHub","https://github.com"]]},
+ {"name":"测试与演示","links":[["演示环境（示例）","https://example.com"]]}
+]}
+</script>
+<script>
+(function(){
+ const KEY='my-start-page-v1';
+ const seed=JSON.parse(document.getElementById('seed').textContent);
+ let data;
+ try{data=JSON.parse(localStorage.getItem(KEY))||null}catch(e){data=null}
+ if(!data)data=JSON.parse(JSON.stringify(seed));
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const host=u=>{try{return new URL(u).hostname}catch(e){return ''}};
+ let editing=false,target=null;
+ const grid=document.getElementById('grid'),title=document.getElementById('title');
+ function render(){
+  title.textContent=data.title;document.title=data.title;
+  grid.innerHTML=data.groups.map((g,gi)=>`<section class="g"><h2><span data-g="${gi}" ${editing?'contenteditable':''}>${esc(g.name)}</span><button class="x" data-dg="${gi}" title="删除分组">×</button></h2>${g.links.map((l,li)=>`<a href="${esc(l[1])}" ${editing?'':'target="_blank" rel="noopener"'} data-g="${gi}" data-l="${li}"><img src="https://www.google.com/s2/favicons?sz=64&domain=${esc(host(l[1]))}" alt="" onerror="this.outerHTML='<i>${esc((l[0]||'?').slice(0,1))}</i>'"><b>${esc(l[0])}</b><button class="x" data-dl="${gi}-${li}" title="删除">×</button></a>`).join('')}<button class="add" data-add="${gi}">+ 添加链接</button></section>`).join('')+'<button class="newg" id="newg">+ 新分组</button>';
+  document.body.classList.toggle('editing',editing);
+  title.contentEditable=editing;
+  document.getElementById('edit').classList.toggle('on',editing);
+  document.getElementById('edit').textContent=editing?'完成':'编辑';
+ }
+ grid.addEventListener('click',e=>{
+  if(!editing)return;
+  const t=e.target;
+  if(t.dataset.dg!==undefined){if(confirmDel(data.groups[t.dataset.dg].name)){data.groups.splice(+t.dataset.dg,1);save();render()}e.preventDefault();return}
+  if(t.dataset.dl){const[g,l]=t.dataset.dl.split('-').map(Number);data.groups[g].links.splice(l,1);save();render();e.preventDefault();return}
+  if(t.dataset.add!==undefined){openDlg(+t.dataset.add,null);return}
+  if(t.id==='newg'){data.groups.push({name:'新分组',links:[]});save();render();return}
+  const a=t.closest('a');if(a){e.preventDefault();openDlg(+a.dataset.g,+a.dataset.l)}
+ });
+ grid.addEventListener('input',e=>{const g=e.target.dataset.g;if(g!==undefined&&e.target.tagName==='SPAN'){data.groups[g].name=e.target.textContent.trim()||'未命名';save()}});
+ title.addEventListener('input',()=>{data.title=title.textContent.trim()||'我的起始页';document.title=data.title;save()});
+ function confirmDel(n){return window.confirm?confirm('删除分组「'+n+'」和里面的链接？'):true}
+ const dlg=document.getElementById('dlg'),dn=document.getElementById('dn'),du=document.getElementById('du');
+ function openDlg(g,l){target=[g,l];const x=l===null?['','']:data.groups[g].links[l];dn.value=x[0];du.value=x[1];dlg.showModal()}
+ document.getElementById('dc').onclick=()=>dlg.close();
+ document.getElementById('df').addEventListener('submit',e=>{if(e.submitter&&e.submitter.value!=='ok')return;let u=du.value.trim();if(u&&!/^https?:\/\//.test(u))u='https://'+u;const v=[dn.value.trim(),u];const[g,l]=target;if(l===null)data.groups[g].links.push(v);else data.groups[g].links[l]=v;save();render()});
+ document.getElementById('edit').onclick=()=>{editing=!editing;render()};
+ document.getElementById('reset').onclick=()=>{if(confirm('恢复成示例数据？你自己的改动会被覆盖（建议先导出备份）。')){data=JSON.parse(JSON.stringify(seed));save();render()}};
+ const blob=(s,type,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ document.getElementById('exp').onclick=()=>blob(JSON.stringify(data,null,2),'application/json','start-page-backup.json');
+ document.getElementById('imp').onclick=()=>document.getElementById('file').click();
+ document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d.groups))throw 0;data=d;save();render()}catch(err){alert('这个文件不是起始页的备份')}})};
+ document.getElementById('dl').onclick=()=>{const h=document.documentElement.outerHTML.replace(/(<script id="seed" type="application\/json">)[\s\S]*?(<\/script>)/,'$1\n'+JSON.stringify(data).replace(/</g,'\\u003c')+'\n$2');blob('<!DOCTYPE html>\n'+h,'text/html','start-page.html')};
+ document.getElementById('sf').onsubmit=e=>{e.preventDefault();const q=document.getElementById('q').value.trim();if(!q)return;const isUrl=/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/.*)?$/.test(q)&&!/\s/.test(q);location.href=isUrl?(/^https?:/.test(q)?q:'https://'+q):'https://www.google.com/search?q='+encodeURIComponent(q)};
+ const clock=()=>{const d=new Date();document.getElementById('clock').textContent=d.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'})+' '+d.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})};clock();setInterval(clock,30000);
+ render();
+})();
+</script>
+</body>
+</html>

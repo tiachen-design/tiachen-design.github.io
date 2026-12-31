@@ -13,7 +13,17 @@ article td{color:var(--ink2)}
 .steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
 .steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
 .steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
-</style>
+.gvt{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.gvt>div{padding:18px 20px}
+.gvt>div+div{border-left:1px solid #F2F2F3}
+.gvt h6{margin:0 0 10px;font-size:12.5px;color:var(--ink4);font-weight:500}
+.gvt ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink2);line-height:1.8}
+.gvt .in{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.gvt .in span{font-size:12px;background:#F4F4F5;border-radius:999px;padding:4px 10px;color:var(--ink2)}
+.gvt .out{font-size:12.5px;background:#FAFAFA;border-radius:10px;padding:10px 12px;color:var(--ink2);line-height:1.75}
+.gvt .out b{color:var(--ink)}
+.gvt .out .bad{color:#A8432F}
+@media(max-width:700px){.gvt{grid-template-columns:1fr}.gvt>div+div{border-left:0;border-top:1px solid #F2F2F3}}</style>
 </head>
 <body data-page="governance">
 <main><div class="wrap">
@@ -24,31 +34,56 @@ article td{color:var(--ink2)}
  </div>
  <article>
   <p>设计系统最常见的死法，不是做得不好，是做完了没人管。没人维护，没人用，和代码越走越远，最后变成一份很漂亮的历史文件。</p>
-  <p>活下去要靠机制，不靠热情。我用下来，最有用的是四样东西。</p>
+  <p>活下去要靠机制，不靠热情。这篇分两半：先讲维护（需求怎么进来、怎么跟、怎么发版），再讲走查（怎么知道大家用对了没有）。每一半都对比一下上一个阶段和现在的做法。</p>
 
-  <h2>一个入口</h2>
-  <p>所有需求从一个地方进来：开发发现组件缺功能、设计同事要新变体、走查发现不一致，都进同一张表。</p>
-  <p>进表的时候做三件事：查重、合并、建记录。同一个问题三个人提了三遍，合成一条；提得模糊的，补上是哪个组件、哪个端、什么问题。</p>
-
-  <h2>一张表看全状态</h2>
-  <p>每条需求记三个状态，分开写：需求本身到哪了，Figma 这边到哪了，代码这边到哪了。只记一个「进行中」，等于什么都没记。</p>
-  <p>再从两个方向看这张表：</p>
+  <h2>维护：一个入口，一张表</h2>
+  <p>所有需求从一个地方进来：开发发现组件缺功能、设计同事要新变体、走查发现不一致，都进同一张表。进表的时候做三件事：查重、合并、建记录。同一个问题三个人提了三遍，合成一条；提得模糊的，补上是哪个组件、哪个端、什么问题。</p>
+  <p>每条需求记三个状态，分开写：需求本身到哪了，设计稿这边到哪了，代码这边到哪了。只记一个「进行中」，等于什么都没记。再从两个方向看这张表：</p>
   <ul>
-   <li><strong>按阶段看：</strong>待评估、未开始、缺 Figma、缺代码、待发版，各堆了多少。哪个阶段堆得多，瓶颈就在哪。</li>
+   <li><strong>按阶段看：</strong>待评估、未开始、缺设计稿、缺代码、待发版，各堆了多少。哪个阶段堆得多，瓶颈就在哪。</li>
    <li><strong>按类别看：</strong>导航、数据录入、数据展示、反馈，各有多少没做完。哪类需求多，说明那类组件最不够用。</li>
   </ul>
   <p>谁在做、做到哪、卡在哪，打开表就知道，不用在群里追着问（见「表格化思维」）。</p>
 
-  <h2>版本和发版</h2>
+  <h2>维护：版本和发版</h2>
   <p>改动要有记录，发版要有节奏。每次发版写清楚：改了哪些组件、会不会影响已有页面、需不需要使用方跟着改。组件库是很多页面的地基，悄悄改一个默认值，可能就是线上一片页面跟着变。</p>
 
-  <h2>走查：从人眼，到工具，到 AI</h2>
-  <p>走查这件事，这些年换了三种做法：</p>
+  <h2>维护：上一个阶段和现在</h2>
+  <table>
+   <tr><th></th><th>上一个阶段</th><th>现在</th></tr>
+   <tr><td>需求进来</td><td>群里、会上、私聊，各处都有，靠人记</td><td>都进一张表，AI 帮着查重、合并、补全信息</td></tr>
+   <tr><td>跟进状态</td><td>周会上一个个问</td><td>表里三个状态分开记，AI 更新，人看汇总</td></tr>
+   <tr><td>发版说明</td><td>维护的人手写</td><td>从表里的改动记录自动整理，人补「影响范围」</td></tr>
+   <tr><td>人做什么</td><td>收集、整理、追进度、做方案</td><td>拍板方案、验收产物</td></tr>
+  </table>
+
+  <h2>走查：上一个阶段，靠工具查「调没调组件」</h2>
+  <p>上一个阶段，我们做过一个组件调用走查工具。它解决的问题很朴素：页面上线前，自动扫一遍，看哪些地方用了组件库里的组件，哪些地方是开发自己写的「长得像的东西」。</p>
   <ul>
-   <li><strong>人眼。</strong>截图、对比、一个个标。累，也容易漏。</li>
-   <li><strong>工具。</strong>以前做过自动视检：上线前检查字体放大后会不会挤、语音标签有没有漏；也做过组件调用走查，自动看页面有没有用组件、有没有用对。规则写死，只认标准情况，但比人眼快多了。</li>
-   <li><strong>AI。</strong>现在 AI 读着规范就能查，还能说清楚哪里不对、为什么不对。规则不用写死，规范本身就是规则。</li>
+   <li><strong>查的是「有没有调」：</strong>按钮是组件库里的按钮，还是一个自己画的、颜色差不多的方块。</li>
+   <li><strong>出的是一份报告：</strong>这一页组件覆盖率多少，哪几处没用组件，截图标出来。</li>
+   <li><strong>规则写死在工具里：</strong>只认标准情况。组件用对了没有、组合得好不好，它看不出来。</li>
   </ul>
+  <p>另外也做过自动视检：上线前检查字体放大后会不会挤、无障碍标签有没有漏。这些都比人眼快得多，但都有同一个限制：只能查规则写得死的东西。</p>
+
+  <h2>走查：现在，把所有材料交给 AI</h2>
+  <p>现在走查的做法变了：不是写一个专门的工具，而是把这次需求相关的所有材料一起交给 AI，让它对照着查。</p>
+ </article>
+ <div class="demo" id="gvDemo">
+  <div class="gvt"><div><h6>交给 AI 的材料</h6><div class="in"><span>需求表里这一条</span><span>设计稿链接</span><span>可点的 Demo</span><span>组件库的使用规范</span><span>页面和组合规范</span><span>Token 清单</span></div><ul><li>需求表告诉它：这次要做什么，验收标准是什么</li><li>设计稿和 Demo 告诉它：做出来是什么样</li><li>规范告诉它：什么是对的</li></ul></div>
+  <div><h6>AI 交回来的走查结果</h6><div class="out"><b>需求覆盖：</b>需求里写的「失败后可重试」，Demo 里没有重试入口。<br><b>组件：</b>筛选区的下拉框是手画的，组件库里有现成的。<br><b>规范：</b><span class="bad">一个页面出现了两个主要按钮。</span><br><b>Token：</b>卡片阴影写死了一个值，不在清单里。<br><b>拿不准的：</b>空状态的文案语气，请人判断。</div></div></div>
+  <div class="cap">工具只能查「调没调组件」，AI 能对照需求、设计、规范一起查，还会把拿不准的交回给人。</div>
+ </div>
+ <article>
+  <table>
+   <tr><th></th><th>上一个阶段：工具</th><th>现在：AI</th></tr>
+   <tr><td>查什么</td><td>有没有调用组件</td><td>需求做全没有、组件用对没有、规范守住没有</td></tr>
+   <tr><td>规则从哪来</td><td>写死在工具代码里</td><td>就是规范本身，规范更新它跟着更新</td></tr>
+   <tr><td>能不能说原因</td><td>只能标出位置</td><td>能说清哪里不对、为什么、该怎么改</td></tr>
+   <tr><td>局限</td><td>非标准情况都查不了</td><td>会漏、会误报，拿不准的要交给人</td></tr>
+  </table>
+  <p>变的是手段，不变的是思路：把「对不对」变成可以检查的东西。上一个阶段要把规则写进工具，现在要把规则写进规范，写得 AI 能读懂（见「规范文档」）。</p>
+  <p>还有一件事没变：最后拍板的是人。AI 的走查结果是一份清单，不是结论。</p>
 
   <h2>定期问一问用的人</h2>
   <p>设计系统是给人用的，好不好用，要问用的人。每隔一段时间做一次调研，问三件事：</p>
@@ -58,13 +93,6 @@ article td{color:var(--ink2)}
    <li><strong>满意度：</strong>整体用着舒不舒服，最想改哪里？</li>
   </ul>
   <p>答案常常和维护的人想的不一样。觉得最重要的组件没人用，觉得是小事的地方，天天有人骂。</p>
-
-  <h2>在 AI 下怎么做</h2>
-  <ul>
-   <li>需求进表、查重合并、更新状态，这些都可以交给 AI，人只看结果。</li>
-   <li>交付前让 AI 先按规范自查一遍，写死的颜色、字号交给自动扫描。</li>
-   <li>人的时间留给两件事：拍板方案，验收产物。</li>
-  </ul>
  </article>
  <div class="pager"></div>
 </div></main>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>表格化思维：一张表能解决大半 · Tia 的笔记</title>
-<meta name="description" content="从出门带什么，到一个复杂项目，再到让 AI 帮你做表">
+<meta name="description" content="表格到底是什么，什么时候该做一张，怎么做好">
 <link rel="stylesheet" href="notes.css">
 <style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
 article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
@@ -28,35 +28,78 @@ article td{color:var(--ink2)}
 .tvd .tl .r{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:10px;margin:7px 0;font-size:12.5px}
 .tvd .tl .bar{height:16px;border-radius:999px;background:#1F2328}
 .tvd .tl .bar.l{background:#D4D5D8}
-@media(max-width:700px){.tvd .kb{grid-template-columns:1fr}}</style>
+@media(max-width:700px){.tvd .kb{grid-template-columns:1fr}}
+.tbx .pane{padding:16px 20px}
+.tbx table{width:100%;border-collapse:collapse;font-size:13px}
+.tbx th,.tbx td{text-align:left;padding:7px 10px;border-bottom:1px solid #F2F2F3}
+.tbx th{font-size:12px;color:var(--ink);font-weight:600;background:#FAFAFA}
+.tbx td:first-child{color:var(--ink);font-weight:500}
+.tbx .lab{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:12.5px;color:var(--ink3);margin-top:12px}
+.tbx .lab b{color:var(--ink);font-weight:600}</style>
 </head>
 <body data-page="table-thinking">
 <main><div class="wrap">
  <div class="hero">
   <div class="no"></div>
   <h1>表格化思维：一张表能解决大半</h1>
-  <p>从出门带什么，到一个复杂项目，再到让 AI 帮你做表</p>
+  <p>表格到底是什么，什么时候该做一张，怎么做好</p>
  </div>
  <article>
-  <p>上一篇讲结构化思维：先找结构，再放细节。这篇讲第二种：表格化思维。结构想清楚了，最好的落地方式，往往就是一张表。</p>
+  <p>上一篇讲结构化思维：先找结构，再放细节。这篇讲第二种：表格化思维。我这些年用过的表很多，出门清单、年度总账、需求表、排期表、走查表……但一直缺一个说得清楚的框架：表格到底是什么，什么时候该做一张。这篇试着把它讲清楚。</p>
 
-  <h2>为什么是表格</h2>
-  <p>表格逼着你把一件事拆成同样的几列：是什么、谁、状态、什么时候。列一样，就能比、能排、能筛；拆清楚了，就不会漏。</p>
-  <p>它其实就是结构化思维的一个具体形状：每一列是一个维度，每一行是一件事。列定得好，就是一次不重不漏的拆分。</p>
+  <h2>表格是什么</h2>
+  <p>一句话：<strong>表格是对一组同类的东西，问同样的一组问题。</strong></p>
+  <ul>
+   <li><strong>行，是对象。</strong>一件事、一个东西、一个人。每一行都是同一类。</li>
+   <li><strong>列，是问题。</strong>你关心这类东西的哪些方面：是什么、多少钱、谁负责、到哪了。</li>
+   <li><strong>格子，是答案。</strong>这个对象在这个问题上的回答。</li>
+  </ul>
+  <p>所以做一张表，真正要想的只有两件事：行是什么，列问什么。想清楚这两件，表就出来了；想不清楚，表格软件再强也没用。</p>
+  <p>这也是为什么说表格是结构化思维的一个具体形状：列定得好，就是一次不重不漏的拆分。</p>
 
-  <h2>由浅入深，五层</h2>
-  <h3>第一层：一件小事，一张清单</h3>
-  <p>出门前的必带清单：证件、充电线、常用药，每次照着勾，不用再折回家拿。清单的好处是不用每次重新想，脑子留给更重要的事。</p>
+  <h2>表格能干三件事</h2>
+  <p>我用过的表，归下来就三类用途。切换看看：</p>
+ </article>
+ <div class="demo tbx" id="tbDemo">
+  <div class="bar"><span class="seg" id="tbSeg"><button class="on" data-v="rec">记录</button><button data-v="cmp">比较</button><button data-v="trk">跟踪</button></span></div>
+  <div class="pane" id="tbPane"></div>
+  <div class="cap" id="tbCap"></div>
+ </div>
+ <article>
+  <table>
+   <tr><th>用途</th><th>解决什么</th><th>例子</th><th>最重要的列</th></tr>
+   <tr><td>记录</td><td>记不住、会漏</td><td>出门清单、年度总账、资产清单</td><td>有没有、多少</td></tr>
+   <tr><td>比较</td><td>选不出来、纠结</td><td>买家电、选房子、几个方案对比</td><td>你在乎的那几个维度</td></tr>
+   <tr><td>跟踪</td><td>不知道到哪了、谁在做</td><td>需求表、排期表、走查表</td><td>负责人、状态、时间</td></tr>
+  </table>
+  <p>先想清楚这张表是干哪件事的，列就好定了。很多表用不起来，是因为想同时干三件事：既想当清单，又想比方案，还想追进度，最后哪件都做不好。</p>
 
-  <h3>第二层：生活里的账和事</h3>
-  <p>年度总账：收入、支出、存下多少，一年看一次就心里有数。家里的事也一样：装修、买家电、选房子，先列出选项和要比较的几列，再做决定。列出来以后，很多纠结会自己消失，因为差别一眼就看出来了。</p>
+  <h2>什么时候需要一张表</h2>
+  <p>出现下面几个信号，就值得停下来做一张表：</p>
+  <ul>
+   <li><strong>东西多了。</strong>超过五六个，脑子就记不住了。</li>
+   <li><strong>要比较。</strong>几个选项摆在面前，说不清哪个好。</li>
+   <li><strong>会变。</strong>状态会随时间变，今天和下周不一样。</li>
+   <li><strong>不止一个人。</strong>几个人一起做，要知道谁在做什么。</li>
+   <li><strong>会重复。</strong>同样的事每周、每次出门都要做一遍。</li>
+  </ul>
+  <p>反过来，有几种情况不适合用表：</p>
+  <ul>
+   <li><strong>只有一两件事。</strong>记在脑子里或一句话就够了。</li>
+   <li><strong>讲的是关系，不是对象。</strong>谁依赖谁、先后顺序、上下层级，用图更清楚（见「可视化思维」）。</li>
+   <li><strong>一次性的、马上就结束的事。</strong>做表的时间比做事还长。</li>
+  </ul>
 
-  <h3>第三层：工作里的复杂问题</h3>
-  <p>一个复杂问题，先拆成一行一行的事，再加上负责人、状态、截止时间。需求表、排期表、走查表，进度写在表里，不靠群消息追问。带团队那些年，我最依赖的就是这几张表。</p>
+  <h2>怎么做一张表：四步</h2>
+  <ol class="steps">
+   <li><strong>定行：</strong>这张表里每一行是什么？一件需求、一笔支出、一个候选？一张表只放一类东西。</li>
+   <li><strong>定列：</strong>对每一行，你要问哪几个问题？宁少勿多，用不起来的列不如没有。</li>
+   <li><strong>定选项：</strong>状态、类别这种列，用固定的几个选项，不让每个人自由发挥写「快好了」「差不多」。</li>
+   <li><strong>定看法：</strong>谁会看这张表，看什么？要比较，就排序；要跟进，就按状态分组；要看时间，就用时间线。</li>
+  </ol>
 
-  <h3>第四层：多维表格</h3>
-  <p>同一份数据，可以切成表格、看板、甘特图、日历和仪表盘；表和表之间能关联，能自动提醒、自动汇总。一个小团队，就能搭起一套项目管理。</p>
-  <p>切换下面的视图，看同一份数据的不同样子：</p>
+  <h2>同一份数据，不同的看法</h2>
+  <p>第四步「定看法」，在多维表格里最能体现：同一份数据，可以切成表格、看板、时间线、日历和仪表盘；表和表之间能关联，能自动提醒、自动汇总。一个小团队，就能搭起一套项目管理。</p>
  </article>
  <div class="demo tvd" id="tvDemo">
   <div class="bar"><span class="seg" id="tvSeg"><button class="on" data-v="t">表格</button><button data-v="k">看板</button><button data-v="g">时间线</button></span></div>
@@ -64,16 +107,22 @@ article td{color:var(--ink2)}
   <div class="cap" id="tvCap"></div>
  </div>
  <article>
-  <h3>第五层：让 AI 来做表</h3>
-  <p>说清楚要管什么，让 AI 先帮你设计列；数据进了表，AI 能帮你填、帮你查，再汇总成结论。做组件库的时候，一百多条需求就是这样管的：AI 读表里的需求，派单，做完把状态回填到表里（见「一个人，一支队伍」）。</p>
-  <p>表格在这里多了一个身份：它是人和 AI 之间的工作台。人在表里看全局，AI 在表里干活。</p>
+  <h2>由浅入深</h2>
+  <ul>
+   <li><strong>一件小事，一张清单。</strong>出门前的必带清单，每次照着勾，脑子留给更重要的事。</li>
+   <li><strong>生活里的账和事。</strong>年度总账一年看一次就心里有数；装修、买家电、选房子，先列选项和要比较的列，很多纠结会自己消失。</li>
+   <li><strong>工作里的复杂问题。</strong>拆成一行一行的事，加上负责人、状态、截止时间。带团队那些年，我最依赖的就是这几张表。</li>
+   <li><strong>多维表格。</strong>表和表关联起来，切成不同视图，自动提醒、自动汇总。</li>
+   <li><strong>让 AI 来做表。</strong>说清楚要管什么，让 AI 先帮你设计行和列；数据进了表，AI 帮你填、帮你查，再汇总成结论。</li>
+  </ul>
+  <p>到了最后一层，表格多了一个身份：它是人和 AI 之间的工作台。人在表里看全局，AI 在表里干活。做组件库的时候，一百多条需求就是这样管的：AI 读表里的需求，派单，做完把状态回填到表里（见「高效协同」）。</p>
 
   <h2>几条经验</h2>
   <ul>
-   <li><strong>先定列，再填数。</strong>列宁少勿多，用不起来的列不如没有。</li>
    <li><strong>一张表只管一件事。</strong>什么都往一张表里塞，最后谁都不想打开。</li>
-   <li><strong>状态要一眼能看出来。</strong>用固定的几个选项，不要每个人自由发挥写「快好了」「差不多」。</li>
-   <li><strong>状态分开记。</strong>比如需求、设计、开发各一列，只记一个「进行中」等于没记。</li>
+   <li><strong>状态要分开记。</strong>比如需求、设计、开发各一列，只记一个「进行中」等于没记。</li>
+   <li><strong>表要有人看。</strong>没人看的表，填得再全也会慢慢死掉。定好谁、多久看一次。</li>
+   <li><strong>先用起来，再改。</strong>第一版不用完美，用一周就知道哪列多余、缺哪列。</li>
   </ul>
 
   <h2>拿走就能用</h2>
@@ -93,6 +142,13 @@ article td{color:var(--ink2)}
  const C={t:'表格：每一行一件事，每一列一个维度，适合录入和筛选。',k:'看板：按状态分栏，一眼看出哪里堆着。',g:'时间线：按时间排，看先后和重叠。'};
  function draw(v){document.getElementById('tvPane').innerHTML=V[v]();document.getElementById('tvCap').textContent=C[v]+' 数据是同一份。';document.querySelectorAll('#tvSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
  document.getElementById('tvSeg').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};draw('t');
+})();
+(function(){
+ const D={rec:{h:['物品','类别','带了吗'],r:[['证件','必带','✓'],['充电线','电子','✓'],['常用药','必带',''],['雨伞','看天气','']],row:'要带的东西',col:'是什么、哪类、带了没有',c:'记录：东西一多就会漏。写下来，每次照着勾。'},
+  cmp:{h:['候选','价格','噪音','容量','售后'],r:[['A 款','中','低','大','两年'],['B 款','低','高','中','一年'],['C 款','高','低','大','三年']],row:'一个候选',col:'你在乎的几个维度',c:'比较：几个选项摆在一张表里，差别一眼就看出来，纠结会少一大半。'},
+  trk:{h:['需求','负责人','设计','代码','截止'],r:[['表格固定列','B','已完成','进行中','下周三'],['选择器搜索','C','进行中','未开始','下周五'],['空状态规范','A','待评估','—','月底']],row:'一件要做的事',col:'谁做、到哪了、什么时候',c:'跟踪：状态会变，人不止一个。打开表就知道谁在做、卡在哪。'}};
+ function draw(v){const d=D[v];document.getElementById('tbPane').innerHTML=`<table><tr>${d.h.map(x=>`<th>${x}</th>`).join('')}</tr>${d.r.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table><div class="lab"><span>每一行 = <b>${d.row}</b></span><span>每一列 = <b>${d.col}</b></span></div>`;document.getElementById('tbCap').textContent=d.c;document.querySelectorAll('#tbSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+ document.getElementById('tbSeg').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};draw('rec');
 })();
 </script>
 </body>

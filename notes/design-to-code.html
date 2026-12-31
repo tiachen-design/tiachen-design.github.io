@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>从设计到代码 · Tia 的笔记</title>
+<title>交付：从设计直接到代码 · Tia 的笔记</title>
 <meta name="description" content="设计和代码同源，组件库可以由设计来做">
 <link rel="stylesheet" href="notes.css">
 <style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
@@ -28,11 +28,12 @@ article td{color:var(--ink2)}
 <main><div class="wrap">
  <div class="hero">
   <div class="no"></div>
-  <h1>从设计到代码</h1>
+  <h1>交付：从设计直接到代码</h1>
   <p>设计和代码同源，组件库可以由设计来做</p>
  </div>
  <article>
-  <p>带新同事的最后一步，是让他直接交付成品。对设计系统来说，成品就是代码。</p>
+  <p>边界、标准、协同都有了，最后一步是交付。设计系统交付的终点，不是一张设计稿，而是能直接上线的代码。</p>
+  <p>这一篇按一条线讲：以前设计和代码之间隔着什么，现在怎么把它变薄，最后一次交付具体怎么走。</p>
 
   <h2>原来的分工</h2>
   <p>以前的链路是这样的：设计出稿和规范，前端照着写组件库，中间隔着一轮还原，再隔着一轮走查。设计稿和代码总有出入，常常一个组件两边各一套，改了这边忘了那边。</p>
@@ -62,6 +63,17 @@ article td{color:var(--ink2)}
    <tr><td>组件代码</td><td>直接上线</td></tr>
   </table>
   <p>三样东西用的是同一套组件，所以可以随时互相转：先用 Demo 把流程跑通，再在 Figma 里平铺存档；或者反过来。</p>
+
+  <h2>一次交付怎么走</h2>
+  <p>以一个业务需求为例，从拿到需求到交给开发，现在大概是这样：</p>
+  <ol class="steps">
+   <li><strong>读需求，出 Demo。</strong>AI 按组件库把流程串成可点的 HTML Demo，先和产品对一遍「是不是这个意思」。</li>
+   <li><strong>定方案。</strong>在 Demo 上改，比在设计稿上改快。方案定了，人拍板。</li>
+   <li><strong>平铺存档。</strong>需要的话，在 Figma 里用同一套组件把页面和状态平铺出来，留作存档和评审。</li>
+   <li><strong>缺组件就补组件。</strong>做的过程中发现组件库不够用，进追踪表，按组件的流程补，Figma、代码、Storybook 一起补。</li>
+   <li><strong>交给开发。</strong>开发拿到的是 Demo、设计稿和一个已经有这些组件的组件库，照着组件拼，而不是从像素开始还原。</li>
+   <li><strong>走查。</strong>上线前把需求、设计稿、Demo、规范一起交给 AI 对照着查（见「走查与维护」），人做最后验收。</li>
+  </ol>
 
   <h2>多了一份责任</h2>
   <p>设计直接交付组件代码，少了一轮还原，也多了一份对代码质量的责任：属性怎么命名，默认值是什么，边界情况怎么处理，长文案会不会把布局撑坏。以前这些是前端操心的，现在设计也要操心。</p>

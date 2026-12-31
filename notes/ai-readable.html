@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>规范文档：写给人，也写给 AI · Tia 的笔记</title>
-<meta name="description" content="人看得懂「适当留白」，AI 看不懂">
+<title>规范文档：组件管不到的地方 · Tia 的笔记</title>
+<meta name="description" content="组件之间怎么组合、放在页面哪里、留多少白，要靠规范">
 <link rel="stylesheet" href="notes.css">
 <style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
 article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
@@ -13,53 +13,102 @@ article td{color:var(--ink2)}
 .steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
 .steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
 .steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
-</style>
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px}
+.cmp .pg{background:#fff;border-radius:12px;box-shadow:0 0 0 1px #E4E4E7 inset;padding:14px;min-height:210px;position:relative}
+.cmp .pg h6{margin:0 0 10px;font-size:12px;color:var(--ink4);font-weight:500}
+.cmp .blk{background:#F4F4F5;border-radius:6px;height:12px;margin:6px 0}
+.cmp .btn{display:inline-block;height:22px;border-radius:6px;background:#1F2328;width:64px;margin-right:6px}
+.cmp .btn.s{background:#fff;box-shadow:0 0 0 1px #D4D5D8 inset}
+.cmp .card{border-radius:8px;box-shadow:0 0 0 1px #ECECEE inset;padding:8px}
+.cmp .ttl{height:14px;width:45%;background:#1F2328;border-radius:4px;opacity:.8}
+.cmp .tag{position:absolute;right:10px;top:10px;font-size:11px;padding:2px 8px;border-radius:999px}
+.cmp .tag.ok{background:#EEF6EC;color:#3F7A35}.cmp .tag.no{background:#FBEFEC;color:#A8432F}
+.cmp .note{font-size:11.5px;color:#A8432F;margin-top:6px}
+@media(max-width:700px){.cmp{grid-template-columns:1fr}}</style>
 </head>
 <body data-page="ai-readable">
 <main><div class="wrap">
  <div class="hero">
   <div class="no"></div>
-  <h1>规范文档：写给人，也写给 AI</h1>
-  <p>人看得懂「适当留白」，AI 看不懂</p>
+  <h1>规范文档：组件管不到的地方</h1>
+  <p>组件之间怎么组合、放在页面哪里、留多少白，要靠规范</p>
  </div>
  <article>
-  <p>人读规范，会脑补。「适当留白」「层级清晰」，有经验的设计师大概知道是什么意思。AI 不会，它照字面理解，然后认真地给你一个看起来哪里都对、又哪里都不对的东西。</p>
-  <p>所以规范要换一种写法：同一份内容，既写给人，也写给 AI。</p>
-
+  <p>组件库做得再全，也只回答了「零件长什么样、能怎么调」。可页面不是零件堆起来就好看的：</p>
+  <ul>
+   <li><strong>组合：</strong>按钮和输入框放一行时谁在前？一组按钮里主次怎么排？</li>
+   <li><strong>位置：</strong>主要操作放页面右上角还是底部？提示条放顶部还是跟着表单？</li>
+   <li><strong>留白：</strong>标题和内容隔多远？卡片和卡片之间呢？区块和区块之间呢？</li>
+  </ul>
+  <p>这些组件管不到。每个人用同一套组件，也能拼出十种不一样的页面。管这些的，是规范文档。</p>
+  <p>切换看看，同样的组件，按规范拼和随手拼的区别：</p>
+ </article>
+ <div class="demo" id="cmDemo">
+  <div class="bar"><span class="seg" id="cmSeg"><button class="on" data-v="space">留白</button><button data-v="pos">位置</button><button data-v="combo">组合</button></span></div>
+  <div class="cmp" id="cmBody"></div>
+  <div class="cap" id="cmCap"></div>
+ </div>
+ <article>
   <h2>规范分三类</h2>
   <table>
    <tr><th>类别</th><th>管什么</th><th>例子</th></tr>
-   <tr><td>页面规范</td><td>整页长什么样</td><td>页面底色、卡片底色、分割线、内容区宽度、页面骨架</td></tr>
-   <tr><td>内容规范</td><td>各种公共状态怎么表达</td><td>加载、报错、空状态、成功反馈、禁用，各用什么组件、写什么文案</td></tr>
-   <tr><td>组件规范</td><td>每个组件怎么用</td><td>就是组件的「使用规范」：类型、尺寸、状态各自什么时候用</td></tr>
+   <tr><td>页面规范</td><td>整页的骨架和节奏</td><td>页面底色、内容区宽度、栅格、区块之间的间距、页面标题区怎么排</td></tr>
+   <tr><td>组合与布局规范</td><td>组件之间怎么放在一起</td><td>按钮组主次顺序、表单的标签放上面还是左边、操作区放哪、列表和筛选的关系</td></tr>
+   <tr><td>内容规范</td><td>各种公共状态怎么表达</td><td>加载、报错、空状态、成功反馈，各用什么组件、写什么文案</td></tr>
   </table>
-  <p>很多团队只写了第三类。可页面乱，往往乱在前两类：卡片底色到底用哪个灰，报错是弹窗还是提示条，谁都没规定，于是每个人各写各的。</p>
+  <p>组件自己的「使用规范」写在组件旁边（见「组件与变体」），这里说的是组件之外的部分。很多团队只写了组件那一块，可页面乱，往往乱在这三类：卡片底色到底用哪个灰，报错是弹窗还是提示条，谁都没规定，于是每个人各写各的。</p>
+
+  <h2>留白要分层</h2>
+  <p>留白是最难写、也最值得写的一条。我的做法是按「关系远近」分层：</p>
+  <table>
+   <tr><th>关系</th><th>例子</th><th>间距</th></tr>
+   <tr><td>同一个东西的内部</td><td>图标和文字、标签和输入框</td><td>最小一档</td></tr>
+   <tr><td>同一组里的兄弟</td><td>表单里的两行、列表里的两条</td><td>小一档</td></tr>
+   <tr><td>同一个区块里的不同组</td><td>标题和内容、内容和操作区</td><td>中一档</td></tr>
+   <tr><td>不同区块</td><td>两张卡片、两个大段落</td><td>大一档</td></tr>
+  </table>
+  <p>原则就一句：关系越近，靠得越近。具体每一档用哪个间距 Token，写死在规范里。这其实就是「可视化思维」里讲的「接近」：人靠距离判断什么跟什么是一组。</p>
 
   <h2>写法：四样东西</h2>
   <ul>
    <li><strong>精确的值。</strong>不写「留点呼吸感」，写「卡片之间 间距-16」，用 Token 的名字。</li>
    <li><strong>条件。</strong>什么情况用 A，什么情况用 B。「表单校验不通过：字段下方红字提示；提交失败：页面顶部提示条」。</li>
-   <li><strong>禁止项。</strong>「不要在一个页面放两个主要按钮」。AI 对「不要」很敏感，写清楚比写一堆「建议」有用。</li>
+   <li><strong>禁止项。</strong>「不要在一个页面放两个主要按钮」。写清楚「不要」，比写一堆「建议」有用。</li>
    <li><strong>正反例。</strong>一个对的、一个错的，放在一起。人一看就懂，AI 也能照着检查。</li>
   </ul>
-
-  <h2>一份源头，两种读者</h2>
-  <p>不要给人写一套、给 AI 再写一套，两套迟早对不上。规范只写一份：给人看的时候，渲染成文档站；给 AI 用的时候，打包进它的工作手册（见「给 AI 一本员工手册」）。</p>
+  <p>人读规范会脑补，「适当留白」「层级清晰」，有经验的设计师大概知道什么意思。AI 不会，它照字面理解，然后认真地给你一个看起来哪里都对、又哪里都不对的东西。这四样写清楚了，人和 AI 都能照着做。</p>
 
   <h2>规范是长出来的</h2>
-  <p>规范很难一次写完。比较现实的做法是：每次走查、每张需求单里发现「这里没有规定」，就补一条。追踪表里专门有一类需求叫「设计规范」，和组件需求一样排期、一样验收。</p>
-  <p>写着写着会发现，规范最有价值的部分，不是那些显而易见的原则，而是这些具体的、曾经吵过架的边界。</p>
+  <p>规范很难一次写完，也不该一次写完。我的体会是，写规范很像写文章：先有个大概的框架，然后一遍遍回头看，哪里没说清楚，哪里缺了一块。</p>
+  <p>具体来说，有三个地方会不断告诉你「这里缺规范」：</p>
+  <ul>
+   <li><strong>走查的时候。</strong>同一种问题第二次出现，就说明缺一条规范。</li>
+   <li><strong>评审吵架的时候。</strong>两个人对同一个地方意见不一样，吵完定下来的结论，就是一条规范。</li>
+   <li><strong>AI 做错的时候。</strong>它在同一个地方反复做错，往往是规范没写，或者写得只有人看得懂。</li>
+  </ul>
+  <p>发现一条，就补一条。追踪表里专门有一类需求叫「设计规范」，和组件需求一样排期、一样验收。写着写着会发现，规范最有价值的部分，不是那些显而易见的原则，而是这些具体的、曾经吵过架的边界。</p>
+
+  <h2>一份源头，两种读者</h2>
+  <p>不要给人写一套、给 AI 再写一套，两套迟早对不上。规范只写一份：给人看的时候，渲染成文档站；给 AI 用的时候，写进它的 Skill（见「建立标准：把规矩写成 Skill」）。</p>
 
   <h2>在 AI 下怎么做</h2>
   <ul>
    <li>写完一条规范，问自己：如果只给 AI 这一段，它能不能照着做对？</li>
-   <li>每条规范尽量能被检查。能检查的，就可以交给 AI 自查；检查不了的，留给人判断。</li>
+   <li>每条规范尽量能被检查。能检查的，交给 AI 自查；检查不了的，留给人判断。</li>
    <li>AI 做错了，先看是不是规范没写清楚。很多时候，补一句话比改十次稿有用。</li>
   </ul>
  </article>
  <div class="pager"></div>
 </div></main>
 <script src="notes.js"></script>
-
+<script>
+(function(){
+ const B={space:[`<div class="pg"><h6>按关系分层留白</h6><span class="tag ok">按规范</span><div class="ttl"></div><div style="height:6px"></div><div class="blk" style="width:90%"></div><div class="blk" style="width:70%"></div><div style="height:18px"></div><div class="card"><div class="blk" style="width:60%;margin-top:0"></div><div class="blk" style="width:80%"></div></div><div style="height:10px"></div><div class="card"><div class="blk" style="width:50%;margin-top:0"></div><div class="blk" style="width:75%"></div></div></div>`,`<div class="pg"><h6>到处一样的间距</h6><span class="tag no">随手拼</span><div class="ttl"></div><div style="height:14px"></div><div class="blk" style="width:90%"></div><div style="height:14px"></div><div class="blk" style="width:70%"></div><div style="height:14px"></div><div class="card"><div class="blk" style="width:60%;margin-top:0"></div><div style="height:14px"></div><div class="blk" style="width:80%"></div></div><div style="height:14px"></div><div class="card"><div class="blk" style="width:50%;margin-top:0"></div></div><div class="note">分不清哪些是一组</div></div>`,'关系越近，靠得越近。间距一样，读的人就分不出层次。'],
+  pos:[`<div class="pg"><h6>主要操作固定在右下</h6><span class="tag ok">按规范</span><div class="ttl"></div><div class="blk" style="width:90%;margin-top:12px"></div><div class="blk" style="width:85%"></div><div class="blk" style="width:60%"></div><div style="position:absolute;right:14px;bottom:14px"><span class="btn s"></span><span class="btn"></span></div></div>`,`<div class="pg"><h6>每页放的位置不一样</h6><span class="tag no">随手拼</span><div class="ttl"></div><div style="margin:10px 0"><span class="btn"></span></div><div class="blk" style="width:90%"></div><div class="blk" style="width:85%"></div><div style="text-align:center;margin-top:10px"><span class="btn s"></span></div><div class="note">每页都要重新找按钮在哪</div></div>`,'位置固定，用户就不用每页重新找。这条组件管不到，只能写进规范。'],
+  combo:[`<div class="pg"><h6>一组只有一个主按钮</h6><span class="tag ok">按规范</span><div class="ttl"></div><div class="blk" style="width:80%;margin-top:12px"></div><div style="margin-top:16px"><span class="btn"></span><span class="btn s"></span><span class="btn s" style="width:40px"></span></div></div>`,`<div class="pg"><h6>三个主按钮并排</h6><span class="tag no">随手拼</span><div class="ttl"></div><div class="blk" style="width:80%;margin-top:12px"></div><div style="margin-top:16px"><span class="btn"></span><span class="btn"></span><span class="btn"></span></div><div class="note">不知道该点哪个</div></div>`,'每个按钮单独看都没错，组合在一起就错了。组合的规矩，也是规范的事。']};
+ function show(v){document.getElementById('cmBody').innerHTML=B[v][0]+B[v][1];document.getElementById('cmCap').textContent=B[v][2];document.querySelectorAll('#cmSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+ document.getElementById('cmSeg').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};show('space');
+})();
+</script>
 </body>
 </html>

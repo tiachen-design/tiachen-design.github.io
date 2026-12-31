@@ -39,10 +39,10 @@ article td{color:var(--ink2)}
   <p>这两种人只关心三件事：<strong>定了什么、谁去做、什么时候做完。</strong>其他的，都是为这三件事服务的。</p>
 
   <h2>同一个会，三种纪要</h2>
-  <p>比如一个十五分钟的小会，讨论组件库下个月先做什么。切换看三种写法：</p>
+  <p>比如一个十五分钟的小会，讨论组件库下个月先做什么。按顺序点一遍，这其实就是我自己走过的路：</p>
  </article>
  <div class="demo mnd" id="mnDemo">
-  <div class="bar"><span class="seg" id="mnSeg"><button data-v="raw">逐字稿</button><button data-v="rough">太粗</button><button class="on" data-v="good">按骨架写</button></span></div>
+  <div class="bar"><span class="seg" id="mnSeg"><button class="on" data-v="rough">① 太粗</button><button data-v="raw">② 太细</button><button data-v="good">③ 按骨架写</button></span></div>
   <div class="pane" id="mnPane"></div>
   <div class="cap" id="mnCap"></div>
  </div>
@@ -65,9 +65,16 @@ article td{color:var(--ink2)}
   </ol>
 
   <h2>AI 记得全，人要抓得准</h2>
-  <p>现在开会，AI 能把每句话都记下来，也能总结。但它不知道这个会真正要定的是什么。不告诉它重点，它的总结往往面面俱到，又很啰嗦，读起来像一份更整齐的逐字稿。</p>
+  <p>现在开会，完全可以让 AI 来参会：它能把每句话都记下来，散会马上出总结。太粗的问题，它基本替你解决了。</p>
+  <p>但它很容易掉进另一头：太细。它不知道这个会真正要定的是什么，不告诉它重点，总结往往面面俱到又很啰嗦，读起来像一份更整齐的逐字稿。</p>
   <p>人的价值在边听边判断：哪句是决定，哪句只是情绪，哪件事说完了却没人认领。</p>
-  <p>顺手的做法是分工：AI 先出全文和初稿，人按骨架改成三分钟能读完的版本。</p>
+    <p>顺手的做法是分工：</p>
+  <ul>
+   <li><strong>会前，</strong>告诉 AI 这个会要定什么，有哪几个议题。</li>
+   <li><strong>会中，</strong>让它记，人专心听和判断。</li>
+   <li><strong>会后，</strong>它按骨架出初稿，人逐条核对：结论是不是真定了，待办有没有负责人，有没有它理解错的地方。</li>
+  </ul>
+  <p>可以把记录交给 AI，但判断要留在自己手里。</p>
 
   <h2>拿走就能用</h2>
   <p>一段给 AI 的纪要提示词，开完会把逐字稿一起贴给它：</p>
@@ -85,11 +92,11 @@ article td{color:var(--ink2)}
 <script src="notes.js"></script>
 <script>
 (function(){
- const V={raw:['<div class="raw">A：嗯，那个，我们今天主要是想聊一下，就是下个月组件库先做什么，嗯。<br>B：我觉得表格吧，<em>（停顿）</em>反馈最多的就是表格，固定列那个。<br>A：啊对，表格确实。那暗色模式呢？<br>C：暗色我觉得可以再等等，嗯，现在页面还在写死颜色，先上扫描比较好……<br>B：对对对，那扫描谁来弄？<br>A：嗯……这个我们再看吧。<br><em>（之后十分钟略）</em></div>','什么都记下了，但读的人要自己从里面找结论。'],
-  rough:['<div>讨论了下个月组件库的计划，大家觉得表格比较重要，暗色模式再看看，还聊了扫描的事。</div>','太粗：定了没有？谁去做？什么时候？都不知道。'],
-  good:['<h6>会议目的</h6><div>定下个月组件库先做什么。</div><h6>结论</h6><div>1. 下个月先做表格固定列。<br>2. 暗色模式往后放，先上写死颜色的扫描。</div><h6>待办</h6><table><tr><th>事项</th><th>负责人</th><th>截止</th></tr><tr><td>表格固定列方案</td><td>B</td><td>下周三</td></tr><tr><td>颜色扫描脚本</td><td>待认领</td><td>下周五</td></tr></table><h6>待定</h6><div>暗色模式什么时候启动，下次会再定。</div>','按骨架写：定了什么、谁去做、什么时候，一眼看完。']};
+ const V={raw:['<div class="raw">A：嗯，那个，我们今天主要是想聊一下，就是下个月组件库先做什么，嗯。<br>B：我觉得表格吧，<em>（停顿）</em>反馈最多的就是表格，固定列那个。<br>A：啊对，表格确实。那暗色模式呢？<br>C：暗色我觉得可以再等等，嗯，现在页面还在写死颜色，先上扫描比较好……<br>B：对对对，那扫描谁来弄？<br>A：嗯……这个我们再看吧。<br><em>（之后十分钟略）</em></div>','② 太细：什么都记下了，但读的人要自己从里面找结论。'],
+  rough:['<div>讨论了下个月组件库的计划，大家觉得表格比较重要，暗色模式再看看，还聊了扫描的事。</div>','① 太粗：定了没有？谁去做？什么时候？都不知道。'],
+  good:['<h6>会议目的</h6><div>定下个月组件库先做什么。</div><h6>结论</h6><div>1. 下个月先做表格固定列。<br>2. 暗色模式往后放，先上写死颜色的扫描。</div><h6>待办</h6><table><tr><th>事项</th><th>负责人</th><th>截止</th></tr><tr><td>表格固定列方案</td><td>B</td><td>下周三</td></tr><tr><td>颜色扫描脚本</td><td>待认领</td><td>下周五</td></tr></table><h6>待定</h6><div>暗色模式什么时候启动，下次会再定。</div>','③ 按骨架写：定了什么、谁去做、什么时候，一眼看完。']};
  function draw(v){document.getElementById('mnPane').innerHTML=V[v][0];document.getElementById('mnCap').textContent=V[v][1];document.querySelectorAll('#mnSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
- document.getElementById('mnSeg').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};draw('good');
+ document.getElementById('mnSeg').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};draw('rough');
 })();
 </script>
 </body>

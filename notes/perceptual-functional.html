@@ -18,7 +18,19 @@ article td{color:var(--ink2)}
 .pfd .it{font-size:13px;padding:7px 13px;border-radius:999px;background:#F4F4F5;color:var(--ink2);transition:all .25s}
 .pfd .it.hl{background:var(--ink);color:#fff}
 .pfd .it.dim{opacity:.35}
-.pfd .ex{margin-top:16px;text-align:center;font-size:13.5px;color:var(--ink2);min-height:3.4em;line-height:1.7}</style>
+.pfd .ex{margin-top:16px;text-align:center;font-size:13.5px;color:var(--ink2);min-height:3.4em;line-height:1.7}
+.skl .stage{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:20px}
+.skl .ui{border-radius:var(--r,4px);background:var(--card,#fff);box-shadow:0 0 0 1px var(--line2,#E4E4E7) inset;padding:14px;font-family:var(--ff,inherit);transition:all .45s}
+.skl .ui h6{margin:0 0 8px;font-size:var(--fs,13px);font-weight:var(--fw,500);color:var(--ink,#1F2328);transition:all .45s}
+.skl .ui p{margin:0 0 10px;font-size:12px;color:var(--muted,#80858E);line-height:1.6}
+.skl .bt{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:7px 14px;border-radius:var(--rb,4px);background:var(--brand,#D4D5D8);color:var(--onb,#1F2328);transition:all .45s}
+.skl .bt.sec{background:transparent;box-shadow:0 0 0 1px var(--line2,#D4D5D8) inset;color:var(--ink,#1F2328)}
+.skl .in{border-radius:var(--ri,4px);background:var(--field,#F4F4F5);padding:8px 10px;font-size:12px;color:var(--muted,#80858E);margin-bottom:10px;transition:all .45s}
+.skl .tg{display:inline-block;font-size:11px;padding:2px 8px;border-radius:var(--rb,4px);background:var(--soft2,#F2F2F3);color:var(--ink,#1F2328);margin-right:4px;transition:all .45s}
+.skl .ic{display:inline-block;width:14px;height:14px;border-radius:var(--ric,2px);background:var(--icon,#B4B6BB);vertical-align:-2px;transition:all .45s}
+.skl .note{padding:0 20px 18px;font-size:13px;color:var(--ink2);text-align:center;line-height:1.7;min-height:3.4em}
+.skl .note b{color:var(--ink)}
+@media(max-width:700px){.skl .stage{grid-template-columns:1fr}}</style>
 </head>
 <body data-page="perceptual-functional">
 <main><div class="wrap">
@@ -54,6 +66,33 @@ article td{color:var(--ink2)}
  <article>
   <p>同一个按钮，身上其实带着两类东西：它能被点击、提交表单，这是功能；它是圆角还是直角、品牌色是什么、文字怎么写，这是感知。拆开看，才知道哪些该跟着业务变，哪些该跟着品牌守住。</p>
 
+  <h2>拆到组件里看</h2>
+  <p>把这两类东西拆到每个组件里，会更清楚。下面四个组件，先只留功能：灰色的骨架，能登录、能确认、能展示、能列出来。然后一层层赋予感知：色彩、字体、圆角、图标。最后换一套感知，看看会发生什么。</p>
+ </article>
+ <div class="demo skl" id="sklDemo">
+  <div class="bar"><span class="seg" id="sklSeg"><button class="on" data-v="f">只有功能模式</button><button data-v="a">加上感知：品牌 A</button><button data-v="b">换成品牌 B</button></span></div>
+  <div class="stage" id="sklStage">
+   <div class="ui"><h6><i class="ic"></i> 登录</h6><p>表单：收集信息</p><div class="in">邮箱</div><div class="in">密码</div><span class="bt">登录</span></div>
+   <div class="ui"><h6>确认删除？</h6><p>弹窗：打断一下，让你确认</p><span class="bt">删除</span> <span class="bt sec">取消</span></div>
+   <div class="ui"><h6>本月账单</h6><p>卡片：把一组信息装在一起</p><span class="tg">已出账</span><span class="tg">自动还款</span></div>
+   <div class="ui"><h6><i class="ic"></i> 消息</h6><p>列表：一条条看</p><div class="in">新的登录提醒</div><div class="in">账单已生成</div></div>
+  </div>
+  <div class="note" id="sklNote"></div>
+ </div>
+ <article>
+  <p>功能骨架一点没动，换的只是感知那一层。这就是设计系统里「样式」和「功能」分开的意思：</p>
+  <table>
+   <tr><th>组件</th><th>功能骨架（不变）</th><th>赋予的感知（可换）</th></tr>
+   <tr><td>按钮</td><td>能点击、有加载和禁用、有主次</td><td>品牌色、圆角、字重</td></tr>
+   <tr><td>输入框</td><td>能输入、能校验、能报错</td><td>底色、边框、聚焦时的颜色</td></tr>
+   <tr><td>卡片</td><td>把一组信息装在一起，有标题区和内容区</td><td>圆角、阴影、背景色</td></tr>
+   <tr><td>弹窗</td><td>打断当前操作，要求确认或补充</td><td>遮罩深浅、圆角、标题字体</td></tr>
+   <tr><td>标签页</td><td>在几块内容之间切换</td><td>选中态是下划线还是色块</td></tr>
+   <tr><td>提示条</td><td>告诉你发生了什么：成功、警告、错误</td><td>四种状态色、图标风格</td></tr>
+   <tr><td>开关</td><td>两个状态之间切换</td><td>开启时的颜色、圆角</td></tr>
+  </table>
+  <p>感知那一列，后面几篇会讲，它们几乎都会变成 Token（见「Token」）；功能那一列，会变成组件的结构和属性（见「组件与变体」）。</p>
+
   <h2>先有目的和原则</h2>
   <p>好的系统不是从组件开始的，是从目的开始的：这个产品要帮谁做什么，希望给人什么感觉。原则从目的里来，组件从原则里长出来。</p>
   <p>书里也提醒，原则要具体、能用来做取舍。「简洁」「好用」这种谁都不会反对的话，写了等于没写。</p>
@@ -85,6 +124,14 @@ article td{color:var(--ink2)}
  function show(v){box.querySelectorAll('.it').forEach(e=>{const t=I[e.dataset.k][1];e.classList.toggle('hl',v!=='all'&&t===v);e.classList.toggle('dim',v!=='all'&&t!==v)});ex.textContent=T[v];document.querySelectorAll('#pfSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
  document.getElementById('pfSeg').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};
  box.onclick=e=>{const it=e.target.closest('.it');if(!it)return;const x=I[it.dataset.k];show(x[1]);ex.textContent=`「${x[0]}」属于${x[1]==='f'?'功能模式':'感知模式'}：${x[2]}`};show('all');
+})();
+(function(){
+ const S={f:{},a:{'--brand':'#2F6FE4','--onb':'#fff','--r':'14px','--rb':'999px','--ri':'10px','--ric':'50%','--icon':'#2F6FE4','--soft2':'#EEF3FF','--fw':'600','--fs':'14px','--field':'#F4F6FA'},
+  b:{'--brand':'#1F2328','--onb':'#fff','--r':'2px','--rb':'2px','--ri':'0px','--ric':'2px','--icon':'#E8711F','--soft2':'#FFF1E6','--fw':'700','--fs':'14.5px','--field':'#fff','--line2':'#1F2328','--ff':'Georgia,"Songti SC",serif','--card':'#FFFDF8'}};
+ const N={f:'<b>只有功能模式：</b>能登录、能确认、能展示、能列出来。都能用，但看不出是谁家的产品。',a:'<b>加上感知模式：</b>同样的结构，赋予色彩、字体、圆角、图标这些 Token，就有了品牌 A 的样子。',b:'<b>换一套感知：</b>功能一点没变，只换了 Token，就成了品牌 B。功能跟着业务走，感知跟着品牌走。'};
+ const st=document.getElementById('sklStage');
+ function show(v){const all=['--brand','--onb','--r','--rb','--ri','--ric','--icon','--soft2','--fw','--fs','--field','--line2','--ff','--card'];all.forEach(k=>st.style.removeProperty(k));Object.entries(S[v]).forEach(([k,x])=>st.style.setProperty(k,x));document.getElementById('sklNote').innerHTML=N[v];document.querySelectorAll('#sklSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+ document.getElementById('sklSeg').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};show('f');
 })();
 </script>
 </body>

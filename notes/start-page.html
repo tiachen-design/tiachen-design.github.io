@@ -5,28 +5,69 @@
 <title>浏览器的起始页 · Tia 的笔记</title>
 <meta name="description" content="我的浏览器我做主">
 <link rel="stylesheet" href="notes.css">
+<style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
+article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
+article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{font-weight:600;color:var(--ink);font-size:13.5px;background:#FAFAFA}
+article td{color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;margin:12px 0 24px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#F2F2F3;color:var(--ink2);font-size:12px;line-height:22px;text-align:center;font-weight:600}
+.sp{padding:0}
+.sp iframe{display:block;width:100%;height:520px;border:0;border-radius:0 0 24px 24px;background:#F6F6F7}
+.sp .bar a{font-size:13px;color:var(--ink);text-decoration:none;background:#fff;border-radius:999px;padding:6px 14px}</style>
 </head>
 <body data-page="start-page">
 <main><div class="wrap">
  <div class="hero">
-  <div class="no">番外：身边的小事</div>
+  <div class="no"></div>
   <h1>浏览器的起始页</h1>
   <p>我的浏览器我做主</p>
  </div>
- <article class="outline">
-  <h2>起因</h2>
-  <ul><li>常用的网站越攒越多：工作的、生活的、测试的、演示的</li><li>收藏夹一层套一层，找一个链接比打开它还费劲</li></ul>
-  <h2>思路</h2>
-  <ul><li>先分工作和生活；工作下面再细分，比如竞品、公司相关</li><li>沙盒和演示环境单独放一块，不和正式站点混在一起，免得点错</li></ul>
+ <article>
+  <p>先说起因。常用的网站越攒越多：工作的、生活的、测试的、演示的。收藏夹一层套一层，找一个链接比打开它还费劲。有一次差点在演示环境里点成了正式站，才决定好好整理一下。</p>
+
+  <h2>思路：先分类，再放链接</h2>
+  <p>这又是一次结构化思维（见「结构化思维」）：不是先把链接全扔进去，而是先想清楚怎么分。</p>
+  <ul>
+   <li><strong>先分工作和生活。</strong>工作下面再细分，比如设计工具、资料、竞品、公司相关。</li>
+   <li><strong>按打开频率排。</strong>每天都开的放最前面，一个月开一次的放后面。</li>
+   <li><strong>沙盒和演示环境单独一块。</strong>不和正式站点混在一起，免得点错。</li>
+  </ul>
+
   <h2>我是怎么做的</h2>
-  <ul><li>让 AI 做成一个网页看板，分类和链接都能在页面里直接改</li><li>本地留一份 HTML 设成起始页；所有修改先改线上版本，再整份覆盖本地，本地自己不动手，永远只有一个版本</li></ul>
-  <h2>AI 操作笔记</h2>
-  <ul><li>把常用网址列成一份清单交给 AI</li><li>先让它定分类规则，再往里放链接</li><li>让它生成一个能直接编辑的单页 HTML</li><li>存一份到本地，设成浏览器起始页</li><li>以后只改线上版本，改完整份覆盖本地</li></ul>
+  <p>让 AI 做成一个网页看板，分类和链接都能在页面里直接改，然后把它设成浏览器起始页。</p>
+  <p>后来我又踩了一个坑：线上一份、本地一份，改着改着两份就对不上了。现在的规矩是只在一个地方改，改完再整份导出覆盖另一边，永远只有一个版本。</p>
+
   <h2>拿走就能用</h2>
-  <ul><li class=tbd>待做：一个开源的起始页小工具，用通用网站做示例</li></ul>
+  <p>我把它做成了一个通用的小工具，示例链接都换成了常见的网站。下面就是它本身，可以直接点、直接改：</p>
+ </article>
+ <div class="demo sp">
+  <div class="bar"><a href="kit/start-page.html" target="_blank" rel="noopener">在新窗口打开</a></div>
+  <iframe src="kit/start-page.html" title="起始页小工具" loading="lazy"></iframe>
+ </div>
+ <article>
+  <p>三种用法，按你愿意花的力气选：</p>
+  <table>
+   <tr><th>用法</th><th>怎么做</th></tr>
+   <tr><td>直接用</td><td>打开工具，点「编辑」，改标题、分组和链接。改动自动存在你的浏览器里。</td></tr>
+   <tr><td>设成起始页</td><td>改好以后点「下载成本地文件」，得到一个 HTML。在浏览器设置里，把起始页设成这个文件。</td></tr>
+   <tr><td>二次改造</td><td>下载下来的就是一个普通网页，没有任何依赖。交给 AI，让它按你的喜好改样式、加功能，比如加天气、加待办。</td></tr>
+  </table>
+  <p>换电脑的时候，先「导出备份」，到新电脑上「导入备份」，就全回来了。数据只存在你自己的浏览器和文件里，不会传到任何地方。</p>
+
+  <h2>想自己让 AI 从头做一个</h2>
+  <ol class="steps">
+   <li>把常用网址列成一份清单，交给 AI。</li>
+   <li>先让它按上面的思路定分类规则，你确认了再往里放链接。</li>
+   <li>让它生成一个单页 HTML：能在页面里直接编辑，能导出导入备份，数据存在浏览器本地。</li>
+   <li>存一份到本地，设成浏览器起始页。</li>
+   <li>以后只在一个地方改，改完整份覆盖另一边。</li>
+  </ol>
  </article>
  <div class="pager"></div>
 </div></main>
 <script src="notes.js"></script>
+
 </body>
 </html>

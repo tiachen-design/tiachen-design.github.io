@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>可视化思维：让人一眼看懂 · Tia 的笔记</title>
-<meta name="description" content="说十句不如画一张图，前提是图画对了">
+<meta name="description" content="把关系变成位置，让人一眼看懂">
 <link rel="stylesheet" href="notes.css">
 <style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
 article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
@@ -35,24 +35,47 @@ article td{color:var(--ink2)}
 .vsd .pil{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 14px}
 .vsd .pil .bx{text-align:center;min-height:70px;display:flex;align-items:center;justify-content:center}
 .vsd .base{margin-top:8px;background:#E4E4E7;border-radius:8px;padding:10px;text-align:center;font-size:12.5px;color:var(--ink)}
-@media(max-width:700px){.vsd .roof{border-left-width:150px;border-right-width:150px}}</style>
+@media(max-width:700px){.vsd .roof{border-left-width:150px;border-right-width:150px}}
+.pr4 .pane{padding:20px;display:flex;justify-content:center;min-height:180px;align-items:center}
+.pr4 .g{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:440px}
+.pr4 .d{width:58px;height:40px;border-radius:8px;background:#E4E4E7;transition:all .35s}
+.pr4 .d.k{background:var(--ink)}
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px}
+.cs .sl{background:#fff;border-radius:10px;box-shadow:0 0 0 1px #E4E4E7 inset;padding:14px;aspect-ratio:16/10;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.cs .sl h6{margin:0;font-size:12.5px;color:var(--ink);font-weight:600}
+.cs .sl .t{font-size:11px;color:var(--ink3);line-height:1.6}
+.cs .lab{font-size:11.5px;color:var(--ink4);text-align:center;margin-top:4px}
+.cs .big{font-size:26px;font-weight:700;color:var(--ink);line-height:1}
+.cs .fl{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.cs .fl span{background:#F4F4F5;border-radius:6px;padding:4px 7px;font-size:10.5px;color:var(--ink2)}
+.cs .fl i{font-style:normal;color:var(--ink4);font-size:10px}
+@media(max-width:700px){.cs{grid-template-columns:1fr}}</style>
 </head>
 <body data-page="visual-thinking">
 <main><div class="wrap">
  <div class="hero">
   <div class="no"></div>
   <h1>可视化思维：让人一眼看懂</h1>
-  <p>说十句不如画一张图，前提是图画对了</p>
+  <p>把关系变成位置，让人一眼看懂</p>
  </div>
  <article>
   <p>三种思维的最后一种。结构化帮你想清楚，表格化帮你管起来，可视化帮你讲明白。</p>
+  <p>这些年我做过很多汇报 PPT，大多数都是在讲「怎么做一件事」。回头看，好的那些背后都是同一个框架，这篇把它写下来。</p>
 
-  <h2>为什么要画出来</h2>
-  <p>文字是一条线，图是一个面：关系、层级、先后，一眼就能看到。读的人不用在脑子里自己搭一遍。</p>
-  <p>画的过程本身也是在想清楚。画不出来，往往是还没想明白：哪两个东西是什么关系，哪个在上哪个在下，说不清楚，图就画不下去。</p>
+  <h2>可视化是什么</h2>
+  <p>一句话：<strong>把关系变成位置。</strong></p>
+  <p>文字是一条线，读的人要一个字一个字往下读，再在脑子里自己搭出关系。图是一个面：谁和谁是一组，谁在上谁在下，谁先谁后，看位置就知道了。</p>
+  <p>所以画图之前要想清楚的，不是用什么颜色、什么形状，而是：<strong>我要讲的是哪种关系？</strong></p>
+  <p>画的过程本身也是在想清楚。画不出来，往往是还没想明白：两个东西是什么关系，说不清楚，图就画不下去。</p>
 
-  <h2>先想清楚要讲哪种关系</h2>
-  <p>图不是越好看越好，是要选对。不同的关系，用不同的图：</p>
+  <h2>框架：三步</h2>
+  <ol class="steps">
+   <li><strong>先定关系：</strong>要讲的是先后、分层、取舍、节奏，还是全貌？</li>
+   <li><strong>再选图：</strong>每种关系有它最合适的图。</li>
+   <li><strong>最后排版：</strong>用四个原则，让位置真的表达出关系。</li>
+  </ol>
+
+  <h2>第一步和第二步：关系决定用什么图</h2>
  </article>
  <div class="demo vsd" id="vsDemo">
   <div class="bar"><span class="seg" id="vsSeg"><button class="on" data-v="flow">先后</button><button data-v="layer">分层</button><button data-v="mx">取舍</button><button data-v="tl">节奏</button><button data-v="house">全貌</button></span></div>
@@ -60,35 +83,62 @@ article td{color:var(--ink2)}
   <div class="cap" id="vsCap"></div>
  </div>
  <article>
+  <table>
+   <tr><th>关系</th><th>用什么图</th><th>读的人会问</th></tr>
+   <tr><td>先后</td><td>流程图</td><td>下一步是什么？卡在哪一步？</td></tr>
+   <tr><td>分层</td><td>架构图、金字塔</td><td>谁依赖谁？底下是什么？</td></tr>
+   <tr><td>取舍</td><td>矩阵、对比表</td><td>该先做哪个？差别在哪？</td></tr>
+   <tr><td>节奏</td><td>时间线</td><td>什么时候到哪一步？</td></tr>
+   <tr><td>全貌</td><td>房子图</td><td>整件事有哪几块？现在讲的是哪块？</td></tr>
+  </table>
   <p>选错了图，再好看也看不懂。用流程图讲分层，读的人会以为是先后；用矩阵讲步骤，读的人会去找哪个格子更好。</p>
+  <p>房子图是我汇报大事时最常用的：屋顶是目标，几根柱子是要做的几件事，地基是能力和机制。先给一张房子图，后面每讲一部分，都可以回到这张图上，指一下「我们现在在这根柱子」。</p>
 
-  <h2>房子图：一件事的全貌</h2>
-  <p>汇报一件大事，我最常用的是房子图：屋顶是目标，几根柱子是要做的几件事，地基是能力和机制。</p>
-  <p>先给一张房子图，大家就知道你在讲哪一块、这一块和整体是什么关系。后面每讲一部分，都可以回到这张图上，指一下「我们现在在这根柱子」。</p>
-
-  <h2>一页 PPT 的改法</h2>
-  <p>同一页内容，常见的改法就那么几种：</p>
+  <h2>第三步：四个排版原则</h2>
+  <p>关系选对了，还要排得对。人看图时靠的是四个直觉，切换看看：</p>
+ </article>
+ <div class="demo pr4" id="prDemo">
+  <div class="bar"><span class="seg" id="prSeg"><button class="on" data-v="near">接近</button><button data-v="align">对齐</button><button data-v="contrast">对比</button><button data-v="repeat">重复</button></span></div>
+  <div class="pane"><div class="g" id="prG"></div></div>
+  <div class="cap" id="prCap"></div>
+ </div>
+ <article>
   <ul>
-   <li><strong>标题改成结论。</strong>「Q3 数据」改成「Q3 转化率涨了，但主要来自老用户」。</li>
-   <li><strong>大段文字改成图。</strong>三段话讲一个流程，不如一个五步的流程图。</li>
-   <li><strong>关键数字放大。</strong>一页最想让人记住的那个数字，放到最大。</li>
-   <li><strong>一页只讲一件事。</strong>讲不完就拆成两页，不要靠缩小字号塞进去。</li>
+   <li><strong>接近：</strong>靠得近的，就是一组。关系越近，放得越近。</li>
+   <li><strong>对齐：</strong>对齐的东西看起来有秩序。乱，往往不是因为东西多，是因为没对齐。</li>
+   <li><strong>对比：</strong>最重要的那个要和别的不一样：更大、更深、更显眼。一页只有一个。</li>
+   <li><strong>重复：</strong>同一类东西用同一种样子。读的人看懂一个，就看懂了全部。</li>
   </ul>
-  <p class="tbd">待补：几组脱敏后的 before / after。</p>
+  <p>这四个原则，和设计系统里讲的留白、层级、一致，其实是一回事（见「规范文档」）。</p>
 
-  <h2>做 PPT 的几条经验</h2>
-  <ul>
-   <li>先搭骨架，再填内容。先把每页的标题写出来，连起来读一遍，能讲通了再做页面。</li>
-   <li>能用图的不用字，能用数字的不用形容词。</li>
-   <li>一页上的元素，能对齐的都对齐。乱，往往不是因为东西多，是因为没对齐。</li>
-  </ul>
+  <h2>用在 PPT 上：一页讲一件事</h2>
+  <p>汇报「怎么做一件事」的 PPT，我的每一页都按同一个骨架：</p>
+  <ol class="steps">
+   <li><strong>标题是结论。</strong>不写「Q3 数据」，写「Q3 转化率涨了，但主要来自老用户」。只读标题就能听懂整份汇报。</li>
+   <li><strong>一张图讲关系。</strong>按上面三步，选对图。</li>
+   <li><strong>一个关键数字。</strong>这一页最想让人记住的那个，放到最大。</li>
+   <li><strong>其他都是注脚。</strong>来源、口径、细节，放小、放下面。</li>
+  </ol>
+  <p>做整份 PPT 时，先把每页的标题写出来，连起来读一遍。能讲通了，再做页面。</p>
+
+  <h2>改一页 PPT</h2>
+  <p>同一页内容，常见的改法。切换看看原来和改后：</p>
+ </article>
+ <div class="demo" id="csDemo">
+  <div class="bar"><span class="seg" id="csSeg"><button class="on" data-v="a">周进度</button><button data-v="b">方案对比</button><button data-v="c">项目全貌</button></span></div>
+  <div class="cs" id="csBody"></div>
+  <div class="cap" id="csCap"></div>
+ </div>
+ <article>
+  <p>每个改法都可以按四格来记：<strong>原来是什么样、问题在哪、怎么改、改完是什么样。</strong>攒多了，就是自己的一本改稿手册。</p>
+  <p class="tbd">待补：几组脱敏后的真实 before / after。</p>
 
   <h2>作品集也是一份 PPT</h2>
   <p>作品集的每个案例，都可以照着讲：先讲问题，再讲做法，最后讲结果。用图把过程讲清楚，比堆满界面更有说服力。看的人想知道的，不是你画了多少页，是你怎么想的。</p>
 
   <h2>用 AI 快速出图</h2>
   <p>让 AI 先出框架图的草稿：给它结构，让它画。流程图、架构图、房子图，都可以先生成，再自己调。</p>
-  <p>要注意的是，AI 画得很快，但它不会替你决定该用哪种图。先想清楚要讲的是先后、分层、取舍、节奏还是全貌，再让它画。</p>
+  <p>要注意的是，AI 画得很快，但它不会替你决定该用哪种图。先想清楚要讲的是哪种关系，再让它画。</p>
  </article>
  <div class="pager"></div>
 </div></main>
@@ -102,6 +152,20 @@ article td{color:var(--ink2)}
   house:['<div class="house"><div class="roof"></div><div class="rooft">目标：一致和效率</div><div class="pil"><span class="bx">Token</span><span class="bx">组件库</span><span class="bx">AI 工作流</span></div><div class="base">地基：规范、追踪表、走查机制</div></div>','全貌，用房子图：屋顶是目标，柱子是要做的事，地基是能力和机制。']};
  function draw(v){document.getElementById('vsPane').innerHTML=V[v][0];document.getElementById('vsCap').textContent=V[v][1];document.querySelectorAll('#vsSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
  document.getElementById('vsSeg').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};draw('flow');
+})();
+(function(){
+ const S={near:{s:i=>i<3?'margin-right:2px':i===3?'margin-left:34px':'',k:[],c:'接近：左边三个靠在一起，右边三个靠在一起，不用画框，人就看出是两组。'},
+  align:{s:i=>'',k:[],c:'对齐：大小一样、边缘对齐，看起来就有秩序。'},
+  contrast:{s:i=>i===1?'transform:scale(1.25)':'',k:[1],c:'对比：只有一个是深的、大的，眼睛第一个看它。一页只放一个重点。'},
+  repeat:{s:i=>i%2?'border-radius:999px':'',k:[],c:'重复：同一类用同一种样子。圆的是一类，方的是一类，看懂一个就看懂全部。'}};
+ const MESS=['margin-top:14px;width:48px','width:66px','margin-top:-6px','width:52px;margin-top:8px','','height:30px'];
+ function draw(v){const d=S[v];document.getElementById('prG').innerHTML=[0,1,2,3,4,5].map(i=>`<span class="d${d.k.includes(i)?' k':''}" style="${d.s(i)}"></span>`).join('');document.getElementById('prCap').textContent=d.c;document.querySelectorAll('#prSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+ document.getElementById('prSeg').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};draw('near');
+ const C={a:[`<div class="sl"><h6>本周进度</h6><div class="t">本周完成了按钮和输入框的设计，表格还在做，预计下周完成。选择器的方案还在讨论，暗色模式暂时没有开始，计划下个月启动。走查发现了一些问题，正在修改……</div></div>`,`<div class="sl"><h6>表格下周完成，暗色模式下月启动</h6><div class="fl"><span>按钮 ✓</span><span>输入框 ✓</span><i>→</i><span style="background:#1F2328;color:#fff">表格</span><i>→</i><span>选择器</span><i>→</i><span>暗色</span></div><div class="t">深色是现在在做的。</div></div>`,'原来：一段话讲进度。问题：读完才知道到哪了。改法：标题写结论，进度改成时间线。'],
+  b:[`<div class="sl"><h6>三个方案</h6><div class="t">方案 A 成本低，但体验一般；方案 B 体验最好，但开发量大；方案 C 介于两者之间，风险较低，但需要额外的设计资源……</div></div>`,`<div class="sl"><h6>建议选 C：风险最低，成本可控</h6><div class="t" style="display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:4px 10px"><b></b><b>A</b><b>B</b><b style="color:#1F2328">C ✓</b><span>成本</span><span>低</span><span>高</span><span>中</span><span>体验</span><span>一般</span><span>好</span><span>较好</span><span>风险</span><span>中</span><span>高</span><span>低</span></div></div>`,'原来：三段话比方案。问题：差别要自己在脑子里排。改法：标题直接给建议，对比改成表。'],
+  c:[`<div class="sl"><h6>设计系统建设规划</h6><div class="t">1. 建立 Token 体系<br>2. 搭建组件库<br>3. 引入 AI 工作流<br>4. 完善规范文档<br>5. 建立追踪表和走查机制<br>6. ……</div></div>`,`<div class="sl"><h6>三件事，撑起一致和效率</h6><div style="background:#1F2328;color:#fff;border-radius:6px;font-size:10.5px;text-align:center;padding:4px">目标：一致和效率</div><div class="fl" style="justify-content:space-between"><span>Token</span><span>组件库</span><span>AI 工作流</span></div><div style="background:#E4E4E7;border-radius:6px;font-size:10.5px;text-align:center;padding:4px">地基：规范、追踪表、走查</div></div>`,'原来：一串并列的条目。问题：看不出哪些是目标、哪些是手段。改法：用房子图分出目标、要做的事和地基。']};
+ function dc(v){const c=C[v];document.getElementById('csBody').innerHTML=`<div>${c[0]}<div class="lab">原来</div></div><div>${c[1]}<div class="lab">改后</div></div>`;document.getElementById('csCap').textContent=c[2];document.querySelectorAll('#csSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+ document.getElementById('csSeg').onclick=e=>{const b=e.target.closest('button');if(b)dc(b.dataset.v)};dc('a');
 })();
 </script>
 </body>
