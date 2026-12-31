@@ -49,7 +49,22 @@ article td{color:var(--ink2)}
 .tlv .tb div{font-size:11.5px;color:var(--ink3);line-height:1.7}
 .tlv .tb.k{background:#1F2328}.tlv .tb.k b{color:#fff}.tlv .tb.k div{color:#C9CBD0}
 .tlv .ar{align-self:center;color:var(--ink4);font-size:11px;text-align:center;line-height:1.3}
-@media(max-width:760px){.tlv .flow{grid-template-columns:1fr}.tlv .ar{transform:rotate(90deg)}}</style>
+@media(max-width:760px){.tlv .flow{grid-template-columns:1fr}.tlv .ar{transform:rotate(90deg)}}
+.frg .pane{padding:16px 20px;font-size:13px}
+.frg .chat{display:flex;flex-direction:column;gap:8px;max-width:520px;margin:0 auto}
+.frg .msg{background:#F4F4F5;border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:12.5px;color:var(--ink2);line-height:1.7;align-self:flex-start;max-width:90%}
+.frg .msg.r{border-radius:14px 14px 4px 14px;align-self:flex-end;background:#EEF3FF}
+.frg .msg small{display:block;color:var(--ink4);font-size:10.5px}
+.frg table{width:100%;border-collapse:collapse;font-size:12.5px}
+.frg th,.frg td{text-align:left;padding:7px 9px;border-bottom:1px solid #F2F2F3;white-space:nowrap}
+.frg th{font-size:11.5px;color:var(--ink);font-weight:600;background:#FAFAFA}
+.frg .hl{color:#A8432F;font-weight:500}
+.frg .wide{overflow-x:auto}
+.frg .two{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;align-items:start}
+.frg .two h6{margin:0 0 6px;font-size:12px;color:var(--ink3);font-weight:600}
+.frg .lk{color:#2F6FE4}
+.frg .bad{background:#FBEFEC}
+@media(max-width:760px){.frg .two{grid-template-columns:1fr}}</style>
 </head>
 <body data-page="table-thinking">
 <main><div class="wrap">
@@ -61,6 +76,15 @@ article td{color:var(--ink2)}
  <article>
   <p>上一篇讲结构化思维：先找结构，再放细节。这篇讲第二种：表格化思维。</p>
   <p>表格化思维不是会用表格软件，而是一种解决问题的能力：把一件乱糟糟的事，列成一行一行、一列一列，列的过程就是在帮你想清楚。列出来以后，哪里漏了、哪里卡了，自己就露出来了。</p>
+  <p>很多事乱，不是因为事情本身难，是因为信息是碎的：事实、条件、待办、风险搅在一起，散在聊天记录、便签和脑子里。大脑一次处理不了这么多，于是越想越乱。看看同一段信息，碎着和列成表的区别：</p>
+ </article>
+ <div class="demo frg" id="fgDemo">
+  <div class="bar"><span class="seg" id="fgSeg"><button class="on" data-v="raw">碎片</button><button data-v="tbl">列成表</button></span></div>
+  <div class="pane" id="fgPane"></div>
+  <div class="cap" id="fgCap"></div>
+ </div>
+ <article>
+  <p>信息一个字都没多，只是被切开、对齐了：每辆车一行，每个问题一列。哪辆车卡着、谁明天要做什么、哪笔钱还没收，一眼就出来了。</p>
   <p>我这些年用过的表很多，出门清单、年度总账、需求表、排期表、走查表……这篇试着讲清楚：表格到底是什么，什么时候该做一张，以及从一张简单的表，怎么一步步长成能管住一整个业务的多维表格。</p>
 
   <h2>表格是什么</h2>
@@ -68,7 +92,7 @@ article td{color:var(--ink2)}
   <ul>
    <li><strong>行，是对象。</strong>一件事、一个东西、一个人。每一行都是同一类。</li>
    <li><strong>列，是问题。</strong>你关心这类东西的哪些方面：是什么、多少钱、谁负责、到哪了。</li>
-   <li><strong>格子，是答案。</strong>这个对象在这个问题上的回答。</li>
+   <li><strong>格子，是答案。</strong>这个对象在这个问题上的回答。一个格子只放一个事实，不要写成一段话。</li>
   </ul>
   <p>所以做一张表，真正要想的只有两件事：行是什么，列问什么。想清楚这两件，表就出来了；想不清楚，表格软件再强也没用。</p>
   <p>这也是为什么说表格是结构化思维的一个具体形状：列定得好，就是一次不重不漏的拆分。</p>
@@ -140,6 +164,34 @@ article td{color:var(--ink2)}
   <p>所以多维表格的核心，不是它有多少花样，而是<strong>想清楚一个业务是怎么串起来的</strong>：有哪几个环节，每个环节交给下一个环节什么，谁在哪一步负责。想清楚了，表只是把这条线画出来；没想清楚，功能用得再多也只是炫技。</p>
   <p>（这个例子的完整模板，见番外「4S 店售后的一笔账」。）</p>
 
+  <h2>多维表格不是更大的表，是拆开的表</h2>
+  <p>从复杂表格走到多维表格，最容易犯的错，是想用一张表装下所有事。比如想记每辆车每次来做了什么，就加「第 1 次保养」「第 2 次保养」「第 3 次保养」……车来十次，就多出几十列；车主换了电话，要在好几处改；想算这个月一共来了多少台次，公式越写越长。</p>
+  <p>换个想法就顺了：<strong>先分清哪些是「东西」，哪些是「发生的事」。</strong></p>
+ </article>
+ <div class="demo frg" id="enDemo">
+  <div class="bar"><span class="seg" id="enSeg"><button class="on" data-v="one">一张表装下所有</button><button data-v="two">拆成两张表</button></span></div>
+  <div class="pane" id="enPane"></div>
+  <div class="cap" id="enCap"></div>
+ </div>
+ <article>
+  <ul>
+   <li><strong>东西，各自一张表。</strong>车辆是一个东西，存车牌、车型、车主这些不常变的信息，一辆车只有一行。</li>
+   <li><strong>发生的事，一次一行。</strong>每次进店是一件事，记日期、做了什么、花了多少，来十次就是十行。</li>
+   <li><strong>用关联连起来。</strong>进店记录里选一下是哪辆车，车的信息就带过来了，不用重复填。</li>
+   <li><strong>数据只存一份，看法可以很多。</strong>同一份进店记录，可以按日期看、按技师看、按状态排成看板。</li>
+  </ul>
+  <p>一句话：公式解决的是计算问题，表怎么拆解决的是系统问题。表拆对了，很多复杂公式根本不用写。</p>
+
+  <h2>搭多维表之前，先问清楚业务</h2>
+  <p>所以搭多维表的第一步，不是打开软件，而是把业务问清楚：</p>
+  <ol class="steps">
+   <li>这件事里有哪些「东西」？（车、客户、配件）</li>
+   <li>会发生哪些「事」？每件事从哪来、到哪去？（进店、维修、结算）</li>
+   <li>每一步是谁在做？数据是在哪一步产生的？</li>
+   <li>谁要看什么？老板真正关心的是哪几个数？</li>
+  </ol>
+  <p>这几个问题答清楚了，表怎么拆、怎么连、看板放什么，基本就定了。业务越清楚，表越稳；业务没想清楚，表一定会乱，再多自动化和仪表盘也救不回来。这也是为什么我说，多维表格不是一种工具能力，而是一种思考问题的方式，一步步落到表上。</p>
+
   <h2>再往深一层：让 AI 来做表</h2>
   <p>说清楚要管什么，让 AI 先帮你设计行和列，甚至帮你把业务的环节拆出来；数据进了表，AI 帮你填、帮你查，再汇总成结论。</p>
   <p>到这一层，表格多了一个身份：它是人和 AI 之间的工作台。人在表里看全局，AI 在表里干活。做组件库的时候，一百多条需求就是这样管的：AI 读表里的需求，派单，做完把状态回填到表里（见「高效协同」）。</p>
@@ -183,6 +235,16 @@ article td{color:var(--ink2)}
   3:[`<div class="flow"><div class="tb"><b>进店登记表</b><div>车牌、车主、做什么<br>前台填</div></div><div class="ar">生成<br>→</div><div class="tb"><b>维修工单表</b><div>负责人、进度、配件<br>技师更新</div></div><div class="ar">完成后<br>→</div><div class="tb"><b>结算表</b><div>工时、配件费、收款<br>收银确认</div></div><div class="ar">汇总<br>→</div><div class="tb k"><b>每日看板</b><div>今天进店几台<br>还有几台没交<br>营业额多少</div></div></div>`,'③ 多维表格：三张表用关联串成一条业务线，看板自动汇总。解决「串不起来」。']};
  function draw(v){document.getElementById('lvPane').innerHTML=L[v][0];document.getElementById('lvCap').textContent=L[v][1];document.querySelectorAll('#lvSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
  document.getElementById('lvSeg').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};draw('1');
+})();
+(function(){
+ const F={raw:[`<div class="chat"><div class="msg"><small>技师小王 · 09:12</small>A·12345 保养做完了，车主说下午来取</div><div class="msg"><small>技师小李 · 09:40</small>B 那台刹车片要等配件，供应商说周三到</div><div class="msg r"><small>前台 · 10:05</small>C·24680 空调不制冷，谁有空看一下？</div><div class="msg"><small>技师小李 · 10:20</small>我明天上午看吧</div><div class="msg r"><small>前台 · 15:30</small>A 那台收了 680，B 的车主问能不能先付定金</div></div>`,'碎片：信息都在，但散在几条消息里。要回答「哪辆车卡着」，得从头翻一遍。'],
+  tbl:[`<table><tr><th>车牌</th><th>做什么</th><th>负责人</th><th>状态</th><th>卡在哪</th><th>收款</th></tr><tr><td>A·12345</td><td>常规保养</td><td>小王</td><td>完工，下午取车</td><td>—</td><td>680 已收</td></tr><tr><td>B·67890</td><td>换刹车片</td><td>小李</td><td class="hl">等配件</td><td class="hl">配件周三到</td><td>车主问定金</td></tr><tr><td>C·24680</td><td>空调不制冷</td><td>小李</td><td>未开始</td><td>明天上午看</td><td>—</td></tr></table>`,'列成表：每辆车一行，每个问题一列。卡着的那辆、没收的钱，自己就跳出来了。']};
+ function d1(v){document.getElementById('fgPane').innerHTML=F[v][0];document.getElementById('fgCap').textContent=F[v][1];document.querySelectorAll('#fgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+ document.getElementById('fgSeg').onclick=e=>{const b=e.target.closest('button');if(b)d1(b.dataset.v)};d1('raw');
+ const E={one:[`<div class="wide"><table><tr><th>车牌</th><th>车主电话</th><th class="bad">第 1 次</th><th class="bad">金额</th><th class="bad">第 2 次</th><th class="bad">金额</th><th class="bad">第 3 次</th><th class="bad">金额</th><th class="bad">……</th></tr><tr><td>A·12345</td><td>138****0001</td><td>3 月 保养</td><td>680</td><td>6 月 换胎</td><td>2,400</td><td>9 月 保养</td><td>680</td><td>……</td></tr><tr><td>B·67890</td><td>139****0002</td><td>5 月 刹车</td><td>1,200</td><td></td><td></td><td></td><td></td><td></td></tr></table></div>`,'一张表装下所有：来一次加两列，表越来越宽；想算「这个月来了多少台次」，要把每一列都数一遍。'],
+  two:[`<div class="two"><div><h6>车辆表（东西，一辆一行）</h6><table><tr><th>车牌</th><th>车型</th><th>车主电话</th></tr><tr><td>A·12345</td><td>轿车</td><td>138****0001</td></tr><tr><td>B·67890</td><td>SUV</td><td>139****0002</td></tr></table></div><div><h6>进店记录表（发生的事，一次一行）</h6><table><tr><th>日期</th><th>车辆</th><th>做什么</th><th>金额</th></tr><tr><td>3 月</td><td class="lk">A·12345</td><td>保养</td><td>680</td></tr><tr><td>5 月</td><td class="lk">B·67890</td><td>刹车</td><td>1,200</td></tr><tr><td>6 月</td><td class="lk">A·12345</td><td>换胎</td><td>2,400</td></tr><tr><td>9 月</td><td class="lk">A·12345</td><td>保养</td><td>680</td></tr></table></div></div>`,'拆成两张表：车的信息只存一份，进店来一次加一行，蓝色是关联到车辆表的字段。按月份一筛，台次和金额就出来了。']};
+ function d2(v){document.getElementById('enPane').innerHTML=E[v][0];document.getElementById('enCap').textContent=E[v][1];document.querySelectorAll('#enSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+ document.getElementById('enSeg').onclick=e=>{const b=e.target.closest('button');if(b)d2(b.dataset.v)};d2('one');
 })();
 </script>
 </body>

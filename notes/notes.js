@@ -69,12 +69,12 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
  if(poem){
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const d=document.createElement('div');d.className='dream';d.setAttribute('aria-hidden','true');
-  d.innerHTML='<div class="o b"><i></i></div><div class="o g"><i></i></div><div class="o t"><i></i></div>';document.body.prepend(d);
-  if(!RM){const os=[...d.querySelectorAll('.o')].map((el,n)=>({el,x:0,y:0,s:0,a:0,f:[.06,.045,.09][n]}));
+  d.innerHTML='<div class="o b"><i></i></div><div class="o g"><i></i></div><div class="o t"><i></i></div>';poem.querySelector('.ttl').prepend(d);
+  if(!RM){const os=[...d.querySelectorAll('.o')].map((el,n)=>({el,x:0,y:0,s:0,a:0,f:[.04,.03,0][n]}));
    let mx=innerWidth/2,my=innerHeight/2,px=mx,py=my,v=0,va=0,on=false;
    addEventListener('pointermove',e=>{const dx=e.clientX-px,dy=e.clientY-py;v=Math.min(1,v+Math.hypot(dx,dy)/400);va=Math.atan2(dy,dx);px=mx=e.clientX;py=my=e.clientY;on=true},{passive:true});
    const tick=()=>{v*=.94;os.forEach(o=>{const r=o.el.getBoundingClientRect(),cx=r.left+r.width/2-o.x,cy=r.top+r.height/2-o.y;
-     let tx=0,ty=0;if(on){const dx=mx-cx,dy=my-cy,dist=Math.hypot(dx,dy)||1,R=r.width*.6,push=Math.max(0,1-dist/R);tx=dx*o.f-dx/dist*push*90;ty=dy*o.f-dy/dist*push*90;o.s+=(push*.22+v*.18-o.s)*.08}else o.s*=.95;
+     let tx=0,ty=0;if(on){const dx=mx-cx,dy=my-cy,dist=Math.hypot(dx,dy)||1,R=r.width*.6,push=Math.max(0,1-dist/R);tx=dx*o.f-dx/dist*push*40;ty=dy*o.f-dy/dist*push*40;o.s+=(push*.12+v*.1-o.s)*.08}else o.s*=.95;
      o.x+=(tx-o.x)*.05;o.y+=(ty-o.y)*.05;o.a+=(va-o.a)*.1;const s=o.s,deg=o.a*180/Math.PI;
      o.el.style.transform=`translate(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px) rotate(${deg.toFixed(1)}deg) scale(${(1+s).toFixed(3)},${(1-s*.8).toFixed(3)}) rotate(${(-deg).toFixed(1)}deg)`});requestAnimationFrame(tick)};tick()}
   // 打字：一个字一个字出来
@@ -91,8 +91,8 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
     let el=o.el;while(el&&el.parentElement!==poem)el=el.parentElement;
     ps.forEach(p=>{if(p===el||p.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)p.classList.remove('tw-hide')});
     c++;o.n.nodeValue=o.t.slice(0,c);o.n.parentNode.insertBefore(caret,o.n.nextSibling);
-    let wait=48+Math.random()*40;const ch=o.t[c-1];if('，。：；？！'.includes(ch))wait+=220;
-    if(c>=o.t.length){i++;c=0;const nx=nodes[i];wait+=nx&&nx.el.previousElementSibling&&nx.el.previousElementSibling.classList.contains('sp')?520:240}
+    let wait=22+Math.random()*18;const ch=o.t[c-1];if('，。：；？！'.includes(ch))wait+=110;
+    if(c>=o.t.length){i++;c=0;const nx=nodes[i];wait+=nx&&nx.el.previousElementSibling&&nx.el.previousElementSibling.classList.contains('sp')?260:120}
     timer=setTimeout(step,wait)};
    timer=setTimeout(step,500)}
  }
