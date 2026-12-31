@@ -176,7 +176,11 @@ html:has(.poem),body:has(.poem){overflow-x:hidden}
 .poem .start{display:inline-flex;align-items:center;gap:6px;margin-top:44px;padding:10px 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:14.5px;transition:opacity .5s,transform .5s,background .2s}
 .poem .start:hover{background:#000}
 .poem .start .ti{transition:transform .2s}.poem .start:hover .ti{transform:translateX(3px)}
-.poem .start.wait{opacity:0;transform:translateY(8px);pointer-events:none}
+.poem .start-row{display:flex;align-items:center;gap:14px;margin-top:44px;transition:opacity .5s,transform .5s}
+.poem .start-row.wait{opacity:0;transform:translateY(8px);pointer-events:none}
+.poem .start-row .start{margin-top:0}
+.poem .replay{border:0;background:none;font:inherit;font-size:13px;color:var(--ink3);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.poem .replay:hover{color:var(--ink)}
 
 /* 首页背景：点阵 + 右上角流光。平时是淡灰点；右上角有一团慢慢流动的蓝绿光，光所在处的点也被染上颜色；鼠标经过时透出上蓝下绿的点 */
 .bgx{position:fixed;top:0;bottom:0;left:var(--side);right:0;z-index:-2;pointer-events:none;overflow:hidden}
