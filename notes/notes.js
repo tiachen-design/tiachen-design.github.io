@@ -74,7 +74,10 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
   d.innerHTML='<div class="o b1"><i></i></div><div class="o g1"><i></i></div><div class="o g2"><i></i></div><div class="o b2"><i></i></div>';
   // 背景：点阵 + 右上角流光
   const bgx=document.createElement('div');bgx.className='bgx';bgx.setAttribute('aria-hidden','true');bgx.innerHTML='<i class="glow"></i><i class="fd"><b></b></i><i class="cur"></i>';document.body.prepend(bgx);
-  addEventListener('pointermove',e=>{const r=bgx.getBoundingClientRect();bgx.style.setProperty('--mx',(e.clientX-r.left)+'px');bgx.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+  // 鼠标不动时，亮点自己慢慢游走；一动鼠标就跟着鼠标
+  let last=-1e9,ax=0,ay=0;const setXY=(x,y)=>{bgx.style.setProperty('--mx',x.toFixed(0)+'px');bgx.style.setProperty('--my',y.toFixed(0)+'px')};
+  addEventListener('pointermove',e=>{const r=bgx.getBoundingClientRect();ax=e.clientX-r.left;ay=e.clientY-r.top;setXY(ax,ay);last=performance.now()},{passive:true});
+  if(!RM){const t0=performance.now();const wander=t=>{if(t-last>2500){const r=bgx.getBoundingClientRect(),k=(t-t0)/1000;const tx=r.width*(.62+.26*Math.sin(k*.13)),ty=r.height*(.32+.22*Math.sin(k*.17+1.3));ax+=(tx-ax)*.02;ay+=(ty-ay)*.02;setXY(ax,ay)}requestAnimationFrame(wander)};requestAnimationFrame(wander)}
   if(false){const os=[...d.querySelectorAll('.o')].map((el,n)=>({el,x:0,y:0,s:0,a:0,f:[.03,.02,.025,.02][n]}));
    let mx=innerWidth/2,my=innerHeight/2,px=mx,py=my,v=0,va=0,on=false;
    addEventListener('pointermove',e=>{const dx=e.clientX-px,dy=e.clientY-py;v=Math.min(1,v+Math.hypot(dx,dy)/400);va=Math.atan2(dy,dx);px=mx=e.clientX;py=my=e.clientY;on=true},{passive:true});
