@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>高效协同：一个人，一支队伍 · Tia 的笔记</title>
 <meta name="description" content="分工、一张表、一条流程、一个拍板的人">
-<link rel="stylesheet" href="notes.css?v=12311714">
+<link rel="stylesheet" href="notes.css?v=12311724">
 <style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
 article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
 article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -124,7 +124,84 @@ article td{color:var(--ink2)}
 .walk .nav{display:flex;justify-content:center;gap:10px;margin-top:12px}
 .walk .nav button{border:0;font:inherit;font-size:12.5px;background:#F2F2F3;border-radius:999px;padding:5px 14px;cursor:pointer;color:var(--ink2)}
 .walk .nav button:hover{background:#E8E9EC}
-@media(max-width:760px){.walk .stage{grid-template-columns:1fr}}</style>
+@media(max-width:760px){.walk .stage{grid-template-columns:1fr}}
+/* 角色图：左边地图，右边说明 */
+.org{grid-template-columns:1.55fr 1fr!important}
+.org .cols{grid-template-columns:repeat(2,1fr)!important}
+.org .pn{border-top:0!important;border-left:1px solid #F0F1F3;min-height:0!important;padding:22px 22px!important;justify-content:flex-start}
+.org .pn .hd b{font-size:17px}
+.org .pn dl{grid-template-columns:56px 1fr;gap:10px 12px}
+.org .pn .tip{margin-top:auto;font-size:12px;color:var(--ink4);line-height:1.6;border-top:1px dashed #E6E8EB;padding-top:10px}
+@media(max-width:860px){.org{grid-template-columns:1fr!important}.org .pn{border-left:0;border-top:1px solid #F0F1F3}}
+/* 仿真多维表格 */
+.base{display:grid;grid-template-columns:168px 1fr;min-height:420px;font-size:12.5px;background:#fff}
+.base .sb{border-right:1px solid #EEF0F3;padding:10px 8px;background:#FBFBFC}
+.base .sb button{display:flex;align-items:center;gap:7px;width:100%;border:0;background:none;font:inherit;font-size:12.5px;color:var(--ink2);padding:7px 8px;border-radius:7px;cursor:pointer;text-align:left}
+.base .sb button.on{background:#EAF0FD;color:#2F5FCC}
+.base .sb button .ti{font-size:15px;color:var(--ink3)}.base .sb button.on .ti{color:#2F5FCC}
+.base .sb hr{border:0;border-top:1px solid #EEF0F3;margin:8px 4px}
+.base .mn{min-width:0;display:flex;flex-direction:column}
+.base .tabs{display:flex;gap:2px;padding:8px 10px 0;border-bottom:1px solid #EEF0F3}
+.base .tabs button{border:0;background:none;font:inherit;font-size:12.5px;color:var(--ink3);padding:7px 12px;border-radius:8px 8px 0 0;cursor:pointer;display:flex;gap:5px;align-items:center}
+.base .tabs button.on{background:#F4F6FB;color:var(--ink);font-weight:600}
+.base .tool{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid #EEF0F3}
+.base .tool span{font-size:11.5px;color:var(--ink3);padding:3px 8px;border-radius:6px;background:#F4F5F7}
+.base .tool span.hl{background:#EAF0FD;color:#2F5FCC}
+.base .tool span.add{background:none;color:#2F5FCC}
+.base .gr{overflow:auto;max-height:360px}
+.base table{width:100%;border-collapse:collapse;white-space:nowrap}
+.base th{position:sticky;top:0;background:#FAFBFC;font-size:11.5px;color:var(--ink3);font-weight:500;text-align:left;padding:7px 9px;border-bottom:1px solid #EEF0F3}
+.base td{padding:6px 9px;border-bottom:1px solid #F3F4F6;color:var(--ink2);max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.base tr.gh td{background:#F7F8FA;font-size:12px;color:var(--ink);cursor:pointer;font-weight:500}
+.base tr.gh td small{color:var(--ink4);font-weight:400;margin-left:8px}
+.base tr.gh td i{font-style:normal;display:inline-block;width:14px;color:var(--ink4)}
+.base td.fx{background:#F2F7FF;color:#2F5FCC}
+.base .pill{display:inline-block;font-size:11px;border-radius:6px;padding:1px 7px;background:#F1F2F4;color:var(--ink2)}
+.base .pill.d{background:#E3F1E6;color:#2D6B3A}.base .pill.b{background:#EAF0FD;color:#2F5FCC}.base .pill.w{background:#FFF1DE;color:#9A5B12}.base .pill.n{background:#F1F2F4;color:var(--ink4)}
+.base .who{display:inline-flex;align-items:center;gap:5px}.base .who b{width:18px;height:18px;border-radius:50%;background:#DCE5F7;color:#2F5FCC;font-size:10px;display:grid;place-items:center;font-weight:600}
+.base .new td{animation:newrow 1.6s ease}
+@keyframes newrow{0%{background:#DCE8FF}100%{background:transparent}}
+.base .frm{padding:18px 22px;display:grid;gap:12px;max-width:440px}
+.base .frm h5{margin:0;font-size:15px}
+.base .frm label{display:grid;gap:5px;font-size:12px;color:var(--ink3)}
+.base .frm input,.base .frm select,.base .frm textarea{font:inherit;font-size:13px;border:1px solid #E1E4E8;border-radius:8px;padding:7px 10px;color:var(--ink)}
+.base .frm textarea{min-height:56px;resize:vertical}
+.base .frm button{justify-self:start;border:0;background:#2F6FE4;color:#fff;font:inherit;font-size:13px;border-radius:8px;padding:7px 16px;cursor:pointer}
+.base .dash{padding:16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.base .dash h6{margin:0 0 8px;font-size:12.5px;color:var(--ink)}
+.base .dash .br{display:grid;grid-template-columns:118px 1fr 26px;gap:8px;align-items:center;margin:6px 0;font-size:12px;color:var(--ink2)}
+.base .dash .br i{height:9px;border-radius:999px;background:linear-gradient(90deg,#7FA5F3,#2F6FE4)}
+.base .dash .br b{font-weight:500;color:var(--ink3);text-align:right}
+@media(max-width:760px){.base{grid-template-columns:1fr}.base .sb{display:flex;flex-wrap:wrap;border-right:0;border-bottom:1px solid #EEF0F3}.base .sb button{width:auto}.base .sb hr{display:none}.base .dash{grid-template-columns:1fr}}
+/* 流程：AI 和我区分更清楚 */
+.walk .nd{position:relative}
+.walk .nd:not(.me)::after{content:"AI";position:absolute;top:-7px;right:-5px;font-size:9px;line-height:1;padding:2px 4px;border-radius:4px;background:#EAF0FD;color:#2F5FCC;font-weight:600}
+.walk .nd.lk::after{content:"人";background:#F1F2F4;color:var(--ink3)}
+.walk .msg.me{flex-direction:row-reverse;text-align:right}
+.walk .msg.me>div{background:#1F2328;color:#fff;border-radius:12px;padding:7px 11px}
+.walk .msg.me b{color:#AEB3BB}
+.walk .msg:not(.me)>div{background:#F4F5F7;border-radius:12px;padding:7px 11px}
+.walk .box{box-shadow:0 0 0 1px #E3E6EA inset}
+.walk .box h6{color:var(--ink3)}
+.lgd{display:flex;justify-content:center;gap:14px;font-size:11.5px;color:var(--ink3);margin-top:8px;background:none!important;box-shadow:none!important}
+.lgd span{display:inline-flex;align-items:center;gap:5px}
+.lgd i{display:inline-block;font-style:normal;font-size:9px;padding:2px 4px;border-radius:4px;background:#EAF0FD;color:#2F5FCC;font-weight:600}
+.lgd i.k{background:#1F2328;color:#fff}
+/* 后半段：卡片 */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 8px}
+.cards3>div{background:#F7F8FA;border-radius:14px;padding:16px 16px 14px}
+.cards3 b{display:block;font-size:15px;color:var(--ink);margin-bottom:6px}
+.cards3 p{margin:0;font-size:13px;line-height:1.7;color:var(--ink2)}
+.cards3 .ti{font-size:20px;color:var(--ink);display:block;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 8px}
+.stats>div{border-radius:14px;box-shadow:0 0 0 1px #E8EAEE inset;padding:14px 16px}
+.stats b{display:block;font-size:22px;color:var(--ink);letter-spacing:-.01em}
+.stats span{font-size:12.5px;color:var(--ink3)}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}
+.kit>div{background:#F7F8FA;border-radius:14px;padding:16px}
+.kit h5{margin:0 0 8px;font-size:14px}
+.kit ul{margin:0;padding-left:18px;font-size:13px;line-height:1.85;color:var(--ink2)}
+@media(max-width:700px){.cards3,.stats,.kit{grid-template-columns:1fr}}</style>
 </head>
 <body data-page="agent-team">
 <main><div class="wrap">
@@ -164,17 +241,20 @@ article td{color:var(--ink2)}
 
   <h2>协同的中枢：一张多维表格</h2>
   <p>业务一多，需求就多，组件的问题也从四面八方来：Lark 上有人顺手提一堆，开会时有人说一嘴。让每个人去填表单，成本也比较高。</p>
-  <p>所以我把收集交给 AI：遇到任何问题，直接交给录单台，它查重、合并、补全信息，录进一张多维表格。表本身也是我和 AI 一起搭的。同一份数据，可以按不同的维度筛（数据是示意）：</p>
+  <p>所以我把收集交给 AI：遇到任何问题，直接交给录单台，它查重、合并、补全信息，录进一张多维表格。表本身也是我和 AI 一起搭的。</p>
+  <p>下面是这张表的通用版，结构和我在用的一样，数据换成了示意。左边切数据表，上面切视图；可以在「问题收集」里提一条需求试试，它会出现在进度看板的「待评估」里：</p>
  </article>
- <div class="demo trk" id="trkDemo">
-  <div class="bar"><span class="seg" id="trkSeg"><button class="on" data-v="t">需求清单</button><button data-v="c">按组件类别</button><button data-v="k">按组件</button><button data-v="s">按阶段</button></span></div>
-  <div class="pane" id="trkPane"></div>
-  <div class="cap" id="trkCap"></div>
- </div>
+ <div class="demo" id="baseDemo"><div class="base">
+  <div class="sb" id="bsSb"></div>
+  <div class="mn"><div class="tabs" id="bsTabs"></div><div class="tool" id="bsTool"></div><div id="bsBody"></div></div>
+ </div><div class="cap" id="bsCap"></div></div>
  <article>
+  <p>这张表能用起来，靠的是几处设计：</p>
   <ul>
-   <li><strong>需求、设计、代码三个状态分开记</strong>，阶段由三个状态自动算出来：缺设计稿、缺代码、待发版。</li>
-   <li><strong>按组件类别看</strong>，知道哪一类最欠账，就先派那一组；<strong>按组件看</strong>，同一个组件的问题攒在一起，一次改完；<strong>按阶段看</strong>，知道瓶颈卡在哪一步。</li>
+   <li><strong>需求、Figma、代码三个状态分开记，阶段用公式自动算。</strong>「缺 Figma」「缺代码」「缺 Figma + 代码」「待发版」，不用人判断。进度看板按阶段分组，一眼看出卡在哪一步。</li>
+   <li><strong>组件看板按组件大类分组。</strong>每组显示有几条问题、涉及几个组件，哪一类问题最多、哪个组件最严重，就先派哪一组。</li>
+   <li><strong>选项放进配置表。</strong>组件清单、状态取值单独维护，录单台只能从里面选，名字不会写乱。</li>
+   <li><strong>收集用表单。</strong>别人愿意填就填表单；不愿意填，就告诉我，我转给录单台。</li>
   </ul>
 
   <h2>跟一张单子走一遍</h2>
@@ -187,48 +267,42 @@ article td{color:var(--ink2)}
    <div class="stage"><div class="box"><h6>对话</h6><div id="wkChat"></div></div><div class="box"><h6>追踪表里的这一行</h6><div class="row" id="wkRow"></div><div id="wkCk"></div></div></div>
    <div class="nav"><button type="button" id="wkPrev">← 上一步</button><button type="button" id="wkNext">下一步 →</button></div>
   </div>
-  <div class="cap">黑色那一步是我；总控是我直接对话的那一条，其余都是 AI 角色。</div>
+  <div class="lgd"><span><i class="k">我</i>我来做</span><span><i>AI</i>AI 角色在做</span></div>
+  <div class="cap">九步里只有「拍板」是我；总控是我直接对话的那一条。</div>
  </div>
  <article>
   <h2>组件组照着做的那份规矩：搭组件 Skill</h2>
-  <p>上面「出方案」和「双端开发」两步，组件组不是凭感觉做的，每次动手前都要读一份搭组件的 Skill。里面最核心的几条：</p>
-  <ul>
-   <li><strong>两条铁律：</strong>应接尽接、应用尽用，组件里每一个颜色、字号、间距都绑 Token，图标用图标库里的；已经拍过板的规则不重新发明。</li>
-   <li><strong>动手前四个调研：</strong>同一类组件的同一个部位是怎么做的；这件事是不是已经定过；代码那边现在长什么样；改动会不会冲掉业务稿里已有的设置。</li>
-   <li><strong>命名跟代码对齐：</strong>属性名和代码里的属性一字不差，取值写成「代码值（说明）」，比如 l（48px）。</li>
-   <li><strong>什么算做完：</strong>变体、使用规范、拿来就用三块齐全；只改了 Figma 没改代码，不算做完，表里不准标「已完成」。</li>
-   <li><strong>不确定就停：</strong>Token 选哪个、要不要复用、图标用哪个，拿不准就问，不挑一个差不多的悄悄往下做。</li>
-  </ul>
-  <p>Skill 里还记着一条条「真实教训」：哪次因为没扫同类组件返工了，哪次把别人特意删掉的开关当成了缺陷补回去。每踩一次坑，就补一条进去，下次谁都不用再踩（Skill 怎么写，见「建立标准：把规矩写成 Skill」）。</p>
+  <p>「出方案」和「双端开发」两步，组件组每次动手前都要读搭组件的 Skill。它像一份岗位手册，按做事的顺序写：</p>
+  <table>
+   <tr><th>章节</th><th>写什么</th></tr>
+   <tr><td>动手之前</td><td>四个调研：同类组件怎么做的、是否已经拍过板、代码现在什么样、会不会冲掉业务稿的设置</td></tr>
+   <tr><td>命名</td><td>属性名和代码一字不差；取值写成「代码值（说明）」</td></tr>
+   <tr><td>搭建步骤</td><td>先搭一个最小变体确认，再一次扩一个维度；最后补使用规范和拿来就用</td></tr>
+   <tr><td>做完的标准</td><td>三块齐全、所有值绑 Token、代码同步；缺一样，表里不准标「已完成」</td></tr>
+   <tr><td>不确定就停</td><td>Token、复用、图标拿不准就问，不挑一个差不多的往下做</td></tr>
+   <tr><td>真实教训</td><td>每踩一次坑记一条，下次谁都不用再踩</td></tr>
+  </table>
+  <p class="tbd">待补：通用版搭组件 Skill 的原文节选。</p>
 
-  <h2>我只做一件事：拍板</h2>
-  <p>出方案、建 Figma、写代码、改文档，都是 AI 在做。我只在方案出来以后决定用不用，看两件事：</p>
-  <ul>
-   <li><strong>符不符合真实的操作：</strong>用户真的会这么用吗？放进业务页面里顺不顺？</li>
-   <li><strong>逻辑合不合理：</strong>用结构化思维过一遍，维度有没有重叠、有没有漏，和已有规则冲不冲突；再和过去踩过的坑比一比。</li>
-  </ul>
-  <p>每天打开表，只看两样：在等我拍板的，在等我验收的。</p>
-
-  <h2>让队伍不走样：规矩进 Skill，记忆进仓库</h2>
-  <p>AI 难缠的不是大错，而是同一个小错反复犯：属性名一会儿 type、一会儿 variant、一会儿写成中文；不调公共图标，自己画一个；颜色不接 Token，直接写色值。</p>
-  <ul>
-   <li><strong>规矩写进 Skill：</strong>命名维度、图标来源、哪些必须接公共 Token、哪些可以商量，所有角色读同一份（见「建立标准」）。</li>
-   <li><strong>记忆放进代码仓库：</strong>对话长了就换。Skill、规则、踩过的坑、进度都在仓库里，换人、换对话都能接上。</li>
-  </ul>
+  <h2>让队伍稳定运转的三件事</h2>
+  <div class="cards3">
+   <div><i class="ti ti-gavel" aria-hidden="true"></i><b>人只拍板</b><p>方案出来后我决定用不用：符不符合真实操作，逻辑合不合理。每天只看两样：等我拍板的，等我验收的。</p></div>
+   <div><i class="ti ti-wand" aria-hidden="true"></i><b>规矩进 Skill</b><p>同一个小错反复犯，比如属性名乱叫、不调公共图标、不接 Token。在对话里提醒没用，写进 Skill 才管用。</p></div>
+   <div><i class="ti ti-git-branch" aria-hidden="true"></i><b>记忆进仓库</b><p>对话长了就换。Skill、规则、踩过的坑、进度都存在代码仓库，换人、换对话都能接上。</p></div>
+  </div>
 
   <h2>效果</h2>
-  <p>两个月左右，公共基建和一部分业务需求一起做完；上一个阶段，三个人只做 APP 一端，用了小半年。现在产品和其他角色，也能借着组件库和 Skill 直接出符合规范的页面和 Demo。</p>
+  <div class="stats">
+   <div><b>两个月左右</b><span>公共基建加一部分业务需求</span></div>
+   <div><b>一个人</b><span>对比上一个阶段：三个人，只做 APP，小半年</span></div>
+   <div><b>全角色可用</b><span>产品和其他角色也能直接出符合规范的页面和 Demo</span></div>
+  </div>
 
   <h2>如果你也想试试</h2>
-  <p>不用一上来就开十几条对话。先从三条开始：一个总控、一个录单台、一个负责你最常改的那类组件的组，再加一张表。跑顺了，再按类别慢慢加人。</p>
-  <p>我正在把这套东西整理成一份拿走就能用的工作包，打算开源出来：</p>
-  <ul>
-   <li>每个角色的开场说明：它管什么、收什么、交什么、不做什么</li>
-   <li>派单和报单的模板</li>
-   <li>追踪表的模板：列、状态、看板都配好</li>
-   <li>一份去掉公司信息的搭组件 Skill 模板</li>
-  </ul>
-  <p class="tbd">整理好会放在附录的工作包里。</p>
+  <div class="kit">
+   <div><h5>从小处起步</h5><ul><li>先开三条对话：总控、录单台、一个你最常改的组件组</li><li>配一张表：三个状态分开记，阶段自动算</li><li>跑顺了，再按组件类别慢慢加角色</li></ul></div>
+   <div><h5>工作包（整理中，会开源）</h5><ul><li>每个角色的开场说明</li><li>派单和报单的模板</li><li>追踪表模板：字段、状态、看板都配好</li><li>通用版搭组件 Skill</li></ul></div>
+  </div>
 </article>
  <article class="stv">
   <p>两个月左右，一边接业务需求，一边把一整套组件库搭起来：Figma 组件、组件代码、Storybook 文档、发版流程。按以前的做法，这是一个小团队小半年的活。这次是我一个人，带着一支 AI 队伍。</p>
@@ -339,7 +413,7 @@ article td{color:var(--ink2)}
  </article>
  <div class="pager"></div>
 </div></main>
-<script src="notes.js?v=12311714"></script>
+<script src="notes.js?v=12311724"></script>
 <script>
 
 (function(){
@@ -354,19 +428,9 @@ const BOSS=['总控','steering-wheel','全局项管：跨组件的规则、派�
  document.getElementById('orgBoss').innerHTML=btn('boss',BOSS,'#16181D');
  document.getElementById('orgCols').innerHTML=G.map((g,gi)=>`<div class="col"><h6><span>${g.n}</span><span>${g.l.length}</span></h6>${g.l.map((l,li)=>btn(gi+'-'+li,l,g.c)).join('')}</div>`).join('');
  function show(id){let l,c;if(id==='boss'){l=BOSS;c='#16181D'}else{const[a,b]=id.split('-').map(Number);l=G[a].l[b];c=G[a].c}
-  document.getElementById('orgPn').innerHTML=`<div class="hd">${av(c,l[1])}<b>${l[0]}</b></div><dl><dt>管什么</dt><dd>${l[2]}</dd><dt>收什么</dt><dd>${l[3]}</dd><dt>交什么</dt><dd>${l[4]}</dd><dt>不做</dt><dd class="no">${l[5]}</dd></dl>`;
+  document.getElementById('orgPn').innerHTML=`<div class="hd">${av(c,l[1])}<b>${l[0]}</b></div><dl><dt>管什么</dt><dd>${l[2]}</dd><dt>收什么</dt><dd>${l[3]}</dd><dt>交什么</dt><dd>${l[4]}</dd><dt>不做</dt><dd class="no">${l[5]}</dd></dl><div class="tip">${id==='boss'?'总控是我直接对话的那一条：我在这里提需求、拍板。':'点左边其他角色，看它们各管什么。'}</div>`;
   document.querySelectorAll('#orgDemo .lane').forEach(b=>b.classList.toggle('on',b.dataset.id===id))}
  document.getElementById('orgDemo').onclick=e=>{const b=e.target.closest('.lane');if(b)show(b.dataset.id)};show('boss');
- // 追踪表（示意数据）
- const R=[['101','数据录入','选择器','支持搜索','新增','P1','已采纳','进行中','未开始','缺代码'],['102','数据展示','表格','固定第一列','优化','P0','已采纳','已完成','进行中','缺代码'],['103','通用','按钮','加载状态与禁用区分','优化','P1','已采纳','已完成','已完成','待发版'],['104','反馈','抽屉','底部按钮区规范','优化','P2','待评估','—','—','待评估'],['105','导航','步骤条','长文案截断','优化','P1','已采纳','未开始','未开始','缺设计稿'],['106','设计规范','内容规范','空状态文案统一','新增','P1','已采纳','进行中','无需开发','缺设计稿']];
- const S={'已完成':'d','进行中':'b','待评估':'w','缺代码':'w','缺设计稿':'w','待发版':'b'};
- const st=v=>`<span class="st ${S[v]||''}">${v}</span>`;
- const BS=[['待评估',22],['未开始',14],['缺设计稿',11],['缺代码',8],['待发版',4]],BC=[['导航',16],['数据录入',15],['数据展示',9],['反馈',6],['通用',5],['设计规范',7]],BK=[['表格',9],['选择器',7],['步骤条',6],['输入框',5],['抽屉',4],['按钮',3]];
- const bars=a=>{const mx=Math.max(...a.map(x=>x[1]));return `<div class="brs">${a.map(x=>`<div class="br"><span>${x[0]}</span><i style="width:${x[1]/mx*100}%"></i><b>${x[1]}</b></div>`).join('')}</div>`};
- const V={t:[`<table><tr><th>编号</th><th>类别</th><th>组件</th><th>问题</th><th>类型</th><th>优先级</th><th>需求</th><th>设计</th><th>代码</th><th>阶段</th></tr>${R.map(r=>`<tr>${r.slice(0,6).map(x=>`<td>${x}</td>`).join('')}<td>${st(r[6])}</td><td>${st(r[7])}</td><td>${st(r[8])}</td><td>${st(r[9])}</td></tr>`).join('')}</table>`,'需求清单：一条需求一行，需求、设计、代码三个状态分开记，阶段自动算出来。'],
-  s:[bars(BS),'按阶段：各阶段堆了多少。哪一步堆得多，瓶颈就在哪。'],c:[bars(BC),'按组件类别：哪一类最欠账，就先派哪一组。'],k:[bars(BK),'按组件：同一个组件的问题攒在一起，一次改完。']};
- function dt(v){document.getElementById('trkPane').innerHTML=V[v][0];document.getElementById('trkCap').textContent=V[v][1];document.querySelectorAll('#trkSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
- document.getElementById('trkSeg').onclick=e=>{const b=e.target.closest('button');if(b)dt(b.dataset.v)};dt('t');
  // 版本切换（测试站）
  if(/\/staging\/|localhost|127\.0\.0\.1/.test(location.href))document.body.classList.add('vp-show');
  const vp=document.querySelector('.verpick');document.body.appendChild(vp);vp.onclick=e=>{const b=e.target.closest('button');if(!b)return;document.body.classList.toggle('ver-st',b.dataset.ver==='st');document.querySelectorAll('.verpick button').forEach(x=>x.classList.toggle('on',x===b));scrollTo(0,0)};
@@ -388,9 +452,9 @@ const BOSS=['总控','steering-wheel','全局项管：跨组件的规则、派�
  const cls=v=>({'已完成':'d','进行中':'b','待评估':'w','缺代码':'w','缺设计稿':'w','待发版':'b'}[v]||'');
  let cur=0,prev=null;
  const strip=document.getElementById('wkStrip');
- strip.innerHTML=N.map((n,i)=>`${i?'<span class="ar">→</span>':''}<button type="button" class="nd${i===4?' me':''}" data-i="${i}">${i+1} ${n[0]}<small>${n[1]}</small></button>`).join('');
+ strip.innerHTML=N.map((n,i)=>`${i?'<span class="ar">→</span>':''}<button type="button" class="nd${i===4?' me':''}${i===0?' lk':''}" data-i="${i}">${i+1} ${n[0]}<small>${n[1]}</small></button>`).join('');
  function show(i){cur=i;const s=S[i];
-  document.getElementById('wkChat').innerHTML=s.c.map(m=>`<div class="msg"><span class="av ${A[m[0]][1]}"><i class="ti ti-${A[m[0]][0]}"></i></span><div><b>${NM[m[0]]}</b>${m[1]}</div></div>`).join('');
+  document.getElementById('wkChat').innerHTML=s.c.map(m=>`<div class="msg${m[0]==='me'?' me':''}"><span class="av ${A[m[0]][1]}"><i class="ti ti-${A[m[0]][0]}"></i></span><div><b>${NM[m[0]]}</b>${m[1]}</div></div>`).join('');
   const L=['需求','设计','代码','阶段'];
   document.getElementById('wkRow').innerHTML=`<span>组件</span><span>选择器 · 支持搜索</span><span>优先级</span><span>P1</span>`+L.map((l,j)=>`<span>${l}</span><span><span class="st ${cls(s.r[j])}${prev&&prev[j]!==s.r[j]?' flash':''}">${s.r[j]}</span></span>`).join('');
   document.getElementById('wkCk').innerHTML=s.k?`<ul class="ck"><b>搭组件 Skill · ${s.k[0]}</b>${s.k[1].map(x=>`<li><i>✓</i>${x}</li>`).join('')}</ul>`:'';
@@ -400,6 +464,56 @@ const BOSS=['总控','steering-wheel','全局项管：跨组件的规则、派�
  document.getElementById('wkPrev').onclick=()=>show(Math.max(0,cur-1));
  document.getElementById('wkNext').onclick=()=>show(cur>=8?0:cur+1);
  show(0);
+})();
+(function(){
+ const PPL=['设计 A','开发 B','产品 C','设计 D','我'];
+ let R=[
+  [101,'数据录入','选择器','选项多时找不到，需支持搜索','新增',0,'已采纳','进行中','未开始','11/02'],
+  [102,'数据展示','表格','列多时首列需要固定','优化',1,'已采纳','已完成','进行中','11/03'],
+  [103,'通用','按钮','加载状态和禁用状态长得一样','优化',4,'已采纳','已完成','已完成','11/05'],
+  [104,'反馈','抽屉','底部按钮区只有一种排法，需细分','优化',3,'待评估','未开始','未开始','11/08'],
+  [105,'导航','步骤条','长文案被截断，需说明截断规则','优化',2,'已采纳','未开始','无需开发','11/10'],
+  [106,'反馈','弹窗','补充最大、最小高度和内容滚动规则','优化',0,'已采纳','进行中','进行中','11/12'],
+  [107,'数据展示','空状态','各场景空状态缺插图和文案','新增',4,'已采纳','未开始','未开始','11/15'],
+  [108,'数据录入','输入框','数字输入缺「未填」状态','优化',1,'已采纳','未开始','已完成','11/16'],
+  [109,'导航','分页','缺每页条数选择','新增',2,'已采纳','已完成','已完成','11/18'],
+  [110,'反馈','轻提示','图标位置跑到标题左边','优化',3,'已采纳','进行中','已完成','11/20'],
+  [111,'设计规范','内容规范','加载、报错、成功反馈的文案没统一','优化',4,'待评估','未开始','无需开发','11/22'],
+  [112,'数据展示','表格','默认行数太少，需调整','优化',1,'已采纳','未开始','无需开发','11/25']];
+ const done=v=>v==='已完成'||v==='无需开发';
+ const stage=r=>r[6]==='待评估'?'0 待评估':!done(r[7])&&!done(r[8])?'1 进行中 · 缺 Figma + 代码':!done(r[7])?'1 进行中 · 缺 Figma':!done(r[8])?'1 进行中 · 缺代码':'2 待发版';
+ const pc=v=>({'已完成':'d','进行中':'b','待评估':'w','未开始':'n','无需开发':'n','已采纳':''}[v]||'');
+ const pill=v=>`<span class="pill ${pc(v)}">${v}</span>`;
+ const who=i=>`<span class="who"><b>${PPL[i].slice(-1)}</b>${PPL[i]}</span>`;
+ let tbl='req',view='prog',fresh=null;const closed={};
+ const SB=[['req','table','组件迭代需求清单'],['dash','chart-bar','仪表盘'],['hr'],['comp','list-details','组件清单（配置表）'],['state','list-check','状态取值（配置表）']];
+ const TABS=[['prog','layout-kanban','进度看板'],['comp','layout-grid','组件看板'],['form','forms','问题收集']];
+ const $=id=>document.getElementById(id);
+ function grouped(key,cols,row,head){const g={};R.forEach(r=>{const k=key(r);(g[k]=g[k]||[]).push(r)});
+  return `<div class="gr"><table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${Object.keys(g).sort().map(k=>`<tr class="gh" data-g="${k}"><td colspan="${cols.length}"><i>${closed[view+k]?'▸':'▾'}</i>${k}<small>${head(g[k])}</small></td></tr>`+(closed[view+k]?'':g[k].map(r=>`<tr class="${r[0]===fresh?'new':''}">${row(r)}</tr>`).join(''))).join('')}</table></div>`}
+ function draw(){
+  $('bsSb').innerHTML=SB.map(s=>s[0]==='hr'?'<hr>':`<button type="button" data-t="${s[0]}" class="${tbl===s[0]?'on':''}"><i class="ti ti-${s[1]}"></i>${s[2]}</button>`).join('');
+  $('bsTabs').innerHTML=tbl==='req'?TABS.map(t=>`<button type="button" data-v="${t[0]}" class="${view===t[0]?'on':''}"><i class="ti ti-${t[1]}"></i>${t[2]}</button>`).join(''):`<button class="on">${SB.find(s=>s[0]===tbl)[2]}</button>`;
+  let tool='',body='',cap='';
+  if(tbl==='req'&&view==='prog'){tool='<span class="add">＋ 添加记录</span><span>字段配置</span><span class="hl">筛选：未完成</span><span class="hl">分组：阶段</span><span>排序：提出日期</span><span>填色</span>';
+   body=grouped(stage,['流水号','组件名','问题描述','提出人','需求状态','Figma 状态','代码状态','阶段 ƒ','提出日期'],r=>`<td>${r[0]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${who(r[5])}</td><td>${pill(r[6])}</td><td>${pill(r[7])}</td><td>${pill(r[8])}</td><td class="fx">${stage(r)}</td><td>${r[9]}</td>`,g=>g.length+' 条记录');
+   cap='进度看板：按「阶段」分组。阶段是公式，由三个状态自动算出来；点分组标题可以收起。'}
+  else if(tbl==='req'&&view==='comp'){tool='<span class="add">＋ 添加记录</span><span>字段配置</span><span class="hl">分组：组件大类</span><span>排序：组件名</span>';
+   body=grouped(r=>r[1],['流水号','组件大类','组件名','问题描述','类型'],r=>`<td>${r[0]}</td><td><span class="pill">${r[1]}</span></td><td><span class="pill">${r[2]}</span></td><td>${r[3]}</td><td>${pill(r[4])}</td>`,g=>g.length+' 条记录 · 涉及 '+new Set(g.map(r=>r[2])).size+' 个组件');
+   cap='组件看板：按「组件大类」分组。哪一类问题多、涉及几个组件，一眼看出来，就先派那一组。'}
+  else if(tbl==='req'&&view==='form'){tool='<span>表单视图</span><span>分享链接</span>';
+   body=`<form class="frm" id="bsForm"><h5>组件问题收集</h5><label>组件<select name="c">${[...new Set(R.map(r=>r[1]+' / '+r[2]))].sort().map(x=>`<option>${x}</option>`).join('')}</select></label><label>问题描述<textarea name="d" required placeholder="例如：下拉选项太多，找不到想要的"></textarea></label><label>类型<select name="t"><option>优化</option><option>新增</option></select></label><button type="submit">提交</button></form>`;
+   cap='问题收集：填完提交，这条会以「待评估」出现在进度看板里。'}
+  else if(tbl==='dash'){const cnt=f=>{const m={};R.forEach(r=>{const k=f(r);m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+   const bars=a=>{const mx=Math.max(...a.map(x=>x[1]));return a.map(x=>`<div class="br"><span>${x[0]}</span><i style="width:${x[1]/mx*100}%"></i><b>${x[1]}</b></div>`).join('')};
+   body=`<div class="dash"><div><h6>各阶段堆了多少</h6>${bars(cnt(stage))}</div><div><h6>各类组件的待办</h6>${bars(cnt(r=>r[1]))}</div></div>`;cap='仪表盘：两张图，一张看瓶颈在哪一步，一张看哪类组件最欠账。'}
+  else if(tbl==='comp'){const m={};R.forEach(r=>{m[r[2]]=r[1]});body=`<div class="gr"><table><tr><th>组件名</th><th>组件大类</th></tr>${Object.entries(m).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=>`<tr><td>${k}</td><td><span class="pill">${v}</span></td></tr>`).join('')}</table></div>`;cap='组件清单（配置表）：录单时只能从这里选组件，名字不会写乱。'}
+  else{body=`<div class="gr"><table><tr><th>字段</th><th>可选值</th></tr><tr><td>需求状态</td><td>${['待评估','已采纳','不采纳'].map(pill).join(' ')}</td></tr><tr><td>Figma 状态</td><td>${['未开始','进行中','已完成','无需开发'].map(pill).join(' ')}</td></tr><tr><td>代码状态</td><td>${['未开始','进行中','已完成','无需开发'].map(pill).join(' ')}</td></tr><tr><td>类型</td><td>${['新增','优化'].map(pill).join(' ')}</td></tr></table></div>`;cap='状态取值（配置表）：每个状态只有这几个选项，不让人自由发挥写「快好了」。'}
+  $('bsTool').innerHTML=tool;$('bsTool').style.display=tool?'':'none';$('bsBody').innerHTML=body;$('bsCap').textContent=cap;
+  const f=$('bsForm');if(f)f.onsubmit=e=>{e.preventDefault();const[c1,c2]=f.c.value.split(' / ');const id=Math.max(...R.map(r=>r[0]))+1;R.push([id,c1,c2,f.d.value.trim()||'（未填写）',f.t.value,4,'待评估','未开始','未开始','今天']);fresh=id;view='prog';delete closed['prog0 待评估'];draw()};
+ }
+ $('baseDemo').addEventListener('click',e=>{const s=e.target.closest('[data-t]');if(s){tbl=s.dataset.t;draw();return}const v=e.target.closest('[data-v]');if(v&&tbl==='req'){view=v.dataset.v;draw();return}const g=e.target.closest('tr.gh');if(g){closed[view+g.dataset.g]=!closed[view+g.dataset.g];draw()}});
+ draw();
 })();
 </script>
 </body>
