@@ -204,7 +204,7 @@ html:has(.poem),body:has(.poem){overflow-x:hidden}
 .hero.intro p{margin:8px 0 0;font-size:16px}
 .hero.intro .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .hero.intro .tg i{font-style:normal;font-size:12.5px;color:var(--ink2);background:rgba(255,255,255,.8);border-radius:999px;padding:4px 11px;box-shadow:0 0 0 1px rgba(0,0,0,.04) inset}
-.hero.intro .iph{flex:none;width:220px;height:220px;object-fit:cover;object-position:50% 15%;display:block;position:relative;z-index:1}
+.hero.intro .iph{flex:none;width:220px;height:220px;object-fit:cover;object-position:50% 15%;display:block;position:relative;z-index:1;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 98%);mask-image:linear-gradient(180deg,#000 55%,transparent 98%)}
 @media(max-width:700px){.hero.intro{padding:36px 20px 0 22px;gap:8px}.hero.intro .iph{width:132px;height:132px}.hero.intro .itx{padding-bottom:28px}}
 /* 开始之前：像书一样的目录 */
 .toc{list-style:none;margin:20px 0 28px;padding:0;border-top:1px solid #ECECEE}

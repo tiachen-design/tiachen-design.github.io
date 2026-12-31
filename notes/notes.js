@@ -94,13 +94,13 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
    nodes.forEach(o=>o.n.nodeValue='');ps.forEach(el=>el.classList.add('tw-hide'));
    const caret=document.createElement('span');caret.className='caret';
    const skip=document.createElement('button');skip.className='skip';skip.textContent=EN?'Show all':'直接看全文';poem.appendChild(skip);
-   let i=0,c=0,done=false;
+   let i=0,c=0,done=false,follow=true;const stopFollow=()=>{follow=false};addEventListener('wheel',stopFollow,{passive:true,once:true});addEventListener('touchmove',stopFollow,{passive:true,once:true});
    const finish=()=>{if(done)return;done=true;running=false;clearTimeout(timer);nodes.forEach(o=>o.n.nodeValue=o.t);ps.forEach(el=>el.classList.remove('tw-hide'));caret.remove();skip.remove();poem.style.minHeight='';cta.classList.remove('wait');};
    skip.onclick=finish;
    const step=()=>{if(i>=nodes.length){finish();return}const o=nodes[i];
     let el=o.el;while(el&&el.parentElement!==poem)el=el.parentElement;
     ps.forEach(p=>{if(p===el||p.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)p.classList.remove('tw-hide')});
-    c++;o.n.nodeValue=o.t.slice(0,c);o.n.parentNode.insertBefore(caret,o.n.nextSibling);
+    c++;o.n.nodeValue=o.t.slice(0,c);o.n.parentNode.insertBefore(caret,o.n.nextSibling);if(follow){const cb=caret.getBoundingClientRect();if(cb.bottom>innerHeight-140)scrollBy({top:cb.bottom-(innerHeight-140)+60,behavior:'smooth'})}
     let wait=22+Math.random()*18;const ch=o.t[c-1];if('，。：；？！'.includes(ch))wait+=110;
     if(c>=o.t.length){i++;c=0;const nx=nodes[i];wait+=nx&&nx.el.previousElementSibling&&nx.el.previousElementSibling.classList.contains('sp')?260:120}
     timer=setTimeout(step,wait)};
