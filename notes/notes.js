@@ -72,6 +72,15 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const d=document.createElement('div');d.className='dream';d.setAttribute('aria-hidden','true');
   d.innerHTML='<div class="o b1"><i></i></div><div class="o g1"><i></i></div><div class="o g2"><i></i></div><div class="o b2"><i></i></div>';poem.prepend(d);
+  // 背景方案
+  const BGS=[['wash','顶到底'],['aurora','极光'],['dots','点阵'],['mesh','流光'],['cloud','云朵']];
+  BGS.forEach(([k])=>{if(k==='cloud')return;const x=document.createElement('div');x.className='bgx '+k;x.setAttribute('aria-hidden','true');x.innerHTML=k==='aurora'?'<i></i><i></i>':(k==='dots'||k==='mesh')?'<i></i>':'';document.body.prepend(x)});
+  let bg='wash';try{bg=(DRAFT&&localStorage.getItem('notes-bg'))||bg}catch(e){}
+  document.body.dataset.bg=bg;
+  addEventListener('pointermove',e=>{const s=document.querySelector('.bgx.dots');if(!s||bg!=='dots')return;const r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+  if(DRAFT){const pk=document.createElement('div');pk.className='bgpick';pk.innerHTML='<span>背景</span>'+BGS.map(([k,n])=>`<button type="button" data-k="${k}">${n}</button>`).join('');document.body.appendChild(pk);
+   const mark=()=>pk.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===bg));mark();
+   pk.onclick=e=>{const b=e.target.closest('button');if(!b)return;bg=b.dataset.k;document.body.dataset.bg=bg;try{localStorage.setItem('notes-bg',bg)}catch(e){}mark()}}
   if(!RM){const os=[...d.querySelectorAll('.o')].map((el,n)=>({el,x:0,y:0,s:0,a:0,f:[.03,.02,.025,.02][n]}));
    let mx=innerWidth/2,my=innerHeight/2,px=mx,py=my,v=0,va=0,on=false;
    addEventListener('pointermove',e=>{const dx=e.clientX-px,dy=e.clientY-py;v=Math.min(1,v+Math.hypot(dx,dy)/400);va=Math.atan2(dy,dx);px=mx=e.clientX;py=my=e.clientY;on=true},{passive:true});

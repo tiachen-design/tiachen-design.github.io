@@ -177,3 +177,33 @@ html:has(.poem),body:has(.poem){overflow-x:hidden}
 .poem .start:hover{background:#000}
 .poem .start .ti{transition:transform .2s}.poem .start:hover .ti{transform:translateX(3px)}
 .poem .start.wait{opacity:0;transform:translateY(8px);pointer-events:none}
+
+/* 首页背景：几个方案，body[data-bg] 切换（测试站可切，正式站用选定的那个） */
+.bgx{position:fixed;top:0;bottom:0;left:var(--side);right:0;z-index:-2;pointer-events:none;overflow:hidden;display:none}
+body[data-bg="cloud"] .dream{display:block}
+body:not([data-bg="cloud"]) .dream{display:none}
+body[data-bg="wash"] .bgx.wash,body[data-bg="aurora"] .bgx.aurora,body[data-bg="dots"] .bgx.dots,body[data-bg="mesh"] .bgx.mesh{display:block}
+/* 1 顶到底：右侧一道淡蓝，从上往下淡出，左下一点绿 */
+.bgx.wash::before{content:"";position:absolute;top:-10%;right:-10%;width:62%;height:120%;background:linear-gradient(180deg,rgba(91,140,255,.30),rgba(91,140,255,.12) 45%,rgba(91,140,255,0) 85%);filter:blur(40px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%);animation:washB 16s ease-in-out infinite alternate}
+.bgx.wash::after{content:"";position:absolute;bottom:-20%;left:-10%;width:50%;height:60%;background:radial-gradient(closest-side,rgba(110,205,100,.18),transparent);filter:blur(40px);animation:washG 20s ease-in-out infinite alternate}
+@keyframes washB{to{transform:translateX(-6%) scaleX(1.12)}}
+@keyframes washG{to{transform:translate(8%,-6%) scale(1.1)}}
+/* 2 极光：顶部一条蓝到绿的光带，慢慢摆动，往下淡出 */
+.bgx.aurora i{position:absolute;left:-20%;right:-20%;height:380px;top:-160px;filter:blur(60px);opacity:.55;transform-origin:50% 0}
+.bgx.aurora i:nth-child(1){background:linear-gradient(90deg,transparent 5%,rgba(91,140,255,.55) 30%,rgba(96,200,210,.45) 55%,rgba(110,205,100,.45) 75%,transparent 95%);animation:aur1 18s ease-in-out infinite alternate}
+.bgx.aurora i:nth-child(2){top:-120px;background:linear-gradient(90deg,transparent 15%,rgba(110,205,100,.35) 35%,rgba(91,140,255,.4) 65%,transparent 90%);animation:aur2 24s ease-in-out infinite alternate}
+@keyframes aur1{0%{transform:translateX(-6%) skewY(-4deg) scaleY(1)}100%{transform:translateX(6%) skewY(3deg) scaleY(1.3)}}
+@keyframes aur2{0%{transform:translateX(8%) skewY(3deg)}100%{transform:translateX(-8%) skewY(-3deg) scaleY(1.2)}}
+/* 3 点阵：很淡的网格点，鼠标附近的点亮起蓝绿 */
+.bgx.dots::before,.bgx.dots::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#C9CCD2 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.25) 70%,transparent);mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.25) 70%,transparent);opacity:.55}
+.bgx.dots::after{background-image:radial-gradient(circle,#4F86FF 1.3px,transparent 1.8px);opacity:1;-webkit-mask-image:radial-gradient(220px circle at var(--mx,70%) var(--my,20%),#000,transparent 70%);mask-image:radial-gradient(220px circle at var(--mx,70%) var(--my,20%),#000,transparent 70%)}
+.bgx.dots i{position:absolute;width:420px;height:420px;border-radius:50%;left:calc(var(--mx,70%) - 210px);top:calc(var(--my,20%) - 210px);background:radial-gradient(closest-side,rgba(110,205,100,.16),transparent);filter:blur(30px);transition:left .4s ease-out,top .4s ease-out}
+/* 4 渐变网格：右上一块很柔的蓝绿，颜色慢慢流动 */
+.bgx.mesh i{position:absolute;top:-30%;right:-20%;width:80%;height:90%;border-radius:50%;filter:blur(80px);opacity:.5;background:conic-gradient(from 0deg at 50% 50%,rgba(91,140,255,.6),rgba(96,200,210,.45),rgba(110,205,100,.5),rgba(91,140,255,.35),rgba(91,140,255,.6));animation:meshR 30s linear infinite;-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent);mask-image:radial-gradient(closest-side,#000 30%,transparent)}
+@keyframes meshR{to{transform:rotate(360deg)}}
+.bgpick{position:fixed;left:calc(var(--side) + 20px);bottom:18px;z-index:30;display:flex;gap:4px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-radius:999px;padding:4px;box-shadow:0 0 0 1px #ECECEE inset;font-size:12px}
+.bgpick span{color:var(--ink4);padding:4px 8px}
+.bgpick button{border:0;background:none;border-radius:999px;padding:4px 10px;font:inherit;color:var(--ink2);cursor:pointer}
+.bgpick button.on{background:var(--ink);color:#fff}
+@media(max-width:900px){.bgx{left:0}.bgpick{left:12px}}
+@media (prefers-reduced-motion:reduce){.bgx *,.bgx::before,.bgx::after{animation:none!important}}
