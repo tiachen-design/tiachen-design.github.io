@@ -210,3 +210,8 @@ body[data-bg="wash"] .bgx.wash,body[data-bg="aurora"] .bgx.aurora,body[data-bg="
 .bgpick button.on{background:var(--ink);color:#fff}
 @media(max-width:900px){.bgx{left:0}.bgpick{left:12px}}
 @media (prefers-reduced-motion:reduce){.bgx *,.bgx::before,.bgx::after{animation:none!important}}
+
+/* 开始之前：自我介绍旁的小头像 */
+.me{display:flex;gap:16px;align-items:flex-start;margin:0 0 16px}
+.me img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;margin-top:4px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.me p{margin:0}
