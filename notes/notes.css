@@ -146,17 +146,24 @@ input[type=range]{accent-color:var(--ink)}
 .side .more:hover{color:var(--ink)}
 
 /* 首页：两大片蓝绿背景光，缓慢舒展；鼠标经过会被推开、挤扁；诗一个字一个字打出来 */
-.dream{position:absolute;left:-200px;top:-150px;width:820px;height:440px;z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent);mask-image:radial-gradient(closest-side,#000 25%,transparent)}
-.poem .ttl{position:relative;isolation:isolate}
+html:has(.poem),body:has(.poem){overflow-x:hidden}
+.poem{position:relative;isolation:isolate}
+.dream{position:absolute;left:-380px;right:-380px;top:-60px;height:980px;z-index:-1;pointer-events:none}
 .dream .o{position:absolute;will-change:transform}
-.dream .o i{display:block;width:100%;height:100%;filter:blur(48px);will-change:transform,border-radius}
-.dream .o.b{width:360px;height:280px;left:330px;top:40px}
-.dream .o.b i{background:radial-gradient(closest-side,rgba(91,140,255,.32),rgba(91,140,255,0));animation:morphB 18s ease-in-out infinite alternate}
-.dream .o.g{width:320px;height:250px;left:150px;top:150px}
-.dream .o.g i{background:radial-gradient(closest-side,rgba(110,205,100,.26),rgba(110,205,100,0));animation:morphG 22s ease-in-out infinite alternate}
-.dream .o.t{display:none}
-@keyframes morphB{0%{border-radius:58% 42% 46% 54%/52% 46% 54% 48%;transform:translate(0,0) rotate(0) scale(1)}50%{border-radius:42% 58% 62% 38%/44% 60% 40% 56%;transform:translate(-50px,30px) rotate(20deg) scale(1.15)}100%{border-radius:50% 50% 38% 62%/60% 40% 60% 40%;transform:translate(-90px,-10px) rotate(-8deg) scale(.95)}}
-@keyframes morphG{0%{border-radius:46% 54% 60% 40%/50% 58% 42% 50%;transform:translate(0,0) rotate(0) scale(1)}50%{border-radius:60% 40% 44% 56%/42% 52% 48% 58%;transform:translate(70px,-30px) rotate(-18deg) scale(1.12)}100%{border-radius:40% 60% 52% 48%/56% 44% 56% 44%;transform:translate(110px,10px) rotate(10deg) scale(.96)}}
+.dream .o i{display:block;width:100%;height:100%;filter:blur(56px);border-radius:50%;will-change:transform,border-radius}
+.dream .o.b1{width:260px;height:220px;left:30px;top:10px}
+.dream .o.b1 i{background:radial-gradient(closest-side,rgba(91,140,255,.26),rgba(91,140,255,0));animation:dr1 23s ease-in-out infinite alternate}
+.dream .o.g1{width:240px;height:260px;left:60px;top:470px}
+.dream .o.g1 i{background:radial-gradient(closest-side,rgba(110,205,100,.22),rgba(110,205,100,0));animation:dr2 29s ease-in-out infinite alternate}
+.dream .o.g2{width:220px;height:200px;right:40px;top:110px}
+.dream .o.g2 i{background:radial-gradient(closest-side,rgba(110,205,100,.2),rgba(110,205,100,0));animation:dr3 26s ease-in-out infinite alternate}
+.dream .o.b2{width:280px;height:240px;right:20px;top:560px}
+.dream .o.b2 i{background:radial-gradient(closest-side,rgba(91,140,255,.22),rgba(91,140,255,0));animation:dr4 31s ease-in-out infinite alternate}
+@keyframes dr1{0%{transform:translate(0,0) scale(1);border-radius:58% 42% 46% 54%/52% 46% 54% 48%}50%{transform:translate(40px,60px) scale(1.18) rotate(18deg);border-radius:42% 58% 62% 38%/44% 60% 40% 56%}100%{transform:translate(-20px,120px) scale(.9) rotate(-10deg)}}
+@keyframes dr2{0%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-70px) scale(1.15) rotate(-16deg);border-radius:60% 40% 44% 56%/42% 52% 48% 58%}100%{transform:translate(-10px,-150px) scale(.95) rotate(8deg)}}
+@keyframes dr3{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,80px) scale(1.2) rotate(14deg);border-radius:46% 54% 60% 40%/50% 58% 42% 50%}100%{transform:translate(10px,170px) scale(.92)}}
+@keyframes dr4{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,-60px) scale(1.12) rotate(-12deg);border-radius:52% 48% 38% 62%/60% 40% 60% 40%}100%{transform:translate(30px,-140px) scale(1)}}
+@media(max-width:900px){.dream{left:-160px;right:-160px}}
 .poem .tw-hide{visibility:hidden}
 .poem .caret{display:inline-block;width:2px;height:1.05em;background:var(--ink);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}

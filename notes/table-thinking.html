@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>表格化思维：一张表能解决大半 · Tia 的笔记</title>
 <meta name="description" content="表格到底是什么，什么时候该做一张，怎么做好">
-<link rel="stylesheet" href="notes.css">
+<link rel="stylesheet" href="notes.css?v=12311314">
 <style>article h2{margin-top:48px} .tbd{font-size:14.5px;color:var(--ink4)} .aside{color:var(--ink3);font-size:14.5px}
 article table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 24px}
 article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -79,12 +79,12 @@ article td{color:var(--ink2)}
   <p>很多事乱，不是因为事情本身难，是因为信息是碎的：事实、条件、待办、风险搅在一起，散在聊天记录、便签和脑子里。大脑一次处理不了这么多，于是越想越乱。看看同一段信息，碎着和列成表的区别：</p>
  </article>
  <div class="demo frg" id="fgDemo">
-  <div class="bar"><span class="seg" id="fgSeg"><button class="on" data-v="raw">碎片</button><button data-v="tbl">列成表</button></span></div>
+  <div class="bar"><span class="seg" id="fgEx"><button class="on" data-x="life">生活：和朋友出去玩</button><button data-x="ds">组件库：需求管理</button></span><span class="seg" id="fgSeg"><button class="on" data-v="raw">碎片</button><button data-v="tbl">列成表</button></span></div>
   <div class="pane" id="fgPane"></div>
   <div class="cap" id="fgCap"></div>
  </div>
  <article>
-  <p>信息一个字都没多，只是被切开、对齐了：每辆车一行，每个问题一列。哪辆车卡着、谁明天要做什么、哪笔钱还没收，一眼就出来了。</p>
+  <p>两个例子，信息一个字都没多，只是被切开、对齐了：每件事一行，每个问题一列。哪件事没人管、哪里卡着、钱谁还没付，一眼就出来了。</p>
   <p>我这些年用过的表很多，出门清单、年度总账、需求表、排期表、走查表……这篇试着讲清楚：表格到底是什么，什么时候该做一张，以及从一张简单的表，怎么一步步长成能管住一整个业务的多维表格。</p>
 
   <h2>表格是什么</h2>
@@ -148,45 +148,44 @@ article td{color:var(--ink2)}
  </div>
  <article>
   <h2>由浅入深：一个例子走到底</h2>
-  <p>用一个很简单的例子：一家小店的售后，每天有车进店保养维修。看同一件事，表格怎么一步步长大：</p>
+  <p>还是这两个例子，看同一件事，表格怎么一步步长大：</p>
  </article>
  <div class="demo tlv" id="lvDemo">
-  <div class="bar"><span class="seg" id="lvSeg"><button class="on" data-v="1">① 简单表格</button><button data-v="2">② 复杂表格</button><button data-v="3">③ 多维表格</button></span></div>
+  <div class="bar"><span class="seg" id="lvEx"><button class="on" data-x="life">生活：和朋友出去玩</button><button data-x="ds">组件库：需求管理</button></span><span class="seg" id="lvSeg"><button class="on" data-v="1">① 简单表格</button><button data-v="2">② 复杂表格</button><button data-v="3">③ 多维表格</button></span></div>
   <div class="pane" id="lvPane"></div>
   <div class="cap" id="lvCap"></div>
  </div>
  <article>
   <ul>
-   <li><strong>简单表格，解决「记不住」。</strong>今天来了哪些车、做了什么，写下来，不靠脑子记。</li>
-   <li><strong>复杂表格，解决「管不住」。</strong>加上负责人、状态、金额，能筛选、能排序，知道谁在做、哪辆车还没交。</li>
-   <li><strong>多维表格，解决「串不起来」。</strong>进店、维修、结算本来是三件事、三个人在做，用关联把它们串成一条线：登记一辆车，工单自动生成；工单完成，结算自动出来；每天的营业额自动汇总到看板上。</li>
+   <li><strong>简单表格，解决「记不住」。</strong>要准备哪些事、收到了哪些需求，写下来，不靠脑子记。</li>
+   <li><strong>复杂表格，解决「管不住」。</strong>加上负责人、状态、花费或进度，能筛选、能排序，知道谁在做、哪件还没动。</li>
+   <li><strong>多维表格，解决「串不起来」。</strong>把几件本来分开的事用关联串成一条线：出游时，人、每一笔花费、最后每人该付多少连在一起，记一笔账，结算自动更新；组件库里，组件、需求、发版连在一起，一条需求做完，对应组件和发版记录自动跟着变。</li>
   </ul>
   <p>所以多维表格的核心，不是它有多少花样，而是<strong>想清楚一个业务是怎么串起来的</strong>：有哪几个环节，每个环节交给下一个环节什么，谁在哪一步负责。想清楚了，表只是把这条线画出来；没想清楚，功能用得再多也只是炫技。</p>
-  <p>（这个例子的完整模板，见番外「4S 店售后的一笔账」。）</p>
 
   <h2>多维表格不是更大的表，是拆开的表</h2>
-  <p>从复杂表格走到多维表格，最容易犯的错，是想用一张表装下所有事。比如想记每辆车每次来做了什么，就加「第 1 次保养」「第 2 次保养」「第 3 次保养」……车来十次，就多出几十列；车主换了电话，要在好几处改；想算这个月一共来了多少台次，公式越写越长。</p>
+  <p>从复杂表格走到多维表格，最容易犯的错，是想用一张表装下所有事。比如出游记账，给每个人一行，再加「第 1 笔」「第 2 笔」「第 3 笔」……花得越多，列越多；想算「吃饭一共花了多少」，要把每一列都翻一遍。组件库也一样：给每个组件一行，再加「需求 1」「需求 2」……</p>
   <p>换个想法就顺了：<strong>先分清哪些是「东西」，哪些是「发生的事」。</strong></p>
  </article>
  <div class="demo frg" id="enDemo">
-  <div class="bar"><span class="seg" id="enSeg"><button class="on" data-v="one">一张表装下所有</button><button data-v="two">拆成两张表</button></span></div>
+  <div class="bar"><span class="seg" id="enEx"><button class="on" data-x="life">生活：和朋友出去玩</button><button data-x="ds">组件库：需求管理</button></span><span class="seg" id="enSeg"><button class="on" data-v="one">一张表装下所有</button><button data-v="two">拆成两张表</button></span></div>
   <div class="pane" id="enPane"></div>
   <div class="cap" id="enCap"></div>
  </div>
  <article>
   <ul>
-   <li><strong>东西，各自一张表。</strong>车辆是一个东西，存车牌、车型、车主这些不常变的信息，一辆车只有一行。</li>
-   <li><strong>发生的事，一次一行。</strong>每次进店是一件事，记日期、做了什么、花了多少，来十次就是十行。</li>
-   <li><strong>用关联连起来。</strong>进店记录里选一下是哪辆车，车的信息就带过来了，不用重复填。</li>
-   <li><strong>数据只存一份，看法可以很多。</strong>同一份进店记录，可以按日期看、按技师看、按状态排成看板。</li>
+   <li><strong>东西，各自一张表。</strong>人是东西，一人一行；组件是东西，一个组件一行。存的是不常变的信息。</li>
+   <li><strong>发生的事，一次一行。</strong>每一笔花费是一件事，每一条需求是一件事，发生十次就是十行。</li>
+   <li><strong>用关联连起来。</strong>记一笔账时选一下是谁付的；提一条需求时选一下是哪个组件。信息不用重复填。</li>
+   <li><strong>数据只存一份，看法可以很多。</strong>同一份花费记录，可以按人看、按类别看；同一份需求，可以按阶段排成看板、按组件看还欠多少。</li>
   </ul>
   <p>一句话：公式解决的是计算问题，表怎么拆解决的是系统问题。表拆对了，很多复杂公式根本不用写。</p>
 
   <h2>搭多维表之前，先问清楚业务</h2>
   <p>所以搭多维表的第一步，不是打开软件，而是把业务问清楚：</p>
   <ol class="steps">
-   <li>这件事里有哪些「东西」？（车、客户、配件）</li>
-   <li>会发生哪些「事」？每件事从哪来、到哪去？（进店、维修、结算）</li>
+   <li>这件事里有哪些「东西」？（人、组件）</li>
+   <li>会发生哪些「事」？每件事从哪来、到哪去？（一笔花费、一条需求、一次发版）</li>
    <li>每一步是谁在做？数据是在哪一步产生的？</li>
    <li>谁要看什么？老板真正关心的是哪几个数？</li>
   </ol>
@@ -210,7 +209,7 @@ article td{color:var(--ink2)}
  </article>
  <div class="pager"></div>
 </div></main>
-<script src="notes.js"></script>
+<script src="notes.js?v=12311314"></script>
 <script>
 (function(){
  const R=[['按钮支持加载状态','基础组件','已完成','第 1 周'],['表格增加固定列','数据展示','进行中','第 1–2 周'],['空状态规范','设计规范','进行中','第 2 周'],['选择器支持搜索','数据录入','未开始','第 3 周'],['深色模式走查','走查','未开始','第 3–4 周']];
@@ -230,21 +229,25 @@ article td{color:var(--ink2)}
  document.getElementById('tbSeg').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};draw('rec');
 })();
 (function(){
- const L={1:[`<table><tr><th>日期</th><th>车牌</th><th>做什么</th></tr><tr><td>周一</td><td>A·12345</td><td>常规保养</td></tr><tr><td>周一</td><td>B·67890</td><td>换刹车片</td></tr><tr><td>周二</td><td>C·24680</td><td>空调检修</td></tr></table>`,'① 简单表格：三列，记下今天来了什么车、做什么。解决「记不住」。'],
-  2:[`<table><tr><th>日期</th><th>车牌</th><th>做什么</th><th class="new">负责人</th><th class="new">状态</th><th class="new">金额</th></tr><tr><td>周一</td><td>A·12345</td><td>常规保养</td><td class="new">小王</td><td class="new"><span class="tg d">已交车</span></td><td class="new">680</td></tr><tr><td>周一</td><td>B·67890</td><td>换刹车片</td><td class="new">小李</td><td class="new"><span class="tg">维修中</span></td><td class="new">1,200</td></tr><tr><td>周二</td><td>C·24680</td><td>空调检修</td><td class="new">小王</td><td class="new"><span class="tg">待配件</span></td><td class="new">—</td></tr></table>`,'② 复杂表格：加上负责人、状态、金额（浅蓝色是新加的列）。能筛「待配件」的车、按人看工作量。解决「管不住」。'],
-  3:[`<div class="flow"><div class="tb"><b>进店登记表</b><div>车牌、车主、做什么<br>前台填</div></div><div class="ar">生成<br>→</div><div class="tb"><b>维修工单表</b><div>负责人、进度、配件<br>技师更新</div></div><div class="ar">完成后<br>→</div><div class="tb"><b>结算表</b><div>工时、配件费、收款<br>收银确认</div></div><div class="ar">汇总<br>→</div><div class="tb k"><b>每日看板</b><div>今天进店几台<br>还有几台没交<br>营业额多少</div></div></div>`,'③ 多维表格：三张表用关联串成一条业务线，看板自动汇总。解决「串不起来」。']};
- function draw(v){document.getElementById('lvPane').innerHTML=L[v][0];document.getElementById('lvCap').textContent=L[v][1];document.querySelectorAll('#lvSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
- document.getElementById('lvSeg').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};draw('1');
-})();
-(function(){
- const F={raw:[`<div class="chat"><div class="msg"><small>技师小王 · 09:12</small>A·12345 保养做完了，车主说下午来取</div><div class="msg"><small>技师小李 · 09:40</small>B 那台刹车片要等配件，供应商说周三到</div><div class="msg r"><small>前台 · 10:05</small>C·24680 空调不制冷，谁有空看一下？</div><div class="msg"><small>技师小李 · 10:20</small>我明天上午看吧</div><div class="msg r"><small>前台 · 15:30</small>A 那台收了 680，B 的车主问能不能先付定金</div></div>`,'碎片：信息都在，但散在几条消息里。要回答「哪辆车卡着」，得从头翻一遍。'],
-  tbl:[`<table><tr><th>车牌</th><th>做什么</th><th>负责人</th><th>状态</th><th>卡在哪</th><th>收款</th></tr><tr><td>A·12345</td><td>常规保养</td><td>小王</td><td>完工，下午取车</td><td>—</td><td>680 已收</td></tr><tr><td>B·67890</td><td>换刹车片</td><td>小李</td><td class="hl">等配件</td><td class="hl">配件周三到</td><td>车主问定金</td></tr><tr><td>C·24680</td><td>空调不制冷</td><td>小李</td><td>未开始</td><td>明天上午看</td><td>—</td></tr></table>`,'列成表：每辆车一行，每个问题一列。卡着的那辆、没收的钱，自己就跳出来了。']};
- function d1(v){document.getElementById('fgPane').innerHTML=F[v][0];document.getElementById('fgCap').textContent=F[v][1];document.querySelectorAll('#fgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
- document.getElementById('fgSeg').onclick=e=>{const b=e.target.closest('button');if(b)d1(b.dataset.v)};d1('raw');
- const E={one:[`<div class="wide"><table><tr><th>车牌</th><th>车主电话</th><th class="bad">第 1 次</th><th class="bad">金额</th><th class="bad">第 2 次</th><th class="bad">金额</th><th class="bad">第 3 次</th><th class="bad">金额</th><th class="bad">……</th></tr><tr><td>A·12345</td><td>138****0001</td><td>3 月 保养</td><td>680</td><td>6 月 换胎</td><td>2,400</td><td>9 月 保养</td><td>680</td><td>……</td></tr><tr><td>B·67890</td><td>139****0002</td><td>5 月 刹车</td><td>1,200</td><td></td><td></td><td></td><td></td><td></td></tr></table></div>`,'一张表装下所有：来一次加两列，表越来越宽；想算「这个月来了多少台次」，要把每一列都数一遍。'],
-  two:[`<div class="two"><div><h6>车辆表（东西，一辆一行）</h6><table><tr><th>车牌</th><th>车型</th><th>车主电话</th></tr><tr><td>A·12345</td><td>轿车</td><td>138****0001</td></tr><tr><td>B·67890</td><td>SUV</td><td>139****0002</td></tr></table></div><div><h6>进店记录表（发生的事，一次一行）</h6><table><tr><th>日期</th><th>车辆</th><th>做什么</th><th>金额</th></tr><tr><td>3 月</td><td class="lk">A·12345</td><td>保养</td><td>680</td></tr><tr><td>5 月</td><td class="lk">B·67890</td><td>刹车</td><td>1,200</td></tr><tr><td>6 月</td><td class="lk">A·12345</td><td>换胎</td><td>2,400</td></tr><tr><td>9 月</td><td class="lk">A·12345</td><td>保养</td><td>680</td></tr></table></div></div>`,'拆成两张表：车的信息只存一份，进店来一次加一行，蓝色是关联到车辆表的字段。按月份一筛，台次和金额就出来了。']};
- function d2(v){document.getElementById('enPane').innerHTML=E[v][0];document.getElementById('enCap').textContent=E[v][1];document.querySelectorAll('#enSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
- document.getElementById('enSeg').onclick=e=>{const b=e.target.closest('button');if(b)d2(b.dataset.v)};d2('one');
+ const W=(x,html)=>html;
+ const FG={life:{raw:[`<div class="chat"><div class="msg"><small>小A · 周一</small>酒店我订好了，两晚 1,200</div><div class="msg"><small>小B · 周一</small>高铁票我来买吧，四个人 680</div><div class="msg r"><small>我 · 周二</small>门票谁买？还有充电宝谁带</div><div class="msg"><small>小C · 周二</small>门票我周四买，充电宝……再说</div><div class="msg"><small>小B · 周三</small>车票买好了，大家记得转我钱</div></div>`,'碎片：信息都在，但散在几天的聊天里。要回答「还有什么没搞定、谁欠谁钱」，得从头翻一遍。'],
+   tbl:[`<table><tr><th>事项</th><th>谁负责</th><th>状态</th><th>花了多少</th><th>备注</th></tr><tr><td>酒店</td><td>小A</td><td>已订</td><td>1,200</td><td>两晚</td></tr><tr><td>高铁票</td><td>小B</td><td>已买</td><td>680</td><td>等大家转账</td></tr><tr><td>门票</td><td>小C</td><td class="hl">未买</td><td>—</td><td>周四买</td></tr><tr><td>充电宝</td><td class="hl">没人认</td><td class="hl">—</td><td>—</td><td></td></tr></table>`,'列成表：每件事一行，每个问题一列。没人认领的那件、还没转的钱，自己就跳出来了。']},
+  ds:{raw:[`<div class="chat"><div class="msg"><small>开发 · 周一</small>表格能不能固定第一列？列多了一滚就看不到名字</div><div class="msg"><small>设计同事 · 周一</small>深色模式下，标签的字有点看不清</div><div class="msg r"><small>我 · 周二</small>按钮加载状态 Figma 里有了，代码还没跟上</div><div class="msg"><small>开发 · 周三</small>表格那个，上周别人好像也提过</div><div class="msg"><small>产品 · 周三</small>选择器能搜索吗？选项太多了</div></div>`,'碎片：需求散在群里、会上、私聊。重复提了没人发现，提完也不知道到哪了。'],
+   tbl:[`<table><tr><th>需求</th><th>组件</th><th>提出人</th><th>设计</th><th>代码</th></tr><tr><td>固定第一列</td><td>表格</td><td>开发 ×2</td><td>进行中</td><td>未开始</td></tr><tr><td>深色模式文字对比度</td><td>标签</td><td>设计同事</td><td class="hl">待评估</td><td>—</td></tr><tr><td>加载状态</td><td>按钮</td><td>我</td><td>已完成</td><td class="hl">缺代码</td></tr><tr><td>支持搜索</td><td>选择器</td><td>产品</td><td>未开始</td><td>未开始</td></tr></table>`,'列成表：重复的那条合并了，设计和代码分开记。缺代码的、还没评估的，一眼就看到。']}};
+ const LV={life:{1:[`<table><tr><th>要准备的事</th></tr><tr><td>订酒店</td></tr><tr><td>买高铁票</td></tr><tr><td>买门票</td></tr><tr><td>带充电宝</td></tr></table>`,'① 简单表格：一列清单，照着勾。解决「记不住」。'],
+   2:[`<table><tr><th>事项</th><th class="new">谁负责</th><th class="new">状态</th><th class="new">花了多少</th></tr><tr><td>订酒店</td><td class="new">小A</td><td class="new"><span class="tg d">已订</span></td><td class="new">1,200</td></tr><tr><td>买高铁票</td><td class="new">小B</td><td class="new"><span class="tg d">已买</span></td><td class="new">680</td></tr><tr><td>买门票</td><td class="new">小C</td><td class="new"><span class="tg">未买</span></td><td class="new">—</td></tr></table>`,'② 复杂表格：加上谁负责、状态、花了多少（浅蓝色是新加的列）。知道谁在做、哪件还没动。解决「管不住」。'],
+   3:[`<div class="flow"><div class="tb"><b>人员表</b><div>小A、小B、小C、我<br>一人一行</div></div><div class="ar">关联<br>→</div><div class="tb"><b>花费记录表</b><div>每一笔：谁付的、多少、哪类<br>花一笔记一行</div></div><div class="ar">汇总<br>→</div><div class="tb"><b>分摊规则</b><div>四人平摊<br>或按人头算</div></div><div class="ar">自动<br>→</div><div class="tb k"><b>结算看板</b><div>一共花了多少<br>每人该付多少<br>谁该转给谁</div></div></div>`,'③ 多维表格：人、每一笔花费、结算串成一条线。记一笔账，谁该转给谁自动更新。解决「串不起来」。']},
+  ds:{1:[`<table><tr><th>收到的需求</th></tr><tr><td>表格固定第一列</td></tr><tr><td>标签深色模式对比度</td></tr><tr><td>按钮加载状态</td></tr><tr><td>选择器支持搜索</td></tr></table>`,'① 简单表格：先把需求都收进一张清单，不再散在群里。解决「记不住」。'],
+   2:[`<table><tr><th>需求</th><th class="new">组件</th><th class="new">类别</th><th class="new">设计</th><th class="new">代码</th></tr><tr><td>固定第一列</td><td class="new">表格</td><td class="new">数据展示</td><td class="new"><span class="tg">进行中</span></td><td class="new"><span class="tg">未开始</span></td></tr><tr><td>加载状态</td><td class="new">按钮</td><td class="new">通用</td><td class="new"><span class="tg d">已完成</span></td><td class="new"><span class="tg">缺代码</span></td></tr><tr><td>支持搜索</td><td class="new">选择器</td><td class="new">数据录入</td><td class="new"><span class="tg">未开始</span></td><td class="new"><span class="tg">未开始</span></td></tr></table>`,'② 复杂表格：加上组件、类别、设计和代码两个状态。能按类别筛、按阶段排。解决「管不住」。'],
+   3:[`<div class="flow"><div class="tb"><b>组件表</b><div>按钮、表格、选择器……<br>一个组件一行</div></div><div class="ar">关联<br>→</div><div class="tb"><b>需求表</b><div>每条需求：哪个组件、谁提的<br>设计 / 代码进度</div></div><div class="ar">完成后<br>→</div><div class="tb"><b>发版记录</b><div>这一版改了哪些组件<br>影响哪些页面</div></div><div class="ar">汇总<br>→</div><div class="tb k"><b>进度看板</b><div>各阶段堆了多少<br>哪类组件最缺<br>下一版发什么</div></div></div>`,'③ 多维表格：组件、需求、发版串成一条线。一条需求做完，组件和发版记录自动跟着变。解决「串不起来」。']}};
+ const EN={life:{one:[`<div class="wide"><table><tr><th>人</th><th class="bad">第 1 笔</th><th class="bad">金额</th><th class="bad">第 2 笔</th><th class="bad">金额</th><th class="bad">第 3 笔</th><th class="bad">金额</th><th class="bad">……</th></tr><tr><td>小A</td><td>酒店</td><td>1,200</td><td>晚饭</td><td>420</td><td>打车</td><td>60</td><td>……</td></tr><tr><td>小B</td><td>高铁票</td><td>680</td><td>午饭</td><td>260</td><td></td><td></td><td></td></tr></table></div>`,'一张表装下所有：花一笔加两列，表越来越宽；想算「吃饭一共花了多少」，要把每一列都翻一遍。'],
+   two:[`<div class="two"><div><h6>人员表（东西，一人一行）</h6><table><tr><th>人</th></tr><tr><td>小A</td></tr><tr><td>小B</td></tr><tr><td>小C</td></tr><tr><td>我</td></tr></table></div><div><h6>花费记录表（发生的事，一笔一行）</h6><table><tr><th>事项</th><th>谁付的</th><th>类别</th><th>金额</th></tr><tr><td>酒店</td><td class="lk">小A</td><td>住宿</td><td>1,200</td></tr><tr><td>高铁票</td><td class="lk">小B</td><td>交通</td><td>680</td></tr><tr><td>午饭</td><td class="lk">小B</td><td>吃饭</td><td>260</td></tr><tr><td>晚饭</td><td class="lk">小A</td><td>吃饭</td><td>420</td></tr></table></div></div>`,'拆成两张表：花一笔加一行，蓝色是关联到人员表的字段。按「吃饭」一筛就是 680，按人一汇总就知道谁垫了多少。']},
+  ds:{one:[`<div class="wide"><table><tr><th>组件</th><th class="bad">需求 1</th><th class="bad">状态</th><th class="bad">需求 2</th><th class="bad">状态</th><th class="bad">需求 3</th><th class="bad">状态</th><th class="bad">……</th></tr><tr><td>表格</td><td>固定列</td><td>进行中</td><td>空状态</td><td>已完成</td><td>列宽拖拽</td><td>未开始</td><td>……</td></tr><tr><td>按钮</td><td>加载状态</td><td>缺代码</td><td></td><td></td><td></td><td></td><td></td></tr></table></div>`,'一张表装下所有：多一条需求加两列；想看「所有缺代码的需求」，要每一列都找一遍。'],
+   two:[`<div class="two"><div><h6>组件表（东西，一个一行）</h6><table><tr><th>组件</th><th>类别</th></tr><tr><td>表格</td><td>数据展示</td></tr><tr><td>按钮</td><td>通用</td></tr><tr><td>选择器</td><td>数据录入</td></tr></table></div><div><h6>需求表（发生的事，一条一行）</h6><table><tr><th>需求</th><th>组件</th><th>设计</th><th>代码</th></tr><tr><td>固定列</td><td class="lk">表格</td><td>进行中</td><td>未开始</td></tr><tr><td>空状态</td><td class="lk">表格</td><td>已完成</td><td>已完成</td></tr><tr><td>加载状态</td><td class="lk">按钮</td><td>已完成</td><td>缺代码</td></tr><tr><td>支持搜索</td><td class="lk">选择器</td><td>未开始</td><td>未开始</td></tr></table></div></div>`,'拆成两张表：多一条需求加一行，蓝色是关联到组件表的字段。按「缺代码」一筛就出来，按组件一汇总就知道哪个最欠账。']}};
+ function wire(id,D,def){let x='life',v=def;const draw=()=>{const d=D[x][v];document.getElementById(id+'Pane').innerHTML=d[0];document.getElementById(id+'Cap').textContent=d[1];document.querySelectorAll('#'+id+'Seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('#'+id+'Ex button').forEach(b=>b.classList.toggle('on',b.dataset.x===x))};
+  document.getElementById(id+'Seg').onclick=e=>{const b=e.target.closest('button');if(b){v=b.dataset.v;draw()}};
+  document.getElementById(id+'Ex').onclick=e=>{const b=e.target.closest('button');if(b){x=b.dataset.x;draw()}};draw()}
+ wire('fg',FG,'raw');wire('lv',LV,'1');wire('en',EN,'one');
 })();
 </script>
 </body>

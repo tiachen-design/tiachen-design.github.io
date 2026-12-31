@@ -69,8 +69,8 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
  if(poem){
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const d=document.createElement('div');d.className='dream';d.setAttribute('aria-hidden','true');
-  d.innerHTML='<div class="o b"><i></i></div><div class="o g"><i></i></div><div class="o t"><i></i></div>';poem.querySelector('.ttl').prepend(d);
-  if(!RM){const os=[...d.querySelectorAll('.o')].map((el,n)=>({el,x:0,y:0,s:0,a:0,f:[.04,.03,0][n]}));
+  d.innerHTML='<div class="o b1"><i></i></div><div class="o g1"><i></i></div><div class="o g2"><i></i></div><div class="o b2"><i></i></div>';poem.prepend(d);
+  if(!RM){const os=[...d.querySelectorAll('.o')].map((el,n)=>({el,x:0,y:0,s:0,a:0,f:[.03,.02,.025,.02][n]}));
    let mx=innerWidth/2,my=innerHeight/2,px=mx,py=my,v=0,va=0,on=false;
    addEventListener('pointermove',e=>{const dx=e.clientX-px,dy=e.clientY-py;v=Math.min(1,v+Math.hypot(dx,dy)/400);va=Math.atan2(dy,dx);px=mx=e.clientX;py=my=e.clientY;on=true},{passive:true});
    const tick=()=>{v*=.94;os.forEach(o=>{const r=o.el.getBoundingClientRect(),cx=r.left+r.width/2-o.x,cy=r.top+r.height/2-o.y;
