@@ -71,17 +71,11 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
  if(poem){
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const d=document.createElement('div');d.className='dream';d.setAttribute('aria-hidden','true');
-  d.innerHTML='<div class="o b1"><i></i></div><div class="o g1"><i></i></div><div class="o g2"><i></i></div><div class="o b2"><i></i></div>';poem.prepend(d);
-  // 背景方案
-  const BGS=[['wash','顶到底'],['aurora','极光'],['dots','点阵'],['mesh','流光'],['cloud','云朵']];
-  BGS.forEach(([k])=>{if(k==='cloud')return;const x=document.createElement('div');x.className='bgx '+k;x.setAttribute('aria-hidden','true');x.innerHTML=(k==='aurora'||k==='dots')?'<i></i><i></i>':k==='mesh'?'<i></i>':'';document.body.prepend(x)});
-  let bg='dots';try{bg=(DRAFT&&localStorage.getItem('notes-bg'))||bg}catch(e){}
-  document.body.dataset.bg=bg;
-  addEventListener('pointermove',e=>{const s=document.querySelector('.bgx.dots');if(!s||bg!=='dots')return;const r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
-  if(DRAFT){const pk=document.createElement('div');pk.className='bgpick';pk.innerHTML='<span>背景</span>'+BGS.map(([k,n])=>`<button type="button" data-k="${k}">${n}</button>`).join('');document.body.appendChild(pk);
-   const mark=()=>pk.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===bg));mark();
-   pk.onclick=e=>{const b=e.target.closest('button');if(!b)return;bg=b.dataset.k;document.body.dataset.bg=bg;try{localStorage.setItem('notes-bg',bg)}catch(e){}mark()}}
-  if(!RM){const os=[...d.querySelectorAll('.o')].map((el,n)=>({el,x:0,y:0,s:0,a:0,f:[.03,.02,.025,.02][n]}));
+  d.innerHTML='<div class="o b1"><i></i></div><div class="o g1"><i></i></div><div class="o g2"><i></i></div><div class="o b2"><i></i></div>';
+  // 背景：点阵 + 右上角流光
+  const bgx=document.createElement('div');bgx.className='bgx';bgx.setAttribute('aria-hidden','true');bgx.innerHTML='<i class="glow"></i><i class="fd"><b></b></i><i class="cur"></i>';document.body.prepend(bgx);
+  addEventListener('pointermove',e=>{const r=bgx.getBoundingClientRect();bgx.style.setProperty('--mx',(e.clientX-r.left)+'px');bgx.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+  if(false){const os=[...d.querySelectorAll('.o')].map((el,n)=>({el,x:0,y:0,s:0,a:0,f:[.03,.02,.025,.02][n]}));
    let mx=innerWidth/2,my=innerHeight/2,px=mx,py=my,v=0,va=0,on=false;
    addEventListener('pointermove',e=>{const dx=e.clientX-px,dy=e.clientY-py;v=Math.min(1,v+Math.hypot(dx,dy)/400);va=Math.atan2(dy,dx);px=mx=e.clientX;py=my=e.clientY;on=true},{passive:true});
    const tick=()=>{v*=.94;os.forEach(o=>{const r=o.el.getBoundingClientRect(),cx=r.left+r.width/2-o.x,cy=r.top+r.height/2-o.y;
@@ -91,6 +85,7 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
   // 打字：一个字一个字出来
   const ps=[...poem.children].filter(el=>!el.classList.contains('ttl'));
   const nodes=[];ps.forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.nodeValue.trim())nodes.push({n,t:n.nodeValue,el})}});
+  const h1=poem.querySelector('.ttl h1');if(h1){h1.style.cursor='pointer';h1.title=EN?'Replay':'再打一遍';h1.onclick=()=>{try{localStorage.removeItem('notes-typed')}catch(e){}location.reload()}}
   let seen=false;try{seen=!!localStorage.getItem('notes-typed')}catch(e){}
   const cta=document.createElement('a');cta.className='start';cta.href='prologue.html';cta.innerHTML=(EN?'Start reading':'开始阅读')+' <i class="ti ti-arrow-right" aria-hidden="true"></i>';poem.appendChild(cta);
   if(!RM&&!seen){poem.style.minHeight=poem.offsetHeight+'px';cta.classList.add('wait');
@@ -109,4 +104,9 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
     timer=setTimeout(step,wait)};
    timer=setTimeout(step,500)}
  }
+ // 开始之前：目录篇数、写作进度
+ const toc=document.querySelector('.toc');
+ if(toc){const all=N.parts.flatMap(p=>p.items);
+  toc.querySelectorAll('[data-part]').forEach(el=>{const slug=el.dataset.part.replace('.html','');const p=N.parts.find(p=>p.items.some(i=>i[1]===slug));if(p)el.textContent=p.items.length+(EN?'':' 篇')});
+  const pr=document.querySelector('[data-prog]');if(pr){const done=all.filter(i=>isPub(i[1])).length;pr.textContent=Math.round(done/all.length*100)+'%'}}
 })();

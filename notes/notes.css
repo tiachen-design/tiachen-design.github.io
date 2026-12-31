@@ -178,44 +178,37 @@ html:has(.poem),body:has(.poem){overflow-x:hidden}
 .poem .start .ti{transition:transform .2s}.poem .start:hover .ti{transform:translateX(3px)}
 .poem .start.wait{opacity:0;transform:translateY(8px);pointer-events:none}
 
-/* 首页背景：几个方案，body[data-bg] 切换（测试站可切，正式站用选定的那个） */
-.bgx{position:fixed;top:0;bottom:0;left:var(--side);right:0;z-index:-2;pointer-events:none;overflow:hidden;display:none}
-body[data-bg="cloud"] .dream{display:block}
-body:not([data-bg="cloud"]) .dream{display:none}
-body[data-bg="wash"] .bgx.wash,body[data-bg="aurora"] .bgx.aurora,body[data-bg="dots"] .bgx.dots,body[data-bg="mesh"] .bgx.mesh{display:block}
-/* 1 顶到底：右侧一道淡蓝，从上往下淡出，左下一点绿 */
-.bgx.wash::before{content:"";position:absolute;top:-10%;right:-10%;width:62%;height:120%;background:linear-gradient(180deg,rgba(91,140,255,.30),rgba(91,140,255,.12) 45%,rgba(91,140,255,0) 85%);filter:blur(40px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%);animation:washB 16s ease-in-out infinite alternate}
-.bgx.wash::after{content:"";position:absolute;bottom:-20%;left:-10%;width:50%;height:60%;background:radial-gradient(closest-side,rgba(110,205,100,.18),transparent);filter:blur(40px);animation:washG 20s ease-in-out infinite alternate}
-@keyframes washB{to{transform:translateX(-6%) scaleX(1.12)}}
-@keyframes washG{to{transform:translate(8%,-6%) scale(1.1)}}
-/* 2 极光：顶部一条蓝到绿的光带，慢慢摆动，往下淡出 */
-.bgx.aurora i{position:absolute;left:-20%;right:-20%;height:380px;top:-160px;filter:blur(60px);opacity:.55;transform-origin:50% 0}
-.bgx.aurora i:nth-child(1){background:linear-gradient(90deg,transparent 5%,rgba(91,140,255,.55) 30%,rgba(96,200,210,.45) 55%,rgba(110,205,100,.45) 75%,transparent 95%);animation:aur1 18s ease-in-out infinite alternate}
-.bgx.aurora i:nth-child(2){top:-120px;background:linear-gradient(90deg,transparent 15%,rgba(110,205,100,.35) 35%,rgba(91,140,255,.4) 65%,transparent 90%);animation:aur2 24s ease-in-out infinite alternate}
-@keyframes aur1{0%{transform:translateX(-6%) skewY(-4deg) scaleY(1)}100%{transform:translateX(6%) skewY(3deg) scaleY(1.3)}}
-@keyframes aur2{0%{transform:translateX(8%) skewY(3deg)}100%{transform:translateX(-8%) skewY(-3deg) scaleY(1.2)}}
-/* 3 点阵：平时是很淡的灰点、没有底色；鼠标经过时，点「透出」后面一张上蓝下绿的彩色图 */
-.bgx.dots::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#D9DBDF 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.5) 70%,rgba(0,0,0,.3));mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.5) 70%,rgba(0,0,0,.3))}
-.bgx.dots i:nth-child(1){position:absolute;inset:0;-webkit-mask-image:radial-gradient(170px circle at var(--mx,72%) var(--my,22%),#000,transparent 72%);mask-image:radial-gradient(170px circle at var(--mx,72%) var(--my,22%),#000,transparent 72%)}
-.bgx.dots i:nth-child(1)::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#3D72E8 0%,#4F8AF0 45%,#5FB98A 80%,#7CCB5E 100%);-webkit-mask-image:radial-gradient(circle,#000 1.3px,transparent 1.8px);mask-image:radial-gradient(circle,#000 1.3px,transparent 1.8px);-webkit-mask-size:22px 22px;mask-size:22px 22px;opacity:.75}
-.bgx.dots i:nth-child(2){display:none}
-/* 4 渐变网格：右上一块很柔的蓝绿，颜色慢慢流动 */
-.bgx.mesh i{position:absolute;top:-30%;right:-20%;width:80%;height:90%;border-radius:50%;filter:blur(80px);opacity:.5;background:conic-gradient(from 0deg at 50% 50%,rgba(91,140,255,.6),rgba(96,200,210,.45),rgba(110,205,100,.5),rgba(91,140,255,.35),rgba(91,140,255,.6));animation:meshR 30s linear infinite;-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent);mask-image:radial-gradient(closest-side,#000 30%,transparent)}
-@keyframes meshR{to{transform:rotate(360deg)}}
-.bgpick{position:fixed;left:calc(var(--side) + 20px);bottom:18px;z-index:30;display:flex;gap:4px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-radius:999px;padding:4px;box-shadow:0 0 0 1px #ECECEE inset;font-size:12px}
-.bgpick span{color:var(--ink4);padding:4px 8px}
-.bgpick button{border:0;background:none;border-radius:999px;padding:4px 10px;font:inherit;color:var(--ink2);cursor:pointer}
-.bgpick button.on{background:var(--ink);color:#fff}
-@media(max-width:900px){.bgx{left:0}.bgpick{left:12px}}
-@media (prefers-reduced-motion:reduce){.bgx *,.bgx::before,.bgx::after{animation:none!important}}
+/* 首页背景：点阵 + 右上角流光。平时是淡灰点；右上角有一团慢慢流动的蓝绿光，光所在处的点也被染上颜色；鼠标经过时透出上蓝下绿的点 */
+.bgx{position:fixed;top:0;bottom:0;left:var(--side);right:0;z-index:-2;pointer-events:none;overflow:hidden}
+.bgx::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#D9DBDF 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.5) 70%,rgba(0,0,0,.3));mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.5) 70%,rgba(0,0,0,.3))}
+.bgx .glow{position:absolute;top:-28%;right:-14%;width:62%;height:78%;border-radius:50%;filter:blur(90px);opacity:.32;background:conic-gradient(from 0deg,rgba(91,140,255,.7),rgba(96,200,210,.5),rgba(110,205,100,.5),rgba(91,140,255,.45),rgba(91,140,255,.7));animation:flowR 28s linear infinite}
+.bgx .fd{position:absolute;inset:0;-webkit-mask-image:radial-gradient(circle,#000 1.2px,transparent 1.7px),radial-gradient(48% 52% at 88% 6%,#000,transparent 72%);-webkit-mask-size:22px 22px,100% 100%;-webkit-mask-composite:source-in;mask-image:radial-gradient(circle,#000 1.2px,transparent 1.7px),radial-gradient(48% 52% at 88% 6%,#000,transparent 72%);mask-size:22px 22px,100% 100%;mask-composite:intersect}
+.bgx .fd b{position:absolute;top:-60%;right:-40%;width:120%;height:150%;background:conic-gradient(from 90deg,#3D72E8,#5AA6E6,#6CC48A,#3D72E8 55%,#7FA8F5,#3D72E8);opacity:.7;animation:flowR 28s linear infinite}
+.bgx .cur{position:absolute;inset:0;-webkit-mask-image:radial-gradient(170px circle at var(--mx,72%) var(--my,22%),#000,transparent 72%);mask-image:radial-gradient(170px circle at var(--mx,72%) var(--my,22%),#000,transparent 72%)}
+.bgx .cur::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#3D72E8 0%,#4F8AF0 45%,#5FB98A 80%,#7CCB5E 100%);-webkit-mask-image:radial-gradient(circle,#000 1.3px,transparent 1.8px);mask-image:radial-gradient(circle,#000 1.3px,transparent 1.8px);-webkit-mask-size:22px 22px;mask-size:22px 22px;opacity:.75}
+@keyframes flowR{to{transform:rotate(360deg)}}
+@media(max-width:900px){.bgx{left:0}}
+@media (prefers-reduced-motion:reduce){.bgx *{animation:none!important}}
 
-/* 开始之前：自我介绍卡片 */
-.me{display:flex;align-items:flex-end;gap:22px;margin:8px 0 24px;padding:0 24px 0 12px;border-radius:20px;background:linear-gradient(135deg,#F3F6FD,#F7F8FA 60%);overflow:hidden;position:relative}
-.me .ph{flex:none;width:132px;height:132px;margin-top:14px;position:relative}
-.me .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.me .tx{padding:22px 0;display:flex;flex-direction:column;gap:4px;min-width:0;align-self:center}
-.me .tx b{font-size:18px;color:var(--ink);font-weight:650;letter-spacing:-.01em}
-.me .tx span{font-size:13.5px;color:var(--ink3)}
-.me .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.me .tg i{font-style:normal;font-size:12px;color:var(--ink2);background:rgba(255,255,255,.85);border-radius:999px;padding:3px 10px;box-shadow:0 0 0 1px rgba(0,0,0,.04) inset}
-@media(max-width:560px){.me{gap:12px;padding-right:14px}.me .ph{width:104px;height:104px}}
+/* 开始之前：自我介绍合进标题区，人在右边 */
+.hero.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;text-align:left;padding:56px 40px 0 48px}
+.hero.intro .itx{padding-bottom:48px}
+.hero.intro .no{margin-bottom:10px}
+.hero.intro h1{margin:0}
+.hero.intro p{margin:8px 0 0;font-size:16px}
+.hero.intro .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.hero.intro .tg i{font-style:normal;font-size:12.5px;color:var(--ink2);background:rgba(255,255,255,.8);border-radius:999px;padding:4px 11px;box-shadow:0 0 0 1px rgba(0,0,0,.04) inset}
+.hero.intro .iph{flex:none;width:220px;height:220px;object-fit:cover;object-position:50% 15%;display:block;position:relative;z-index:1}
+@media(max-width:700px){.hero.intro{padding:36px 20px 0 22px;gap:8px}.hero.intro .iph{width:132px;height:132px}.hero.intro .itx{padding-bottom:28px}}
+/* 开始之前：像书一样的目录 */
+.toc{list-style:none;margin:20px 0 28px;padding:0;border-top:1px solid #ECECEE}
+.toc li{border-bottom:1px solid #ECECEE}
+.toc a{display:grid;grid-template-columns:76px 1fr auto auto;align-items:baseline;gap:14px;padding:16px 4px;text-decoration:none;color:inherit}
+.toc a:hover .tt b{color:#2F6FE4}
+.toc .tl{font-size:12.5px;color:var(--ink4);letter-spacing:.04em}
+.toc .tt b{display:block;font-size:16px;color:var(--ink);font-weight:600;transition:color .2s}
+.toc .tt em{display:block;font-style:normal;font-size:13px;color:var(--ink3);margin-top:3px;line-height:1.6}
+.toc .dots{width:60px;border-bottom:1px dotted #C9CCD2;transform:translateY(-4px)}
+.toc .pg{font-size:12.5px;color:var(--ink3);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+.prog{color:var(--ink3);font-size:14.5px}.prog b{color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.toc a{grid-template-columns:56px 1fr auto}.toc .dots{display:none}}
