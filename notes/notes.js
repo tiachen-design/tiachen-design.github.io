@@ -75,7 +75,7 @@ window.NOTES_EN={"parts": [{"k": "序", "t": "Preface", "d": "Before we begin, t
   // 背景方案
   const BGS=[['wash','顶到底'],['aurora','极光'],['dots','点阵'],['mesh','流光'],['cloud','云朵']];
   BGS.forEach(([k])=>{if(k==='cloud')return;const x=document.createElement('div');x.className='bgx '+k;x.setAttribute('aria-hidden','true');x.innerHTML=k==='aurora'?'<i></i><i></i>':(k==='dots'||k==='mesh')?'<i></i>':'';document.body.prepend(x)});
-  let bg='wash';try{bg=(DRAFT&&localStorage.getItem('notes-bg'))||bg}catch(e){}
+  let bg='dots';try{bg=(DRAFT&&localStorage.getItem('notes-bg'))||bg}catch(e){}
   document.body.dataset.bg=bg;
   addEventListener('pointermove',e=>{const s=document.querySelector('.bgx.dots');if(!s||bg!=='dots')return;const r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
   if(DRAFT){const pk=document.createElement('div');pk.className='bgpick';pk.innerHTML='<span>背景</span>'+BGS.map(([k,n])=>`<button type="button" data-k="${k}">${n}</button>`).join('');document.body.appendChild(pk);
